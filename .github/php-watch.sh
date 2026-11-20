@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # One pass of the watch of the PHP packages of sury: rebuilds each PHP version whose published images do not have the
-# packages published by sury (label com.thecodingmachine.php.package of each arch), with workflow.yml (8.2 to 8.5) and
-# legacy-v5.yml (NodeJS 18 and 20, PHP 7.4 to 8.1). At most 3 builds for the same packages, successful or not.
+# packages published by sury (label com.thecodingmachine.php.package of each arch), with workflow.yml (8.2 to 8.6) and
+# legacy-v5.yml (NodeJS 18 and 20 up to PHP 8.5, PHP 7.4 to 8.1). At most 3 builds for the same packages, successful or not.
 #
 # Environment:
 #   GITHUB_REPOSITORY, GITHUB_REPOSITORY_OWNER, GITHUB_REF_NAME, GH_TOKEN  set by GitHub Actions
@@ -15,7 +15,7 @@
 set -euo pipefail
 
 SURY_URL="${SURY_URL:-https://packages.sury.org/php}"
-PHP_VERSIONS="${PHP_VERSIONS:-8.5 8.4 8.3 8.2 8.1 8.0 7.4}"
+PHP_VERSIONS="${PHP_VERSIONS:-8.6 8.5 8.4 8.3 8.2 8.1 8.0 7.4}"
 IMAGE="ghcr.io/${GITHUB_REPOSITORY_OWNER}/php"
 LABEL="com.thecodingmachine.php.package"
 MAX_BUILDS=3
@@ -24,7 +24,7 @@ DIGEST_INTERVAL=1800
 [[ "${ISSUE:-}" =~ ^[0-9]*$ ]] || { echo "::error::ISSUE: an issue number"; exit 1; }
 [[ "${SURY_URL}" =~ ^https:// ]] || { echo "::error::SURY_URL: https only"; exit 1; }
 for V in ${PHP_VERSIONS}; do
-  [[ " 8.5 8.4 8.3 8.2 8.1 8.0 7.4 " == *" ${V} "* ]] || { echo "::error::Unknown PHP version: ${V}"; exit 1; }
+  [[ " 8.6 8.5 8.4 8.3 8.2 8.1 8.0 7.4 " == *" ${V} "* ]] || { echo "::error::Unknown PHP version: ${V}"; exit 1; }
 done
 for F in ${FIXED:-}; do
   [[ "${F}" =~ ^[0-9]\.[0-9]=[0-9A-Za-z.:+~-]+$ ]] || { echo "::error::FIXED: X.Y=version, e.g. 8.4=8.4.28"; exit 1; }
@@ -109,6 +109,8 @@ check() {
   for V in ${PHP_VERSIONS}; do
     if [[ " 7.4 8.0 8.1 " == *" ${V} "* ]]; then
       check "$V" legacy-v5.yml "${V}-v5-slim-cli" "\`${V}-v5-*\`"
+    elif [ "${V}" = 8.6 ]; then
+      check "$V" workflow.yml "${V}-v5-slim-cli" "\`${V}-v5-*\`"
     else
       MAIN=$(check "$V" workflow.yml "${V}-v5-slim-cli" "\`${V}-v5-*\` except node18 and node20")
       LEGACY=$(check "$V" legacy-v5.yml "${V}-v5-cli-node20" "\`${V}-v5-*-node18\`, \`${V}-v5-*-node20\`")

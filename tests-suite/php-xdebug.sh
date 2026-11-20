@@ -5,6 +5,7 @@
 ## xdebug
 ############################################################
 test_config() {
+  has_extension xdebug || return 0
   # Docker Engine: the gateway of the container
   RESULT=$(docker run ${RUN_OPTIONS} --rm -e PHP_EXTENSION_XDEBUG=1 "${REPO}:${TAG_PREFIX}${PHP_VERSION}-${BRANCH}-${BRANCH_VARIANT}${ARCH_SUFFIX}" \
     php -r 'echo ini_get("xdebug.client_host");')
