@@ -4,7 +4,7 @@
 ### Minor changes
 
 * **2026-12-04**
-  * New PHP 8.6 images, with all the extensions of PHP 8.5 except *swoole*, which does not support PHP 8.6 yet. See [Extensions](docs/extensions.md)
+  * New PHP 8.6 images, with all the extensions of PHP 8.5 except *swoole* and *spx*, which do not support PHP 8.6 yet. See [Extensions](docs/extensions.md)
   * Security: Supercronic 0.2.52 (Go stdlib vulnerabilities, 4 high). Each build of the CI now installs the latest release of Supercronic, the default version only applies to the local builds
 
 * **2026-11-20**
