@@ -33,6 +33,14 @@ test_imagickSvgOnFat() {
   assert_equals "SVG" "${RESULT}" "Imagick cannot read SVG images"
 }
 ###################################################################
+## Let's check that LDAP trusts the system CA bundle on fat
+###################################################################
+test_ldapCaCertificatesOnFat() {
+  RESULT=$(docker run ${RUN_OPTIONS} --rm "${REPO}:${TAG_PREFIX}${PHP_VERSION}-${BRANCH}-${BRANCH_VARIANT}${ARCH_SUFFIX}" \
+    awk '$1 == "TLS_CACERT" { print $2 }' /etc/ldap/ldap.conf 2>&1)
+  assert_equals "/etc/ssl/certs/ca-certificates.crt" "${RESULT}" "LDAP does not use the system CA bundle"
+}
+###################################################################
 ## Let's check that FFI is enabled explicitly with fat for PHP 7.4+
 ###################################################################
 test_presenceOfFFIOnFat() {
