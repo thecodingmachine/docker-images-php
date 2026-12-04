@@ -5,11 +5,11 @@ title_fr: Derrière un reverse proxy
 bilingual: true
 wide: true
 description: Get the real IP of your users behind Traefik, nginx, a Kubernetes ingress or Cloudflare, without trusting forged headers.
-description_fr: Obtenez la vraie IP de vos utilisateurs derrière Traefik, nginx, un ingress Kubernetes ou Cloudflare, sans faire confiance aux en-têtes falsifiés.
+description_fr: Obtenez la vraie IP de vos utilisateurs derrière Traefik, nginx, un ingress Kubernetes ou Cloudflare, sans faire confiance aux headers falsifiés.
 ---
 <style>
 .lead { color: var(--muted); margin: 0; max-width: 860px; }
-.step { display: inline-flex; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 13px; font-weight: 700; align-items: center; justify-content: center; margin-right: 8px; vertical-align: 2px; }
+.step { display: inline-flex; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-size: 13px; font-weight: 700; align-items: center; justify-content: center; margin-right: 8px; vertical-align: 2px; }
 section.panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; margin: 16px 0; }
 section.panel h2 { font-size: 18px; margin: 0 0 14px; }
 .label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
@@ -26,7 +26,7 @@ section.panel h2 { font-size: 18px; margin: 0 0 14px; }
 .box.off { opacity: 0.45; pointer-events: none; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .chips button { font: inherit; font-size: 13px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
-.chips button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.chips button.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .box input[type=text] { width: 100%; font: 13px var(--mono); padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--ink); margin-top: 8px; }
 .checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
 .check { display: flex; gap: 10px; align-items: flex-start; background: var(--soft); border-radius: var(--radius); padding: 10px 14px; font-size: 14px; cursor: pointer; }
@@ -88,7 +88,7 @@ section.panel > h3 { font-size: 15px; margin: 18px 0 6px; }
 <p class="lead" data-l="fr">Derrière Traefik, nginx, un ingress Kubernetes ou Cloudflare, Apache et PHP voient l'adresse du proxy,
   pas celle de vos utilisateurs. Listez vos proxies dans <code>APACHE_TRUSTED_PROXIES</code>, et définissez
   <code>APACHE_TRUSTED_CLOUDFLARE=1</code> derrière Cloudflare : le conteneur trouve lui-même la vraie IP, et vérifie
-  chaque saut au lieu de faire confiance à la configuration des proxies. Décrivez votre installation ci-dessous pour
+  chaque hop au lieu de faire confiance à la configuration des proxies. Décrivez votre installation ci-dessous pour
   obtenir la configuration recommandée.</p>
 
 <section class="panel">
@@ -104,18 +104,18 @@ section.panel > h3 { font-size: 15px; margin: 18px 0 6px; }
           every request comes from the proxy, often from a private address.</li>
       </ul>
       <ul data-l="fr">
-        <li>Les logs, les statistiques et les journaux d'audit affichent une seule adresse.</li>
+        <li>Les logs, les statistiques et les logs d'audit affichent une seule adresse.</li>
         <li>Un rate limiter ou une limitation des tentatives de connexion bloque tous vos utilisateurs d'un coup, ou personne.</li>
         <li>Une liste d'IP autorisées d'un back-office (<code>Require ip</code>, pare-feu de l'application) laisse entrer tout le monde :
           chaque requête vient du proxy, souvent d'une adresse privée.</li>
       </ul>
     </div>
     <div class="risk">
-      <span class="tag"><span data-l="en">Trusting the header blindly</span><span data-l="fr">Croire l'en-tête sans vérifier</span></span>
+      <span class="tag"><span data-l="en">Trusting the header blindly</span><span data-l="fr">Croire le header sans vérifier</span></span>
       <h3><span data-l="en">Anyone chooses their IP</span><span data-l="fr">N'importe qui choisit son IP</span></h3>
       <p data-l="en"><code>X-Forwarded-For</code> and <code>CF-Connecting-IP</code> are request headers: any client writes the
         value it wants.</p>
-      <p data-l="fr"><code>X-Forwarded-For</code> et <code>CF-Connecting-IP</code> sont des en-têtes de requête : n'importe quel
+      <p data-l="fr"><code>X-Forwarded-For</code> et <code>CF-Connecting-IP</code> sont des headers de requête : n'importe quel
         client y écrit la valeur qu'il veut.</p>
       <pre>curl -H 'X-Forwarded-For: 10.0.0.1' https://example.com/admin/</pre>
       <ul data-l="en">
@@ -172,7 +172,7 @@ section.panel > h3 { font-size: 15px; margin: 18px 0 6px; }
         its cache. Checked by the container, with the same up-to-date list of Cloudflare.</small>
       <small data-l="fr">Une requête envoyée à l'IP du serveur sans passer par Cloudflare reçoit une 403 : personne ne contourne
         son pare-feu et son cache. Vérifié par le conteneur, avec la même liste à jour de Cloudflare.</small></span></label>
-    <label class="check" id="extra-box"><input type="checkbox" id="extra-on"><span><span data-l="en">Another hop in front of the proxy</span><span data-l="fr">Un autre saut devant le proxy</span>
+    <label class="check" id="extra-box"><input type="checkbox" id="extra-on"><span><span data-l="en">Another hop in front of the proxy</span><span data-l="fr">Un autre hop devant le proxy</span>
       <small data-l="en">A load balancer or a CDN other than Cloudflare: its addresses are trusted too.</small>
       <small data-l="fr">Un load balancer ou un CDN autre que Cloudflare : ses adresses sont aussi de confiance.</small>
       <input type="text" id="extra" spellcheck="false" placeholder="10.0.0.0/16" aria-label="Addresses of the other hop"></span></label>
@@ -248,11 +248,11 @@ section.panel > h3 { font-size: 15px; margin: 18px 0 6px; }
         What a client writes at the left of the header is never reached.</p>
       <p>Only the proxies you list are trusted: not the private networks, not the other containers of an ingress network
         shared by several projects.</p></div>
-    <div class="ex" data-l="fr"><h3>Il vérifie chaque saut</h3>
+    <div class="ex" data-l="fr"><h3>Il vérifie chaque hop</h3>
       <p>Chaque proxy ajoute à droite de <code>X-Forwarded-For</code> l'adresse d'où il a reçu la requête.
-        Apache (<code>mod_remoteip</code>) lit l'en-tête depuis la droite, en partant de l'adresse de la connexion : il
-        saute les sauts ajoutés par un proxy de confiance, et s'arrête à la première adresse qui n'est pas un proxy de
-        confiance : le client. Ce qu'un client écrit à gauche de l'en-tête n'est jamais atteint.</p>
+        Apache (<code>mod_remoteip</code>) lit le header depuis la droite, en partant de l'adresse de la connexion : il
+        ignore les hops ajoutés par un proxy de confiance, et s'arrête à la première adresse qui n'est pas un proxy de
+        confiance : le client. Ce qu'un client écrit à gauche du header n'est jamais atteint.</p>
       <p>Seuls les proxies que vous listez sont de confiance : pas les réseaux privés, pas les autres conteneurs d'un réseau
         ingress partagé par plusieurs projets.</p></div>
     <div class="ex" data-l="en"><h3>It resolves the names of the proxies</h3>
@@ -310,7 +310,7 @@ section.panel > h3 { font-size: 15px; margin: 18px 0 6px; }
       conteneur n'est jamais joignable sans le proxy : un port publié ou un réseau partagé, et n'importe qui choisit son IP.
       Lister les vrais proxies à la place oblige à suivre les IP des conteneurs et les plages de Cloudflare, dans
       chaque application.</li>
-    <li><b>Chaque application doit le faire</b>, et WordPress ou une application plus ancienne n'a pas ce réglage.</li>
+    <li><b>Chaque application doit le faire</b>, et WordPress ou une application plus ancienne n'a pas ce paramètre.</li>
   </ul>
   <p data-l="en">With <code>APACHE_TRUSTED_PROXIES</code>, <code>REMOTE_ADDR</code> and <code>HTTPS</code> are already right:
     <b>leave the trusted proxies of the framework empty</b>. Keeping both would be worse than either one: the framework
@@ -386,10 +386,10 @@ docker compose exec app zgrep ' 500 ' /var/log/apache2/access.*.log.gz</pre>
 </section>
 
 <section class="panel">
-  <h2><span class="step">9</span><span data-l="en">Fine-tuning and custom setups</span><span data-l="fr">Réglages fins et installations sur mesure</span></h2>
+  <h2><span class="step">9</span><span data-l="en">Fine-tuning and custom setups</span><span data-l="fr">Tuning fin et configurations sur mesure</span></h2>
   <p data-l="en"><code>APACHE_TRUSTED_PROXIES</code> lists the proxies whose <code>X-Forwarded-For</code> hop is trusted, separated
     by spaces or commas. <code>APACHE_TRUSTED_CLOUDFLARE=1</code> adds Cloudflare:</p>
-  <p data-l="fr"><code>APACHE_TRUSTED_PROXIES</code> liste les proxies dont le saut <code>X-Forwarded-For</code> est de confiance,
+  <p data-l="fr"><code>APACHE_TRUSTED_PROXIES</code> liste les proxies dont le hop <code>X-Forwarded-For</code> est de confiance,
     séparés par des espaces ou des virgules. <code>APACHE_TRUSTED_CLOUDFLARE=1</code> ajoute Cloudflare :</p>
   <table>
     <tr><th><span data-l="en">Value</span><span data-l="fr">Valeur</span></th><th><span data-l="en">Trusts</span><span data-l="fr">Fait confiance à</span></th></tr>
@@ -401,7 +401,7 @@ docker compose exec app zgrep ' 500 ' /var/log/apache2/access.*.log.gz</pre>
       load balancer</span></td></tr>
     <tr><td><code>APACHE_TRUSTED_CLOUDFLARE=1</code></td><td><span data-l="en">The ranges of Cloudflare, updated every day, and its
       <code>CF-Connecting-IP</code> header</span><span data-l="fr">Les plages de Cloudflare, mises à jour chaque jour, et son
-      en-tête <code>CF-Connecting-IP</code></span></td></tr>
+      header <code>CF-Connecting-IP</code></span></td></tr>
     <tr><td><code>APACHE_TRUSTED_CLOUDFLARE=only</code></td><td><span data-l="en">The same, and a 403 for the requests of the proxies
       that did not go through Cloudflare (every request but <code>localhost</code> without proxy)</span><span data-l="fr">La même
       chose, et une 403 pour les requêtes des proxies qui ne sont pas passées par Cloudflare (toute requête sauf
@@ -416,7 +416,7 @@ docker compose exec app zgrep ' 500 ' /var/log/apache2/access.*.log.gz</pre>
     <a href="https://httpd.apache.org/docs/2.4/mod/mod_remoteip.html">mod_remoteip</a>. For another header, the PROXY
     protocol or a list of proxies managed elsewhere, leave them empty, enable the modules and mount your own file:</p>
   <p data-l="fr">Ces variables sont un raccourci, pas un remplacement de
-    <a href="https://httpd.apache.org/docs/2.4/mod/mod_remoteip.html">mod_remoteip</a>. Pour un autre en-tête, le protocole
+    <a href="https://httpd.apache.org/docs/2.4/mod/mod_remoteip.html">mod_remoteip</a>. Pour un autre header, le protocole
     PROXY ou une liste de proxies gérée ailleurs, laissez-les vides, activez les modules et montez votre propre fichier :</p>
   <pre>services:
   app:
@@ -428,8 +428,8 @@ docker compose exec app zgrep ' 500 ' /var/log/apache2/access.*.log.gz</pre>
 #
 </span><span class="c" data-l="en"># The header that carries the client IP. X-Forwarded-For is a list ("client, proxy 1, proxy 2"): Apache reads it from
 # the right and stops at the first address that is not a trusted proxy. A header with a single address (X-Real-IP,
-# True-Client-IP) is only used when the request comes from a trusted proxy.</span><span class="c" data-l="fr"># L'en-tête qui porte l'IP du client. X-Forwarded-For est une liste ("client, proxy 1, proxy 2") : Apache la lit depuis
-# la droite et s'arrête à la première adresse qui n'est pas un proxy de confiance. Un en-tête à une seule adresse
+# True-Client-IP) is only used when the request comes from a trusted proxy.</span><span class="c" data-l="fr"># Le header qui porte l'IP du client. X-Forwarded-For est une liste ("client, proxy 1, proxy 2") : Apache la lit depuis
+# la droite et s'arrête à la première adresse qui n'est pas un proxy de confiance. Un header à une seule adresse
 # (X-Real-IP, True-Client-IP) n'est utilisé que si la requête vient d'un proxy de confiance.</span>
 RemoteIPHeader X-Real-IP
 
@@ -445,7 +445,7 @@ RemoteIPTrustedProxy 203.0.113.0/24
 <span class="c">#RemoteIPTrustedProxyList /etc/apache2/cdn-ips.txt</span>
 
 <span class="c" data-l="en"># PROXY protocol (HAProxy, AWS NLB): the address comes from the connection itself, no header is used. Every
-# connection must then use it, except the ones of the listed addresses (the health checks of Docker for instance).</span><span class="c" data-l="fr"># Protocole PROXY (HAProxy, AWS NLB) : l'adresse vient de la connexion elle-même, aucun en-tête n'est utilisé. Toutes
+# connection must then use it, except the ones of the listed addresses (the health checks of Docker for instance).</span><span class="c" data-l="fr"># Protocole PROXY (HAProxy, AWS NLB) : l'adresse vient de la connexion elle-même, aucun header n'est utilisé. Toutes
 # les connexions doivent alors l'utiliser, sauf celles des adresses listées (les health checks de Docker par exemple).</span>
 <span class="c">#RemoteIPProxyProtocol On
 #RemoteIPProxyProtocolExceptions 127.0.0.1</span>
@@ -560,13 +560,13 @@ function resolve(hop) {
   const steps = [];
   const trusted = (a) => L(a === proxyIp() && state.proxy !== 'none' ? T(`${nameOf()} (trusted proxy)`, `${nameOf()} (proxy de confiance)`) :
     a === IP.cf && state.cf ? T('a Cloudflare range', 'une plage Cloudflare') :
-    a === IP.lb && state.extraOn ? T('the other hop (trusted)', "l'autre saut (de confiance)") : '');
+    a === IP.lb && state.extraOn ? T('the other hop (trusted)', "l'autre hop (de confiance)") : '');
   const chain = (hop.cfci && state.cf ? [hop.cfci] : []).concat(hop.xff ? hop.xff.split(', ') : []);
   const refused = T('No Cloudflare address in the chain (<code>APACHE_TRUSTED_CLOUDFLARE=only</code>): <b>refused, 403</b>.',
     'Aucune adresse Cloudflare dans la chaîne (<code>APACHE_TRUSTED_CLOUDFLARE=only</code>) : <b>requête refusée, 403</b>.');
   let addr = hop.addr;
   steps.push(L(T(`The connection comes from <b class="ip">${addr}</b>: ${trusted(addr) || 'not a trusted proxy, the headers are ignored'}.`,
-    `La connexion vient de <b class="ip">${addr}</b> : ${trusted(addr) || "pas un proxy de confiance, les en-têtes sont ignorés"}.`)));
+    `La connexion vient de <b class="ip">${addr}</b> : ${trusted(addr) || "pas un proxy de confiance, les headers sont ignorés"}.`)));
   if (!trusted(addr) || !hop.xff && !hop.cfci) {
     if (state.lock && state.cf && addr !== IP.cf) {
       steps.push(L(refused));
@@ -794,7 +794,7 @@ function renderConfig() {
   if (state.cf && p !== 'none') notes.push(L(T('The proxy is not configured to trust Cloudflare, on purpose (its list would not be updated): its own logs show the addresses of Cloudflare, the logs of the container show your users.',
     "Le proxy n'est volontairement pas configuré pour faire confiance à Cloudflare (sa liste ne serait pas mise à jour) : ses propres logs affichent les adresses de Cloudflare, les logs du conteneur affichent vos utilisateurs.")));
   if (state.extraOn && p !== 'nginx') notes.push(L(T(`<code>${esc(extraOf())}</code>: the addresses the other hop connects from. The proxy keeps its <code>X-Forwarded-For</code> (configuration above): otherwise all your users would get the address of the other hop.`,
-    `<code>${esc(extraOf())}</code> : les adresses depuis lesquelles l'autre saut se connecte. Le proxy garde son <code>X-Forwarded-For</code> (configuration ci-dessus) : sinon tous vos utilisateurs auraient l'adresse de l'autre saut.`)));
+    `<code>${esc(extraOf())}</code> : les adresses depuis lesquelles l'autre hop se connecte. Le proxy garde son <code>X-Forwarded-For</code> (configuration ci-dessus) : sinon tous vos utilisateurs auraient l'adresse de l'autre hop.`)));
   if (state.logOut !== 'stdout') {
     const file = `<code>access.${logSize() ? 'YYYY-MM-DD.HHMMSS' : 'YYYY-MM-DD'}.log</code>`, dir = state.logOut === 'dir';
     notes.push(L(T(`Logs in <code>${dir ? './logs' : 'the logs volume'}</code>: ${file} and <code>error.…</code>, ` +
@@ -813,7 +813,7 @@ function renderConfig() {
 
 function renderChecks() {
   const lines = [L(T('# Your IP, and "on" when you use HTTPS', '# Votre IP, et "on" si vous utilisez HTTPS')), 'curl https://example.com/ip.php', '',
-    L(T('# A forged header: still your IP', '# Un en-tête falsifié : toujours votre IP')), "curl -H 'X-Forwarded-For: 10.0.0.1' https://example.com/ip.php"];
+    L(T('# A forged header: still your IP', '# Un header falsifié : toujours votre IP')), "curl -H 'X-Forwarded-For: 10.0.0.1' https://example.com/ip.php"];
   if (state.cf) {
     lines.push('', L(T('# Straight to the IP of the server, without Cloudflare: ', "# Directement à l'IP du serveur, sans Cloudflare : ")) +
       (state.lock ? '403' : L(T('your IP, not 10.0.0.1', 'votre IP, pas 10.0.0.1'))),
@@ -846,7 +846,7 @@ function renderForm() {
   $('lock').checked = state.lock;
   $('extra-on').checked = state.extraOn;
   $('extra').style.display = state.extraOn ? '' : 'none';
-  $('extra').setAttribute('aria-label', L(T('Addresses of the other hop', "Adresses de l'autre saut")));
+  $('extra').setAttribute('aria-label', L(T('Addresses of the other hop', "Adresses de l'autre hop")));
   if (document.activeElement !== $('extra')) $('extra').value = state.extra;
   document.querySelectorAll('#log-format button').forEach(b => b.classList.toggle('on', b.dataset.v === state.logFormat));
   document.querySelectorAll('#log-out button').forEach(b => b.classList.toggle('on', b.dataset.v === state.logOut));

@@ -1,7 +1,7 @@
-# Servir une application PHP avec la variante fpm
+# Exécuter une application PHP avec la variante fpm
 
 La variante *fpm* fait tourner [PHP-FPM](https://www.php.net/manual/fr/install.fpm.php), qui parle FastCGI (port
-`9000`), pas HTTP. Pour servir votre application en HTTP, il faut un serveur web devant :
+`9000`), pas HTTP. Pour exposer votre application en HTTP, il faut un serveur web devant :
 
 - l'**Apache intégré** de l'image (`PHP_FPM_WEB_SERVER=apache`) : un seul conteneur, aucune configuration de serveur web ;
 - ou **votre propre serveur web** (nginx, Caddy, Traefik…) dans un autre conteneur.
@@ -28,7 +28,7 @@ services:
       test: ["CMD", "php-fpm-healthcheck"]
 ```
 
-Apache tourne avec le MPM `mpm_event` et envoie les requêtes PHP à PHP-FPM, dans le même conteneur. Les réglages
+Apache tourne avec le MPM `mpm_event` et envoie les requêtes PHP à PHP-FPM, dans le même conteneur. Les paramètres
 Apache de la variante *apache* sont disponibles : fichiers `.htaccess`, `APACHE_DOCUMENT_ROOT`, `APACHE_EXTENSION_*`
 et `APACHE_EXTENSIONS` (voir [Variantes](variants.md#apache)).
 `mpm_event`, `proxy` et `proxy_fcgi` sont activés à la place de `mpm_prefork` et `mod_php`.
@@ -100,7 +100,7 @@ server {
 
 L'application n'a pas besoin d'être dans `/var/www/html` : PHP-FPM exécute le script dont il reçoit le chemin du
 serveur web. Montez l'application dans un autre répertoire et donnez son chemin au serveur web :
-`APACHE_DOCUMENT_ROOT` avec l'Apache intégré (un chemin absolu), le `root` de nginx… Réglez aussi le répertoire de
+`APACHE_DOCUMENT_ROOT` avec l'Apache intégré (un chemin absolu), le `root` de nginx… Définissez aussi le répertoire de
 travail : par défaut, les commandes tournent avec le propriétaire du répertoire de travail (voir
 [Permissions](advanced.md#permissions)).
 
@@ -119,7 +119,7 @@ services:
 ## Plusieurs pools {#several-pools}
 
 Le pool `www` de PHP-FPM traite toutes les requêtes PHP. Un autre pool peut en traiter une partie avec ses propres
-réglages : nombre de workers, paramètres `php.ini`… par exemple le back-office d'un site WordPress, avec plus de
+paramètres : nombre de workers, paramètres `php.ini`… par exemple le back-office d'un site WordPress, avec plus de
 mémoire et moins de workers. Ajoutez un fichier de pool qui écoute sur un autre port :
 
 ```ini
@@ -173,7 +173,7 @@ Avec la variante *apache*, cette limite est le nombre de processus Apache (`APAC
 servent aussi les fichiers statiques.
 
 `memory_limit` (`PHP_INI_MEMORY_LIMIT`) est une limite par requête : dans le pire des cas, PHP utilise
-`PHP_FPM_PM_MAX_CHILDREN` x `memory_limit`. Dimensionnez le nombre de workers selon la mémoire du conteneur, par
+`PHP_FPM_PM_MAX_CHILDREN` x `memory_limit`. Calibrez le nombre de workers selon la mémoire du conteneur, par
 exemple avec un conteneur de 1 Gio et un `memory_limit` de `128M`, au plus ~6 workers si chaque requête peut atteindre
 la limite, davantage si vos requêtes utilisent beaucoup moins de mémoire (vérifiez la mémoire des workers avec
 `docker stats` ou `ps`).
@@ -188,7 +188,7 @@ la limite, davantage si vos requêtes utilisent beaucoup moins de mémoire (vér
 | `PHP_FPM_PM_MAX_REQUESTS`      | `0`       | Requêtes traitées par un worker avant son redémarrage (`0` : jamais), utile si votre application fuit de la mémoire |
 
 Voir la [documentation de PHP-FPM](https://www.php.net/manual/fr/install.fpm.configuration.php) pour les détails, et
-le [simulateur de réglages](../tuning/#lang=fr) pour choisir le nombre de workers de votre application, par exemple
+le [simulateur de tuning](../tuning/#lang=fr) pour choisir le nombre de workers de votre application, par exemple
 une [API avec 1000 utilisateurs](../tuning/#lang=fr&app=api&users=1000&front=proxy).
 
 ### Temps d'exécution {#execution-time}
@@ -199,7 +199,7 @@ Linux, le temps passé dans les appels système, les requêtes à la base de don
 Mais le serveur web devant PHP-FPM a son propre timeout : si PHP ne répond pas dans les `APACHE_PROXY_TIMEOUT`
 secondes (`300` par défaut), l'Apache intégré répond par une erreur `504 Gateway Timeout`, même avec
 `set_time_limit(0)`. Avec nginx, le `fastcgi_read_timeout` par défaut est de 60 secondes. Les tâches longues doivent
-tourner dans une commande CLI, une [tâche cron](processes.md#cron-jobs) ou un worker de file de messages.
+tourner dans une commande CLI, une [tâche cron](processes.md#cron-jobs) ou un worker de queue.
 
 ### `php_value` dans `.htaccess` {#php_value-in-htaccess}
 
@@ -212,16 +212,16 @@ répond par une erreur `500`. Utilisez les variables d'environnement `PHP_INI_*`
 
 - Les variables d'environnement sont lues par PHP-FPM : elles sont disponibles dans `getenv()` et `$_SERVER`, mais ne
   sont plus exposées à Apache (`PassEnv`).
-- L'en-tête `Authorization` est transmis à PHP (`PHP_AUTH_USER`, `HTTP_AUTHORIZATION`…).
+- Le header `Authorization` est transmis à PHP (`PHP_AUTH_USER`, `HTTP_AUTHORIZATION`…).
 - Les fichiers PHP inexistants reçoivent une erreur `404` d'Apache.
 - Les workers PHP-FPM tournent avec l'utilisateur d'Apache (`docker` par défaut), comme `mod_php`.
-- Le journal d'accès de PHP-FPM est désactivé avec l'Apache intégré : Apache en écrit déjà un.
+- Le log d'accès de PHP-FPM est désactivé avec l'Apache intégré : Apache en écrit déjà un.
 
 ## Migrer depuis la variante apache {#migrating-from-the-apache-variant}
 
 1. Utilisez l'image *fpm* et activez l'Apache intégré : `thecodingmachine/php:8.4-v5-apache` devient
    `thecodingmachine/php:8.4-v5-fpm` avec `PHP_FPM_WEB_SERVER=apache`. Gardez vos variables `APACHE_*`.
-2. Réglez le nombre de workers PHP (`PHP_FPM_PM_MAX_CHILDREN`) selon votre trafic et votre mémoire (voir plus haut,
-   ou le [simulateur de réglages](../tuning/#lang=fr)).
+2. Configurez le nombre de workers PHP (`PHP_FPM_PM_MAX_CHILDREN`) selon votre trafic et votre mémoire (voir plus haut,
+   ou le [simulateur de tuning](../tuning/#lang=fr)).
 3. Remplacez les directives `php_value` / `php_flag` de vos fichiers `.htaccess`.
-4. Si vous le souhaitez, utilisez `php-fpm-healthcheck` comme healthcheck (Docker) ou sonde (Kubernetes).
+4. Si vous le souhaitez, utilisez `php-fpm-healthcheck` comme healthcheck (Docker) ou probe (Kubernetes).

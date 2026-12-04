@@ -8,6 +8,8 @@
 
 Montez ou copiez votre application dans le répertoire de travail.
 
+<figure><img src="../assets/img/images.fr.svg" alt="Les 3 variantes en images slim, fat et node" width="760"></figure>
+
 ## cli {#cli}
 
 Les images *cli* attendent une commande : remplacez la *command* Docker, jamais l'*entrypoint* (il configure PHP,
@@ -31,9 +33,9 @@ services:
 Apache exécute PHP avec `mod_php`. Les sections ci-dessous s'appliquent aussi à
 l'[Apache intégré de la variante *fpm*](#built-in-apache).
 
-Pour servir une nouvelle application, préférez la variante *fpm* avec son Apache intégré : les mêmes fonctionnalités,
+Pour une nouvelle application, préférez la variante *fpm* avec son Apache intégré : les mêmes fonctionnalités,
 avec 63 % de trafic servi en plus en HTTPS et jusqu'à 29 % de plus pendant un pic de trafic
-([benchmark](../../benchmarks/capacity/README.md)). Voir [Servir avec la variante fpm](fpm.md) et ses
+([benchmark](../../benchmarks/capacity/README.md)). Voir [La variante fpm](fpm.md) et ses
 [notes de migration](fpm.md#migrating-from-the-apache-variant).
 
 ### Racine web {#document-root}
@@ -109,19 +111,19 @@ Cette liste peut être obsolète, vous pouvez la vérifier avec : `docker run --
 
 Avec `mod_php`, un processus est occupé pendant toute la vie d'une connexion, y compris le temps d'inactivité d'une
 connexion keep-alive, et utilise la mémoire d'une requête PHP : derrière un reverse proxy, désactivez le keep-alive
-(`APACHE_KEEPALIVE=Off`) et dimensionnez `APACHE_MAX_REQUEST_WORKERS` selon la mémoire du conteneur (150 processus de
+(`APACHE_KEEPALIVE=Off`) et calibrez `APACHE_MAX_REQUEST_WORKERS` selon la mémoire du conteneur (150 processus de
 100 Mo demandent 15 Go).
 
-Le [simulateur de réglages](../tuning/#lang=fr) choisit ces réglages (et ceux de PHP-FPM) pour votre application, vos
+Le [simulateur de tuning](../tuning/#lang=fr) choisit ces paramètres (et ceux de PHP-FPM) pour votre application, vos
 utilisateurs et votre conteneur, par exemple un [CRM avec 20 salariés](../tuning/#lang=fr&app=crm&users=20&front=proxy) ou
 un [site WordPress avec 100 visiteurs et HTTPS dans le conteneur](../tuning/#lang=fr&app=wp&users=100&front=https).
 
 ### Derrière un reverse proxy {#behind-a-reverse-proxy}
 
-Derrière Traefik, nginx ou un ingress Kubernetes, listez les proxys dans `APACHE_TRUSTED_PROXIES`, et réglez
+Derrière Traefik, nginx ou un ingress Kubernetes, listez les proxys dans `APACHE_TRUSTED_PROXIES`, et définissez
 `APACHE_TRUSTED_CLOUDFLARE=1` derrière Cloudflare : Apache et PHP obtiennent l'IP des utilisateurs (`REMOTE_ADDR`,
-journal d'accès, `Require ip`) et `HTTPS=on` pour les requêtes que le proxy a reçues en HTTPS. Le conteneur vérifie
-lui-même l'adresse de chaque intermédiaire : un en-tête `X-Forwarded-For` ou `CF-Connecting-IP` falsifié est ignoré.
+log d'accès, `Require ip`) et `HTTPS=on` pour les requêtes que le proxy a reçues en HTTPS. Le conteneur vérifie
+lui-même l'adresse de chaque intermédiaire : un header `X-Forwarded-For` ou `CF-Connecting-IP` falsifié est ignoré.
 
 ```yml
 services:
@@ -138,10 +140,10 @@ services:
 Le [guide du reverse proxy](../reverse-proxy/#lang=fr) donne la configuration de votre installation (Traefik, nginx,
 Kubernetes, avec ou sans Cloudflare) et explique pourquoi les trusted proxies de Symfony ou Laravel ne suffisent pas.
 
-### Journaux {#logs}
+### Logs {#logs}
 
-Le journal d'accès va sur la sortie standard du conteneur et le journal d'erreurs sur sa sortie d'erreur
-(`docker compose logs app`). `APACHE_LOG_FORMAT` choisit le format du journal d'accès : `combined` (par défaut),
+Le log d'accès va sur la sortie standard du conteneur et le log d'erreurs sur sa sortie d'erreur
+(`docker compose logs app`). `APACHE_LOG_FORMAT` choisit le format du log d'accès : `combined` (par défaut),
 `detailed` (combined + temps de réponse en µs + adresse du proxy), `json`, ou un
 [format de mod_log_config](https://httpd.apache.org/docs/2.4/mod/mod_log_config.html#formats) écrit tel quel.
 
@@ -149,7 +151,7 @@ Le journal d'accès va sur la sortie standard du conteneur et le journal d'erreu
 `error.2026-11-13.log`), avec une rotation à minuit UTC, compressés en gzip et supprimés après
 `APACHE_LOG_RETENTION_DAYS` jours (14 par défaut). `APACHE_LOG_MAX_SIZE` (`100M`, `1G`) commence aussi un nouveau
 fichier quand il atteint cette taille, les noms prenant alors l'heure (`access.2026-11-13.143002.log`). Montez un
-répertoire du serveur ou un volume sur `/var/log/apache2` : sans cela, les journaux sont perdus avec le conteneur.
+répertoire du serveur ou un volume sur `/var/log/apache2` : sans cela, les logs sont perdus avec le conteneur.
 
 ```yml
 services:
@@ -192,24 +194,24 @@ terminent.
 
 Avec `PHP_FPM_WEB_SERVER=apache`, la variante *fpm* fait tourner Apache (`mpm_event`) devant PHP-FPM, dans le même
 conteneur, avec les fonctionnalités Apache de la variante *apache* (`.htaccess`, [racine web](#document-root),
-[ports](#ports), [modules](#apache-modules)). Le nombre de workers PHP se règle indépendamment (voir
-[Réglages de PHP-FPM](#php-fpm-settings)), et `APACHE_PROXY_TIMEOUT` fixe combien de temps Apache attend PHP-FPM
+[ports](#ports), [modules](#apache-modules)). Le nombre de workers PHP se configure indépendamment (voir
+[Paramètres de PHP-FPM](#php-fpm-settings)), et `APACHE_PROXY_TIMEOUT` fixe combien de temps Apache attend PHP-FPM
 (`300` secondes par défaut).
 
 ```bash
 $ docker run -p 80:80 --rm -e PHP_FPM_WEB_SERVER=apache -v "$PWD":/var/www/html thecodingmachine/php:8.4-v5-fpm
 ```
 
-[Servir une application avec la variante fpm](fpm.md) détaille ses avantages, les contraintes de PHP-FPM (nombre de
+[Exécuter une application avec la variante fpm](fpm.md) détaille ses avantages, les contraintes de PHP-FPM (nombre de
 workers et mémoire, timeouts, `php_value` dans `.htaccess`), comment utiliser plutôt votre propre serveur web
 (nginx…) et comment migrer depuis la variante *apache*.
 
-### Réglages de PHP-FPM {#php-fpm-settings}
+### Paramètres de PHP-FPM {#php-fpm-settings}
 
 Le gestionnaire de processus de PHP-FPM se configure par des variables d'environnement (les valeurs par défaut sont
 celles du paquet Ubuntu) :
 
-| Variable d'environnement       | Réglage de `php-fpm.conf` | Défaut            |
+| Variable d'environnement       | Paramètre de `php-fpm.conf` | Défaut            |
 |--------------------------------|---------------------------|-------------------|
 | `PHP_FPM_PM`                   | `pm`                      | `dynamic`         |
 | `PHP_FPM_PM_MAX_CHILDREN`      | `pm.max_children`         | `5`               |

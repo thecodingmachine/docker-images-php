@@ -7,6 +7,8 @@ On each start, the entrypoint of the image:
 3. runs the main command (the Docker *command*: Apache, PHP-FPM or your CLI command), along with
    [Supercronic](#cron-jobs) and the [daemons](#daemons) if any.
 
+<figure><img src="assets/img/processes.svg" alt="The entrypoint, then the startup commands, then the main command with cron jobs and daemons" width="760"></figure>
+
 ## Startup commands
 
 The `STARTUP_COMMAND_<suffix>` variables are run in the order of their suffix before the main command, for instance

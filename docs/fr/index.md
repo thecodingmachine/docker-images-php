@@ -1,29 +1,36 @@
-# Documentation de thecodingmachine/php
+<div class="hero">
+<h1>Des images PHP pour Docker, <em>configurées par des variables d’environnement</em></h1>
+<p>Des images généralistes : variantes <em>cli</em>, <em>apache</em> et <em>fpm</em>, slim et fat. La liste complète des images et le démarrage rapide sont dans le <a href="https://github.com/thecodingmachine/docker-images-php#readme">README</a> (en anglais).</p>
+<div class="chips"><span>8.4-v5-apache</span><span>8.4-v5-fpm</span><span>8.4-v5-cli</span><span>8.4-v5-slim-apache</span><span>8.4-v5-apache-node24</span></div>
+<pre><code>docker run -p 80:80 -v "$PWD":/var/www/html \
+  -e PHP_EXTENSION_XDEBUG=1 -e PHP_INI_MEMORY_LIMIT=1g \
+  thecodingmachine/php:8.4-v5-apache</code></pre>
+</div>
 
-Des images PHP généralistes pour Docker : variantes *cli*, *apache* et *fpm*, images slim et fat, configurées par des
-variables d'environnement. La liste des images et le démarrage rapide sont dans le
-[README](https://github.com/thecodingmachine/docker-images-php#readme) (en anglais).
+## Choix et tuning {#choose-and-size}
 
-## Choisir et dimensionner {#choose-and-size}
-
-- [Simulateur de réglages](../tuning/#lang=fr) : choisissez votre type d'application et votre nombre d'utilisateurs,
-  obtenez la variante à utiliser et ses réglages.
-- [Variantes](variants.md) : *cli*, *apache* (racine web, ports, modules, connexions) et *fpm*.
-- [Servir avec la variante fpm](fpm.md) : Apache intégré ou votre propre serveur web, contraintes de PHP-FPM, migration
-  depuis la variante *apache*.
+<div class="home-cards">
+<a class="card" href="../tuning/#lang=fr"><b>Simulateur de tuning</b><span>Votre type d’application et votre nombre d’utilisateurs donnent la variante à utiliser et ses paramètres.</span><span class="tag">Interactif</span></a>
+<a class="card" href="variants.html"><b>Variantes</b><span><em>cli</em>, <em>apache</em> (racine web, ports, modules, connexions) et <em>fpm</em>.</span></a>
+<a class="card" href="fpm.html"><b>La variante fpm</b><span>Apache intégré ou votre propre serveur web, contraintes de PHP-FPM, migration depuis <em>apache</em>.</span></a>
+<a class="card" href="../reverse-proxy/#lang=fr"><b>Derrière un reverse proxy</b><span>Trusted proxies, IP du client et HTTPS, vérifiés étape par étape.</span><span class="tag">Interactif</span></a>
+</div>
 
 ## Configurer {#configure}
 
-- [Extensions PHP](extensions.md)
-- [Configuration de PHP (php.ini)](php-configuration.md)
-- [Processus : commandes de démarrage, tâches cron et démons](processes.md)
-- [Débogage, profilage, couverture](../debugging/#lang=fr) : à partir de vos besoins, les outils à charger en développement, en CI et en production, et la configuration de votre IDE, de votre agent IA et de chaque environnement
-- [Fonctions avancées](advanced.md)
+<div class="home-cards">
+<a class="card" href="extensions.html"><b>Extensions PHP</b><span>Activez ou désactivez les extensions avec <code>PHP_EXTENSION_*</code>.</span></a>
+<a class="card" href="php-configuration.html"><b>Configuration de PHP</b><span>N’importe quel paramètre de <code>php.ini</code> avec <code>PHP_INI_*</code>.</span></a>
+<a class="card" href="processes.html"><b>Processus</b><span>Commandes de démarrage, tâches cron et daemons.</span></a>
+<a class="card" href="../debugging/#lang=fr"><b>Debugging, profiling, coverage</b><span>De vos besoins aux outils à charger et à la configuration de votre IDE et de votre agent IA.</span><span class="tag">Interactif</span></a>
+<a class="card" href="advanced.html"><b>Fonctions avancées</b><span>Permissions, NodeJS, Composer, locales, clés SSH, Kubernetes.</span></a>
+</div>
 
 ## Projet {#project}
 
-- [Sécurité](security.md)
-- [Contribuer](contributing.md)
+<div class="home-cards">
+<a class="card" href="security.html"><b>Sécurité</b><span>Comment les versions de sécurité de PHP arrivent dans les images.</span></a>
+<a class="card" href="contributing.html"><b>Contribuer</b><span>Fichiers générés, builds et tests.</span></a>
+</div>
 
-À venir avec la v6 : une variante [FrankenPHP](https://frankenphp.dev/), déjà présente dans le
-[simulateur de réglages](../tuning/#lang=fr).
+À venir avec la v6 : une variante <a href="https://frankenphp.dev/">FrankenPHP</a>, déjà présente dans le <a href="../tuning/#lang=fr">simulateur de tuning</a>.

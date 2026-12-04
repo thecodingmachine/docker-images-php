@@ -39,7 +39,7 @@ Cette liste peut être obsolète, vous pouvez la vérifier avec : `docker run --
 - Les extensions dont dépend une extension activée sont activées avec elle, même si elles sont désactivées : `igbinary`
   et `msgpack` pour *memcached*, `igbinary` pour *redis*, `mbstring` pour *mailparse*, `curl` et `mysqlnd` pour
   *swoole*, `mysqlnd` pour *mysqli* et *pdo_mysql*
-- Pour déboguer, profiler ou mesurer la couverture (*xdebug*, *pcov*, *excimer*, *xhprof*, *spx*, *blackfire*, *opentelemetry*), voir [Débogage, profilage, couverture](../debugging/#lang=fr)
+- Pour debugger, profiler ou mesurer le coverage (*xdebug*, *pcov*, *excimer*, *xhprof*, *spx*, *blackfire*, *opentelemetry*), voir [Debugging, profiling, coverage](../debugging/#lang=fr)
 
 ## Activer et désactiver des extensions dans les images fat {#enablingdisabling-extensions-in-the-fat-images}
 

@@ -20,22 +20,24 @@
 </head>
 <body class="{% if page.wide %}wide{% endif %}" data-lang="{{ lang }}">
 <header class="site">
+ <div class="site-bar">
   {%- if page.bilingual %}
-  <a class="brand" href="{{ '/' | relative_url }}" data-l="en">thecodingmachine/php</a>
-  <a class="brand" href="{{ '/fr/' | relative_url }}" data-l="fr">thecodingmachine/php</a>
-  <span class="release"><span data-l="en">v5 documentation</span><span data-l="fr">documentation v5</span></span>
+  <a class="brand" href="{{ '/' | relative_url }}" data-l="en"><img src="{{ '/assets/img/tcm-logo.svg' | relative_url }}" alt="TheCodingMachine"><span class="sep"></span><span class="name">PHP images</span></a>
+  <a class="brand" href="{{ '/fr/' | relative_url }}" data-l="fr"><img src="{{ '/assets/img/tcm-logo.svg' | relative_url }}" alt="TheCodingMachine"><span class="sep"></span><span class="name">Images PHP</span></a>
+  <span class="release"><span data-l="en">v5 docs</span><span data-l="fr">doc v5</span></span>
   {%- else %}
-  <a class="brand" href="{{ '/' | relative_url }}{% if lang == 'fr' %}fr/{% endif %}">thecodingmachine/php</a>
-  <span class="release">{% if lang == 'fr' %}documentation v5{% else %}v5 documentation{% endif %}</span>
+  <a class="brand" href="{{ '/' | relative_url }}{% if lang == 'fr' %}fr/{% endif %}"><img src="{{ '/assets/img/tcm-logo.svg' | relative_url }}" alt="TheCodingMachine"><span class="sep"></span><span class="name">{% if lang == 'fr' %}Images PHP{% else %}PHP images{% endif %}</span></a>
+  <span class="release">{% if lang == 'fr' %}doc v5{% else %}v5 docs{% endif %}</span>
   {%- endif %}
   <nav class="langs" aria-label="Language">
     {%- if page.bilingual %}
-    <a href="#" data-set-lang="en" hreflang="en">English</a><a href="#lang=fr" data-set-lang="fr" hreflang="fr">Français</a>
+    <a href="#" data-set-lang="en" hreflang="en">EN</a><a href="#lang=fr" data-set-lang="fr" hreflang="fr">FR</a>
     {%- else %}
-    <a href="{{ en_url | relative_url }}" hreflang="en"{% if lang == 'en' %} aria-current="true"{% endif %}>English</a><a href="{{ fr_url | relative_url }}" hreflang="fr"{% if lang == 'fr' %} aria-current="true"{% endif %}>Français</a>
+    <a href="{{ en_url | relative_url }}" hreflang="en"{% if lang == 'en' %} aria-current="true"{% endif %}>EN</a><a href="{{ fr_url | relative_url }}" hreflang="fr"{% if lang == 'fr' %} aria-current="true"{% endif %}>FR</a>
     {%- endif %}
   </nav>
-  <a class="repo" href="https://github.com/thecodingmachine/docker-images-php">GitHub</a>
+  <a class="repo" href="https://github.com/thecodingmachine/docker-images-php" aria-label="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span class="name">GitHub</span></a>
+ </div>
 </header>
 <div class="layout">
   <nav class="side" aria-label="Documentation">
@@ -64,15 +66,25 @@
     </details>
   </nav>
   <main class="content">
+{%- if page.wide %}
 {{ content }}
+{%- else %}
+<article class="prose">
+{{ content }}
+</article>
+{%- endif %}
   </main>
 </div>
 <footer class="site">
-  <a href="https://github.com/thecodingmachine/docker-images-php">thecodingmachine/docker-images-php</a> ·
+ <div class="site-bar">
+  <a href="https://github.com/thecodingmachine/docker-images-php">thecodingmachine/docker-images-php</a>
   <a href="https://github.com/thecodingmachine/docker-images-php/issues">Issues</a>
+  <a href="https://github.com/thecodingmachine/docker-images-php/blob/v5/LICENSE">MIT</a>
+  <a class="by" href="https://thecodingmachine.com/"><span>{% if page.bilingual %}<span data-l="en">Maintained by</span><span data-l="fr">Maintenu par</span>{% elsif lang == 'fr' %}Maintenu par{% else %}Maintained by{% endif %}</span><img src="{{ '/assets/img/tcm-logo.svg' | relative_url }}" alt="TheCodingMachine"></a>
+ </div>
 </footer>
 <script>
-if (matchMedia('(max-width: 860px)').matches) document.querySelector('nav.side details').removeAttribute('open');
+if (matchMedia('(max-width: 900px)').matches) document.querySelector('nav.side details').removeAttribute('open');
 {%- if page.bilingual %}
 // One page in both languages: the lang parameter of the URL hash picks French, English otherwise
 (() => {
