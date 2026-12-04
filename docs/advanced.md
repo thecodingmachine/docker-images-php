@@ -15,6 +15,8 @@ ID of this owner. The commands, Apache and PHP-FPM then run as `docker`:
 - your PHP application can edit any file of your project;
 - you can edit any file created by the container.
 
+<figure><img src="assets/img/permissions.svg" alt="The docker user takes the UID of the owner of the mounted project" width="760"></figure>
+
 If this ID is already used by a system account of the image (e.g. `998`, used by `systemd-network` in the image and
 often by the `gitlab-runner` user on CI hosts), this system account is moved to another ID: the commands are still run
 by the `docker` user.

@@ -1,15 +1,15 @@
 ---
 layout: default
 title: Tuning simulator
-title_fr: Simulateur de réglages
+title_fr: Simulateur de tuning
 bilingual: true
 wide: true
 description: Choose between mod_php, PHP-FPM and FrankenPHP and size their settings for your application, your users and your servers.
-description_fr: Choisissez entre mod_php, PHP-FPM et FrankenPHP et dimensionnez leurs réglages pour votre application, vos utilisateurs et vos serveurs.
+description_fr: Choisissez entre mod_php, PHP-FPM et FrankenPHP et calibrez leurs paramètres pour votre application, vos utilisateurs et vos serveurs.
 ---
 <style>
 .lead { color: var(--muted); margin: 0; max-width: 860px; }
-.step { display: inline-flex; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 13px; font-weight: 700; align-items: center; justify-content: center; margin-right: 8px; vertical-align: 2px; }
+.step { display: inline-flex; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-size: 13px; font-weight: 700; align-items: center; justify-content: center; margin-right: 8px; vertical-align: 2px; }
 section.panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; margin: 16px 0; }
 section.panel h2 { font-size: 18px; margin: 0 0 14px; }
 .label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
@@ -28,7 +28,7 @@ section.panel h2 { font-size: 18px; margin: 0 0 14px; }
 .dial .hint { margin-top: 2px; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .chips button, .btn { font: inherit; font-size: 13px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
-.chips button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.chips button.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .chips input[type=number] { width: 72px; font: inherit; font-size: 13px; padding: 3px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--ink); }
 .duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin-top: 10px; }
 .box { background: var(--soft); border-radius: var(--radius); padding: 12px 14px; }
@@ -47,7 +47,7 @@ details.more > summary { cursor: pointer; font-size: 13px; color: var(--accent);
 .field input[type=range] { width: 100%; accent-color: var(--accent); }
 .seg { display: flex; flex-wrap: wrap; gap: 6px; }
 .seg button { font: inherit; font-size: 12px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 2px 10px; cursor: pointer; }
-.seg button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.seg button.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .legend-box { font-size: 13px; color: var(--muted); margin: 0 0 14px; }
 .legend-box summary { cursor: pointer; }
 .legend-box dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 12px; margin: 8px 0 0; }
@@ -119,7 +119,7 @@ details.more > summary { cursor: pointer; font-size: 13px; color: var(--accent);
 .modes { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; margin-top: 10px; }
 .modes button { font: inherit; font-size: 12.5px; border: 0; background: var(--panel); color: var(--ink); padding: 4px 12px; cursor: pointer; }
 .modes button + button { border-left: 1px solid var(--line); }
-.modes button.on { background: var(--accent); color: #fff; }
+.modes button.on { background: var(--accent); color: var(--on-accent); }
 .explain { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .ex { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; font-size: 13.5px; }
 .ex h3 { margin: 0 0 4px; font-size: 14px; }
@@ -137,13 +137,13 @@ body[data-lang=fr] .ex.on h3::after { content: " · votre situation"; }
 @media (max-width: 560px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .legend-box dl { grid-template-columns: minmax(0, 1fr); } .cmp th:first-child { width: 40%; } }
 </style>
 
-<h1><span data-l="en">Tuning simulator: mod_php, PHP-FPM or FrankenPHP</span><span data-l="fr">Simulateur de réglages : mod_php, PHP-FPM ou FrankenPHP</span></h1>
+<h1><span data-l="en">Tuning simulator: mod_php, PHP-FPM or FrankenPHP</span><span data-l="fr">Simulateur de tuning : mod_php, PHP-FPM ou FrankenPHP</span></h1>
 <p class="lead" data-l="en">Pick the situation closest to yours: each way to serve PHP shows what its default settings give, and
   the settings optimized for your situation. It is a model calibrated on our
   <a href="https://github.com/thecodingmachine/docker-images-php/blob/v5/benchmarks/capacity/README.md">benchmarks</a>,
   not a load test: use it to choose and to start, then measure.</p>
-<p class="lead" data-l="fr">Choisissez la situation la plus proche de la vôtre : chaque façon de servir PHP montre ce que
-  donnent ses réglages par défaut, et les réglages optimisés pour votre situation. C'est un modèle calibré sur nos
+<p class="lead" data-l="fr">Choisissez la situation la plus proche de la vôtre : chaque façon d'exécuter PHP montre ce que
+  donnent ses paramètres par défaut, et les paramètres optimisés pour votre situation. C'est un modèle calibré sur nos
   <a href="https://github.com/thecodingmachine/docker-images-php/blob/v5/benchmarks/capacity/README.md">benchmarks</a>,
   pas un test de charge : servez-vous-en pour choisir et pour démarrer, puis mesurez.</p>
 
@@ -163,13 +163,13 @@ body[data-lang=fr] .ex.on h3::after { content: " · votre situation"; }
       <div class="label"><span data-l="en">Average response time</span><span data-l="fr">Temps de réponse moyen</span></div>
       <div class="value" id="v-wall"></div>
       <input type="range" id="wall" min="0" max="1000">
-      <div class="hint"><span data-l="en">Of a PHP request, as measured in production (APM, access log) or by your profiler in prod mode.</span><span data-l="fr">D'une requête PHP, tel que mesuré en production (APM, access log) ou par votre profileur en mode prod.</span></div>
+      <div class="hint"><span data-l="en">Of a PHP request, as measured in production (APM, access log) or by your profiler in prod mode.</span><span data-l="fr">D'une requête PHP, tel que mesuré en production (APM, access log) ou par votre profiler en mode prod.</span></div>
     </div>
     <div class="dial">
       <div class="label"><span data-l="en">Memory per request</span><span data-l="fr">Mémoire par requête</span></div>
       <div class="value" id="v-mem"></div>
       <input type="range" id="mem" min="0" max="1000">
-      <div class="hint"><span data-l="en">Average peak of a request (<code>memory_get_peak_usage()</code>, profiler).</span><span data-l="fr">Pic moyen d'une requête (<code>memory_get_peak_usage()</code>, profileur).</span></div>
+      <div class="hint"><span data-l="en">Average peak of a request (<code>memory_get_peak_usage()</code>, profiler).</span><span data-l="fr">Pic moyen d'une requête (<code>memory_get_peak_usage()</code>, profiler).</span></div>
     </div>
   </div>
 
@@ -222,7 +222,7 @@ body[data-lang=fr] .ex.on h3::after { content: " · votre situation"; }
 </section>
 
 <section class="panel" id="compare">
-  <h2><span class="step">2</span><span data-l="en">Settings and impact</span><span data-l="fr">Réglages et impact</span></h2>
+  <h2><span class="step">2</span><span data-l="en">Settings and impact</span><span data-l="fr">Paramètres et impact</span></h2>
   <details class="legend-box">
     <summary><span data-l="en">What the numbers mean</span><span data-l="fr">Ce que signifient les chiffres</span></summary>
     <dl data-l="en">
@@ -254,8 +254,8 @@ body[data-lang=fr] .ex.on h3::after { content: " · votre situation"; }
         épuisée : le noyau tue des processus.</dd>
       <dt>Mémoire, pire cas</dt><dd>Tous les workers PHP occupés par une requête moyenne, plus une requête la plus
         lourde.</dd>
-      <dt>Par défaut / Optimisé / Personnalisé</dt><dd>Les réglages par défaut des images v5, les réglages optimisés
-        pour votre situation, et les vôtres (« Personnalisé », à partir des réglages optimisés).</dd>
+      <dt>Par défaut / Optimisé / Personnalisé</dt><dd>Les paramètres par défaut des images v5, les paramètres optimisés
+        pour votre situation, et les vôtres (« Personnalisé », à partir des paramètres optimisés).</dd>
     </dl>
   </details>
   <div class="cards" id="cards"></div>
@@ -291,7 +291,7 @@ body[data-lang=fr] .ex.on h3::after { content: " · votre situation"; }
         behavior when twice the users come. Keep-alive must stay off for mod_php: the proxy parks its idle connections
         on the processes (p99 of 14 s measured).</p>
       <p data-l="fr">Le proxy termine HTTPS et garde les connexions des navigateurs : le conteneur ne reçoit que des
-        requêtes courtes. Bien réglé (keep-alive désactivé, assez de processus pour la mémoire), mod_php sert à peu près
+        requêtes courtes. Bien configuré (keep-alive désactivé, assez de processus pour la mémoire), mod_php sert à peu près
         autant d'utilisateurs que PHP-FPM, comme mesuré dans notre benchmark. La différence est dans les marges : la
         mémoire des processus, et le comportement quand les utilisateurs doublent. Le keep-alive doit rester désactivé
         pour mod_php : le proxy gare ses connexions inactives sur les processus (p99 de 14 s mesuré).</p></div>
@@ -304,7 +304,7 @@ body[data-lang=fr] .ex.on h3::after { content: " · votre situation"; }
       <p data-l="fr">Chaque connexion d'un navigateur occupe un processus mod_php : avec keep-alive, les connexions
         inactives (jusqu'à 6 par navigateur) occupent des processus pendant des secondes ; sans, chaque requête paie un
         handshake TCP et TLS, dans le processus lourd et dans le temps de page des utilisateurs, davantage sur les
-        réseaux mobiles. mod_php ne peut pas servir HTTP/2. PHP-FPM garde une connexion HTTP/2 par navigateur dans
+        réseaux mobiles. mod_php ne gère pas HTTP/2. PHP-FPM garde une connexion HTTP/2 par navigateur dans
         Apache : +63 % de pages dans notre benchmark avec des pages légères, moins avec des pages lourdes où PHP domine.</p></div>
     <div class="ex" id="ex-memory"><h3><span data-l="en">Memory and rushes</span><span data-l="fr">Mémoire et pics de charge</span></h3>
       <p data-l="en">The v5 default of the <code>apache</code> variant allows 150 processes: with requests of 100 MB, a rush starts
@@ -339,7 +339,7 @@ body[data-lang=fr] .ex.on h3::after { content: " · votre situation"; }
       <div class="legend" id="legend"></div>
     </div>
     <div class="hint"><span data-l="en">Page time when the number of users per container grows, with the settings selected in each card.
-      Dashed: FrankenPHP preview. The vertical line is your users per container, the dotted one the page time target.</span><span data-l="fr">Temps de page quand le nombre d'utilisateurs par conteneur augmente, avec les réglages
+      Dashed: FrankenPHP preview. The vertical line is your users per container, the dotted one the page time target.</span><span data-l="fr">Temps de page quand le nombre d'utilisateurs par conteneur augmente, avec les paramètres
       choisis dans chaque carte. En tirets : l'aperçu FrankenPHP. La ligne verticale indique vos utilisateurs par
       conteneur, la ligne pointillée la cible de temps de page.</span></div>
   </div>
@@ -378,13 +378,13 @@ body[data-lang=fr] .ex.on h3::after { content: " · votre situation"; }
       <li>Mémoire : base + par worker 6 MB plus la mémoire de la requête, plus une requête la plus lourde. Pic : la
         capacité CPU réduite par la contention des processus PHP (calibrée sur les pics mesurés) ; les requêtes
         au-delà s'accumulent dans la file.</li>
-      <li>Réglages optimisés : le plus d'utilisateurs dans 90 % de la mémoire du conteneur, puis le meilleur
-        comportement en pic, puis le moins de processus. En Personnalisé, les réglages que vous modifiez sont conservés
+      <li>Paramètres optimisés : le plus d'utilisateurs dans 90 % de la mémoire du conteneur, puis le meilleur
+        comportement en pic, puis le moins de processus. En Personnalisé, les paramètres que vous modifiez sont conservés
         et les autres sont optimisés autour.</li>
     </ul>
   </details>
   <div class="docs">
-    <a href="../variants.html#connections-and-processes"><b><span data-l="en">Apache settings</span><span data-l="fr">Réglages Apache</span></b><span data-l="en">Connections, processes and keep-alive of the apache and fpm variants</span><span data-l="fr">Connexions, processus et keep-alive des variantes apache et fpm</span></a>
+    <a href="../variants.html#connections-and-processes"><b><span data-l="en">Apache settings</span><span data-l="fr">Paramètres Apache</span></b><span data-l="en">Connections, processes and keep-alive of the apache and fpm variants</span><span data-l="fr">Connexions, processus et keep-alive des variantes apache et fpm</span></a>
     <a href="../fpm.html#number-of-workers-and-memory"><b><span data-l="en">PHP-FPM workers</span><span data-l="fr">Workers PHP-FPM</span></b><span data-l="en">Number of workers, memory and process manager</span><span data-l="fr">Nombre de workers, mémoire et process manager</span></a>
     <a href="../fpm.html#migrating-from-the-apache-variant"><b><span data-l="en">Migrating to fpm</span><span data-l="fr">Migrer vers fpm</span></b><span data-l="en">From the apache variant, in 4 steps</span><span data-l="fr">Depuis la variante apache, en 4 étapes</span></a>
   </div>
@@ -679,7 +679,7 @@ function flagsOf(k, d, r) {
   if (r.now.mem.worst > d.ram) f.push(['bad', T(`Allows ${poolOf(k, p)} PHP ${k === 'modphp' ? 'processes' : k === 'franken' ? 'threads' : 'workers'}: ${fmtMb(r.now.mem.worst)} when they all run, for ${fmtMb(d.ram)}. The users are counted up to the memory, beyond it the kernel kills processes.`,
     `Autorise ${poolOf(k, p)} ${k === 'modphp' ? 'processus' : k === 'franken' ? 'threads' : 'workers'} PHP : ${fmtMb(r.now.mem.worst)} quand ils tournent tous, pour ${fmtMb(d.ram)}. Les utilisateurs sont comptés jusqu'à la limite de mémoire, au-delà le noyau tue des processus.`)]);
 
-  if (r.containers === Infinity) f.push(['bad', T('Cannot serve a single user with these settings.', 'Ne peut servir aucun utilisateur avec ces réglages.')]);
+  if (r.containers === Infinity) f.push(['bad', T('Cannot serve a single user with these settings.', 'Ne peut servir aucun utilisateur avec ces paramètres.')]);
   return f;
 }
 
@@ -750,7 +750,7 @@ function adjustHtml(k, p, d) {
     h += slider(k, 'children', L(T('PHP workers', 'Workers PHP')), 1, 300, 1, p.children);
     h += slider(k, 'threads', L(T('Apache threads', 'Threads Apache')), 16, 2048, 16, p.threads);
   }
-  return `<div class="adjust-box">${h}<p class="hint">${L(T('The settings you change are kept, the other ones are optimized around them.', 'Les réglages que vous modifiez sont conservés, les autres sont optimisés autour.'))}</p></div>`;
+  return `<div class="adjust-box">${h}<p class="hint">${L(T('The settings you change are kept, the other ones are optimized around them.', 'Les paramètres que vous modifiez sont conservés, les autres sont optimisés autour.'))}</p></div>`;
 }
 
 function renderCards(d, res, best) {
@@ -776,13 +776,13 @@ function renderCards(d, res, best) {
       <div class="modes">${Object.entries(MODES).map(([m, t]) => `<button data-mode="${k}:${m}" class="${m === r.mode ? 'on' : ''}">${L(t)}</button>`).join('')}</div>
       <div class="stats">
         ${capStat}
-        ${fixed && r.over ? `<div class="stat impossible"><div class="k">${L(T('Not possible', 'Impossible'))}</div><p>${r.cap.users < 0.5 ? L(T('This container cannot serve a single user with these settings.', 'Ce conteneur ne peut servir aucun utilisateur avec ces réglages.')) : L(T(`${d.users} ${L(APPS[d.app].who)} need ${Math.ceil(d.users / (r.cap.users * HEADROOM))} containers of ${d.vcpu} CPU${d.vcpu > 1 ? 's' : ''} and ${fmtMb(d.ram)}, or bigger containers.`, `${d.users} ${L(APPS[d.app].who)} demandent ${Math.ceil(d.users / (r.cap.users * HEADROOM))} conteneurs de ${d.vcpu} CPU et ${fmtMb(d.ram)}, ou des conteneurs plus gros.`))}</p></div>
+        ${fixed && r.over ? `<div class="stat impossible"><div class="k">${L(T('Not possible', 'Impossible'))}</div><p>${r.cap.users < 0.5 ? L(T('This container cannot serve a single user with these settings.', 'Ce conteneur ne peut servir aucun utilisateur avec ces paramètres.')) : L(T(`${d.users} ${L(APPS[d.app].who)} need ${Math.ceil(d.users / (r.cap.users * HEADROOM))} containers of ${d.vcpu} CPU${d.vcpu > 1 ? 's' : ''} and ${fmtMb(d.ram)}, or bigger containers.`, `${d.users} ${L(APPS[d.app].who)} demandent ${Math.ceil(d.users / (r.cap.users * HEADROOM))} conteneurs de ${d.vcpu} CPU et ${fmtMb(d.ram)}, ou des conteneurs plus gros.`))}</p></div>
         <div class="stat"><div class="k">${L(T('Memory, worst case', 'Mémoire, pire cas'))}</div><div class="v ${memCls}">${fmtMb(r.now.mem.worst)}</div>${bar(r.now.mem.worst, d.ram, memCls === 'bad' ? 'var(--bad)' : 'var(--accent)')}<div class="s">${L(T('of', 'sur'))} ${fmtMb(d.ram)}</div></div>` : `
         <div class="stat"><div class="k">${L(T('Page time', 'Temps de page'))}</div><div class="v ${pageCls}">${r.now.page === Infinity ? L(T('overload', 'surcharge')) : fmtMs(r.now.page)}</div><div class="s">${L(T('target', 'cible'))} ${fmtMs(r.cap.slo)}</div></div>
         <div class="stat"><div class="k">${L(T('Twice the users, 5 min', 'Utilisateurs × 2, 5 min'))}</div><div class="v ${rushCls}">${rushTxt}</div><div class="s">${L(T('per page at the end', 'par page à la fin'))}</div></div>
         <div class="stat"><div class="k">${L(T('Memory, worst case', 'Mémoire, pire cas'))}</div><div class="v ${memCls}">${fmtMb(r.now.mem.worst)}</div>${bar(r.now.mem.worst, d.ram, memCls === 'bad' ? 'var(--bad)' : 'var(--accent)')}<div class="s">${L(T(`of ${fmtMb(d.ram)} · ${fmtMb(r.now.memAt)} at your load`, `sur ${fmtMb(d.ram)} · ${fmtMb(r.now.memAt)} à votre charge`))}</div></div>`}
       </div>
-      <table class="cmp"><tr><th>${L(T('Setting', 'Réglage'))}</th>${th}</tr>
+      <table class="cmp"><tr><th>${L(T('Setting', 'Paramètre'))}</th>${th}</tr>
         ${rows}
         ${impact(fixed ? L(T('Max users', 'Utilisateurs max')) : L(T('Containers', 'Conteneurs')), e => capacityText(d, e)[0], 'sep')}
         ${impact(L(T('Twice the users', 'Utilisateurs × 2')), e => (e.rush.oom ? 'OOM' : rushText(e)[0].replace(', timeouts', '')))}
@@ -818,8 +818,8 @@ function compose(k, p, d) {
     add(`      replicas: ${d.count === 'auto' ? Math.max(1, Math.min(999, evaluateOpt(k, d, p).containers)) : d.count}`, T('containers behind your load balancer', 'conteneurs derrière votre load balancer'));
     add('      resources:');
     add('        limits:');
-    add(`          cpus: "${d.vcpu}"`, T('the settings above are sized for this CPU', 'les réglages ci-dessus sont dimensionnés pour ce CPU'));
-    add(`          memory: ${d.ram}M`, T(`worst case of these settings: ${fmtMb(memory(k, d, p).worst)}`, `pire cas de ces réglages : ${fmtMb(memory(k, d, p).worst)}`));
+    add(`          cpus: "${d.vcpu}"`, T('the settings above are sized for this CPU', 'les paramètres ci-dessus sont calibrés pour ce CPU'));
+    add(`          memory: ${d.ram}M`, T(`worst case of these settings: ${fmtMb(memory(k, d, p).worst)}`, `pire cas de ces paramètres : ${fmtMb(memory(k, d, p).worst)}`));
   };
   add('services:');
   if (k === 'modphp') {
@@ -980,9 +980,9 @@ function criteria(d) {
     { for: 'modphp', n: T('Simplicity', 'Simplicité'), t: T('one process, one configuration', 'un processus, une configuration'),
       p: T('<code>php_value</code> and <code>php_flag</code> in <code>.htaccess</code> work, as some WordPress plugins and older applications expect; with PHP-FPM, Apache rejects them (error 500) and they move to <code>.user.ini</code>.',
         "<code>php_value</code> et <code>php_flag</code> dans <code>.htaccess</code> fonctionnent, comme l'attendent certains plugins WordPress et des applications anciennes ; avec PHP-FPM, Apache les rejette (erreur 500) et ils passent dans <code>.user.ini</code>.") },
-    { for: 'apachefpm', n: T('Room to grow', 'Marge pour grandir'), t: T('PHP and connections sized apart', 'PHP et connexions dimensionnés à part'),
+    { for: 'apachefpm', n: T('Room to grow', 'Marge pour grandir'), t: T('PHP and connections sized apart', 'PHP et connexions calibrés séparément'),
       p: T('The PHP workers are set for the CPU and the memory, the Apache threads for the connections: HTTPS in the container, HTTP/2, more static files or more visitors need no more PHP processes.',
-        "Les workers PHP se règlent selon le CPU et la mémoire, les threads Apache selon les connexions : HTTPS dans le conteneur, HTTP/2, plus de fichiers statiques ou plus de visiteurs ne demandent pas plus de processus PHP.") },
+        "Les workers PHP se configurent selon le CPU et la mémoire, les threads Apache selon les connexions : HTTPS dans le conteneur, HTTP/2, plus de fichiers statiques ou plus de visiteurs ne demandent pas plus de processus PHP.") },
     { for: 'apachefpm', n: T('Isolation', 'Isolation'), t: T('PHP apart from the web server', 'PHP à part du serveur web'),
       p: T('The Apache threads that serve the static files and hold the connections never run PHP; a crash or a leak hits one PHP worker, which <code>PHP_FPM_PM_MAX_REQUESTS</code> can recycle.',
         "Les threads Apache qui servent les fichiers statiques et gardent les connexions n'exécutent jamais PHP ; un crash ou une fuite touche un seul worker PHP, que <code>PHP_FPM_PM_MAX_REQUESTS</code> peut recycler.") },
@@ -1009,7 +1009,7 @@ function renderVerdict(d, res, best, why) {
     ? ctn(e.containers, e.containers === Infinity ? '–' : e.containers)
     : `${fr ? "jusqu'à" : 'up to'} ${fmtUsers(e.total)} ${who}`;
   const modes = `mod_php ${L(MODES[m.mode]).toLowerCase()}, PHP-FPM ${L(MODES[f.mode]).toLowerCase()}`;
-  let html = `<p class="hint">${L(T(`With the settings selected in the cards: ${modes}.`, `Avec les réglages choisis dans les cartes : ${modes}.`))}</p>`;
+  let html = `<p class="hint">${L(T(`With the settings selected in the cards: ${modes}.`, `Avec les paramètres choisis dans les cartes : ${modes}.`))}</p>`;
   let warn = false;
   if (best) {
     html += L(T(`<p><b>Use ${OPTIONS[best].name}</b> (${OPTIONS[best].tag.en}): ${reach(res[best])}${d.count === 'auto' ? ` of ${cpu}` : ` with ${ctn(d.count)} of ${cpu}`} for your ${d.users} ${who}, because ${why.en}.</p>`,
@@ -1028,11 +1028,11 @@ function renderVerdict(d, res, best, why) {
   const fo = res.franken.sets.optimized, ref = res[best || 'apachefpm'];
   const frGain = Math.round((fo.cap.users - ref.cap.users) / Math.max(0.1, ref.cap.users) * 100);
   html += L(T(`<p class="hint">FrankenPHP (v6 preview): ${d.workerOk ? `${frGain >= 0 ? '+' : ''}${frGain}% of users here with its optimized settings and its worker mode, an estimate` : 'no worker mode for WordPress, no gain here'}.</p>`,
-    `<p class="hint">FrankenPHP (aperçu v6) : ${d.workerOk ? `${frGain >= 0 ? '+' : ''}${frGain} % d'utilisateurs ici avec ses réglages optimisés et son mode worker, une estimation` : 'pas de mode worker pour WordPress, aucun gain ici'}.</p>`));
+    `<p class="hint">FrankenPHP (aperçu v6) : ${d.workerOk ? `${frGain >= 0 ? '+' : ''}${frGain} % d'utilisateurs ici avec ses paramètres optimisés et son mode worker, une estimation` : 'pas de mode worker pour WordPress, aucun gain ici'}.</p>`));
   $('verdict').innerHTML = `<div class="verdict ${warn ? 'warn' : ''}">${html}</div>`;
   const ms = measures(d, res);
   $('why-title').textContent = best || !ms.length ? L(T('The numbers', 'Les chiffres')) : L(T('Small differences, not enough to choose', 'Petites différences, pas assez pour choisir'));
-  $('why').innerHTML = ms.length ? ms.map(tile).join('') : tile({ n: '≈', t: T('same numbers', 'mêmes chiffres'), p: T('Same users, page time, memory and rush with these settings.', 'Mêmes utilisateurs, temps de page, mémoire et comportement en pic avec ces réglages.') });
+  $('why').innerHTML = ms.length ? ms.map(tile).join('') : tile({ n: '≈', t: T('same numbers', 'mêmes chiffres'), p: T('Same users, page time, memory and rush with these settings.', 'Mêmes utilisateurs, temps de page, mémoire et comportement en pic avec ces paramètres.') });
   $('crit-title').textContent = L(T('What the numbers do not show', 'Ce que les chiffres ne montrent pas'));
   $('crit').innerHTML = criteria(d).map(tile).join('');
   $('ex-proxy').classList.toggle('on', d.front === 'proxy');

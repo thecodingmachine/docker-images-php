@@ -8,6 +8,8 @@
 
 Mount or copy your application in the working directory.
 
+<figure><img src="assets/img/images.svg" alt="The 3 variants in slim, fat and node images" width="760"></figure>
+
 ## cli
 
 The *cli* images expect a command: override the Docker *command*, never the *entrypoint* (it configures PHP, the

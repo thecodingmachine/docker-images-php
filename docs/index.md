@@ -1,28 +1,36 @@
-# thecodingmachine/php documentation
+<div class="hero">
+<h1>PHP images for Docker, <em>configured with environment variables</em></h1>
+<p>General purpose images: <em>cli</em>, <em>apache</em> and <em>fpm</em> variants, slim and fat. The full list of images and the quick start are in the <a href="https://github.com/thecodingmachine/docker-images-php#readme">README</a>.</p>
+<div class="chips"><span>8.4-v5-apache</span><span>8.4-v5-fpm</span><span>8.4-v5-cli</span><span>8.4-v5-slim-apache</span><span>8.4-v5-apache-node24</span></div>
+<pre><code>docker run -p 80:80 -v "$PWD":/var/www/html \
+  -e PHP_EXTENSION_XDEBUG=1 -e PHP_INI_MEMORY_LIMIT=1g \
+  thecodingmachine/php:8.4-v5-apache</code></pre>
+</div>
 
-General purpose PHP images for Docker: *cli*, *apache* and *fpm* variants, slim and fat images, configured with
-environment variables. The list of images and the quick start are in the
-[README](https://github.com/thecodingmachine/docker-images-php#readme).
+## Choose and tune {#choose-and-size}
 
-## Choose and size
+<div class="home-cards">
+<a class="card" href="tuning/"><b>Tuning simulator</b><span>Your kind of application and your number of users give the variant to use and its settings.</span><span class="tag">Interactive</span></a>
+<a class="card" href="variants.html"><b>Variants</b><span><em>cli</em>, <em>apache</em> (document root, ports, modules, connections) and <em>fpm</em>.</span></a>
+<a class="card" href="fpm.html"><b>The fpm variant</b><span>Built-in Apache or your own web server, constraints of PHP-FPM, migration from <em>apache</em>.</span></a>
+<a class="card" href="reverse-proxy/"><b>Behind a reverse proxy</b><span>Trusted proxies, client IP and HTTPS, checked step by step.</span><span class="tag">Interactive</span></a>
+</div>
 
-- [Tuning simulator](tuning/): pick your kind of application and your number of users, get the variant to use and
-  its settings.
-- [Variants](variants.md): *cli*, *apache* (document root, ports, modules, connections) and *fpm*.
-- [Serving with the fpm variant](fpm.md): built-in Apache or your own web server, constraints of PHP-FPM, migration from
-  the *apache* variant.
+## Configure {#configure}
 
-## Configure
+<div class="home-cards">
+<a class="card" href="extensions.html"><b>PHP extensions</b><span>Enable or disable extensions with <code>PHP_EXTENSION_*</code>.</span></a>
+<a class="card" href="php-configuration.html"><b>PHP configuration</b><span>Any <code>php.ini</code> parameter with <code>PHP_INI_*</code>.</span></a>
+<a class="card" href="processes.html"><b>Processes</b><span>Startup commands, cron jobs and daemons.</span></a>
+<a class="card" href="debugging/"><b>Debugging, profiling, coverage</b><span>From your needs to the tools to load and the configuration of your IDE and AI agent.</span><span class="tag">Interactive</span></a>
+<a class="card" href="advanced.html"><b>Advanced features</b><span>Permissions, NodeJS, Composer, locales, SSH keys, Kubernetes.</span></a>
+</div>
 
-- [PHP extensions](extensions.md)
-- [PHP configuration (php.ini)](php-configuration.md)
-- [Processes: startup commands, cron jobs and daemons](processes.md)
-- [Debugging, profiling, coverage](debugging/): from your needs, the tools to load in development, in the CI and in production, and the configuration of your IDE, your AI agent and each environment
-- [Advanced features](advanced.md)
+## Project {#project}
 
-## Project
+<div class="home-cards">
+<a class="card" href="security.html"><b>Security</b><span>How PHP security releases reach the images.</span></a>
+<a class="card" href="contributing.html"><b>Contributing</b><span>Generated files, builds and tests.</span></a>
+</div>
 
-- [Security](security.md)
-- [Contributing](contributing.md)
-
-Coming with v6: a [FrankenPHP](https://frankenphp.dev/) variant, previewed in the [tuning simulator](tuning/).
+Coming with v6: a <a href="https://frankenphp.dev/">FrankenPHP</a> variant, previewed in the <a href="tuning/">tuning simulator</a>.

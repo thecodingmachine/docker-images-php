@@ -16,6 +16,8 @@ travail (`/var/www/html` pour *apache* et *fpm*, `/usr/src/app` pour *cli*) et *
 - votre application PHP peut modifier n'importe quel fichier de votre projet ;
 - vous pouvez modifier n'importe quel fichier créé par le conteneur.
 
+<figure><img src="../assets/img/permissions.fr.svg" alt="L’utilisateur docker prend l’UID du propriétaire du projet monté" width="760"></figure>
+
 Si cet ID est déjà pris par un compte système de l'image (par ex. `998`, utilisé par `systemd-network` dans l'image
 et souvent par l'utilisateur `gitlab-runner` sur les machines de CI), ce compte système est déplacé vers un autre ID :
 les commandes sont toujours lancées par l'utilisateur `docker`.
@@ -120,14 +122,14 @@ Attention : les arguments de build sont visibles dans l'historique de l'image. P
 ## Kubernetes {#kubernetes}
 
 L'entrypoint utilise `sudo` : l'utilisateur `docker` doit modifier la configuration de PHP en tant que `root`. Le
-réglage de sécurité Kubernetes `allowPrivilegeEscalation: false` interdit `sudo` et casse l'image, avec ce message dans
+paramètre de sécurité Kubernetes `allowPrivilegeEscalation: false` interdit `sudo` et casse l'image, avec ce message dans
 les logs :
 
 ```
 sudo: effective uid is not 0, is /usr/bin/sudo on a file system with the 'nosuid' option set or an NFS file system without root privileges?
 ```
 
-Ne réglez jamais cette option à `false` :
+Ne passez jamais cette option à `false` :
 
 ```yml
 apiVersion: v1

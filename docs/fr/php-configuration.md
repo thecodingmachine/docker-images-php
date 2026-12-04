@@ -9,9 +9,9 @@ fourni avec PHP. La variable `TEMPLATE_PHP_INI` choisit plutôt celui de *produc
 TEMPLATE_PHP_INI=production
 ```
 
-## Régler les paramètres de php.ini {#setting-phpini-parameters}
+## Définir les paramètres de php.ini {#setting-phpini-parameters}
 
-Les variables d'environnement `PHP_INI_<paramètre>` règlent n'importe quel paramètre de `php.ini` :
+Les variables d'environnement `PHP_INI_<paramètre>` définissent n'importe quel paramètre de `php.ini` :
 
 ```yml
 services:
