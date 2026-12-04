@@ -133,5 +133,8 @@ if (matchMedia('(max-width: 900px)').matches) document.querySelector('nav.side d
 })();
 {%- endif %}
 </script>
+{%- if page.name == 'images.md' %}
+<script src="{{ '/assets/js/tag-picker.js' | relative_url }}"></script>
+{%- endif %}
 </body>
 </html>
