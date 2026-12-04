@@ -311,15 +311,22 @@ ONBUILD RUN sudo -E PHP_EXTENSIONS="$PHP_EXTENSIONS" /usr/local/bin/install_sele
 # |--------------------------------------------------------------------------
 # |
 # | Supercronic is a drop-in replacement for cron (for containers).
+# | The CI passes the latest release (see .github/package-versions.sh), the default values below are those of the local builds.
 # |
-ENV SUPERCRONIC_OPTIONS=""
+ARG SUPERCRONIC_VERSION=v0.2.52
+ARG SUPERCRONIC_SHA1SUM_AMD64=ceb24d8f00dd413eae87e7ff0b3b10d065acbf98
+ARG SUPERCRONIC_SHA1SUM_ARM64=142ec4bf0bbea1aef833ff03a2e720734d3e6d3f
+ENV SUPERCRONIC_OPTIONS="" \
+    SUPERCRONIC_VERSION=${SUPERCRONIC_VERSION} \
+    SUPERCRONIC_SHA1SUM_AMD64=${SUPERCRONIC_SHA1SUM_AMD64} \
+    SUPERCRONIC_SHA1SUM_ARM64=${SUPERCRONIC_SHA1SUM_ARM64}
 ONBUILD ARG INSTALL_CRON
 ONBUILD RUN if [ -n "$INSTALL_CRON" ]; then \
      SUPERCRONIC="supercronic-${TARGETOS}-${TARGETARCH}" \
-     && SUPERCRONIC_URL="https://github.com/aptible/supercronic/releases/download/v0.2.49/${SUPERCRONIC}" \
+     && SUPERCRONIC_URL="https://github.com/aptible/supercronic/releases/download/${SUPERCRONIC_VERSION}/${SUPERCRONIC}" \
      && echo ${SUPERCRONIC_URL} \
-     && if [ "$TARGETARCH" = "arm64" ]; then SUPERCRONIC_SHA1SUM=0b6c5bb743e0b0dafed1132198c81807927ac413; \
-        elif [ "$TARGETARCH" = "amd64" ]; then SUPERCRONIC_SHA1SUM=e63c11a9726b775a6a11801e81af4f3fb926aa68; \
+     && if [ "$TARGETARCH" = "arm64" ]; then SUPERCRONIC_SHA1SUM=${SUPERCRONIC_SHA1SUM_ARM64}; \
+        elif [ "$TARGETARCH" = "amd64" ]; then SUPERCRONIC_SHA1SUM=${SUPERCRONIC_SHA1SUM_AMD64}; \
         else echo "Target arch '${TARGETARCH}' is not supported"; exit 1; fi \
      && curl -fsSLO --retry 5 --retry-delay 2 "${SUPERCRONIC_URL}" \
      && echo "${SUPERCRONIC_SHA1SUM} ${SUPERCRONIC}" | sha1sum -c - \

@@ -3,6 +3,9 @@
 
 ### Minor changes
 
+* **2026-12-04**
+  * Security: Supercronic 0.2.52 (Go stdlib vulnerabilities, 4 high). Each build of the CI now installs the latest release of Supercronic, the default version only applies to the local builds
+
 * **2026-11-20**
   * Each PHP version is rebuilt within a day when sury publishes new packages, instead of waiting for the weekly build. During a security release, the watch checks every 5 minutes and keeps the state of the images in the description of the issue, with a comment every 30 minutes at most when it changes. See the [security process](docs/security.md)
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Prints the --set options of docker buildx bake giving the versions of the PHP (sury) and NodeJS (nodesource)
+# Prints the --set options of docker buildx bake giving the versions of the PHP (sury), NodeJS (nodesource) and supercronic
 # packages of a bake group, for one arch: the layers that install them are rebuilt only when these versions change.
 # The version of the PHP packages is also the label com.thecodingmachine.php.package of the images, read by php-watch.sh.
 # PHP_PACKAGE_VERSION, when set, replaces the version read from sury.
@@ -25,4 +25,18 @@ for NODE_VERSION in $(jq -r '[.target[].args.NODE_VERSION // empty] | unique | .
     | awk '$1 == "Package:" {match_ = ($2 == "nodejs")} match_ && $1 == "Version:" {print $2}' \
     | sort -V | tail -n 1)
   echo "--set=*-node${NODE_VERSION}.args.NODE_PACKAGE_VERSION=${NODE_PACKAGE_VERSION}"
+done
+
+# Latest release of supercronic and the SHA1 of its binaries, read from its release notes
+SUPERCRONIC_RELEASE=$(gh api repos/aptible/supercronic/releases/latest)
+SUPERCRONIC_VERSION=$(jq -r '.tag_name' <<< "${SUPERCRONIC_RELEASE}")
+echo "--set=*.args.SUPERCRONIC_VERSION=${SUPERCRONIC_VERSION}"
+for SUPERCRONIC_ARCH in amd64 arm64; do
+  SUPERCRONIC_SHA1SUM=$(jq -r '.body' <<< "${SUPERCRONIC_RELEASE}" | tr -d '\r' \
+    | awk -v a="${SUPERCRONIC_ARCH}" '$0 ~ "releases/download/[^/]+/supercronic-linux-" a " " {getline; sub(/.*SHA1SUM=/, ""); print $1}')
+  if ! [[ "${SUPERCRONIC_SHA1SUM}" =~ ^[0-9a-f]{40}$ ]]; then
+    echo "No SHA1 of supercronic-linux-${SUPERCRONIC_ARCH} in the release notes of supercronic ${SUPERCRONIC_VERSION}" >&2
+    exit 1
+  fi
+  echo "--set=*.args.SUPERCRONIC_SHA1SUM_${SUPERCRONIC_ARCH^^}=${SUPERCRONIC_SHA1SUM}"
 done
