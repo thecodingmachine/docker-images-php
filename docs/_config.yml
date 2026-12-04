@@ -1,3 +1,9 @@
 title: thecodingmachine/php
 description: General purpose PHP images for Docker
 baseurl: /docker-images-php
+description_fr: Images PHP généralistes pour Docker
+defaults:
+  - scope:
+      path: fr
+    values:
+      lang: fr

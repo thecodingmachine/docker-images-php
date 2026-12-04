@@ -18,7 +18,9 @@ or `utils/README.blueprint.md`, then run:
 $ make blueprint
 ```
 
-The pages of the `docs` directory are not generated: edit them directly.
+The pages of the `docs` directory are not generated: edit them directly. Each English page has its French
+translation in `docs/fr/` (same file name), to update with it; the interactive pages (`tuning/`, `reverse-proxy/`,
+`debugging/`) hold both languages in the same file.
 
 The images of a PHP version share their first layers (see `utils/docker-bake.blueprint.hcl`):
 
