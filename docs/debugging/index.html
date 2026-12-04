@@ -1,8 +1,11 @@
 ---
 layout: default
 title: Debugging, profiling, coverage
+title_fr: Débogage, profilage, couverture
+bilingual: true
 wide: true
 description: Start from your needs in development, CI and production, get the fewest tools that cover them, and a ready-to-use configuration for your IDE, your CI and your AI agent.
+description_fr: Partez de vos besoins en développement, en CI et en production, obtenez le moins d'outils qui les couvrent, et une configuration prête à l'emploi pour votre IDE, votre CI et votre agent IA.
 ---
 <style>
 .lead { color: var(--muted); margin: 0; max-width: 860px; }
@@ -50,8 +53,6 @@ section.panel > h3 { font-size: 15px; margin: 18px 0 6px; }
 .use { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; font-size: 14px; min-width: 0; }
 .use h3 { margin: 0 0 4px; font-size: 15px; }
 .use pre { font-size: 12px; margin: 6px 0; white-space: pre-wrap; word-break: break-all; }
-body[data-lang=fr] [data-l=en], body:not([data-lang=fr]) [data-l=fr] { display: none !important; }
-.lang { float: right; margin-top: 4px; }
 .needs { display: table; width: 100%; min-width: 900px; font-size: 14px; }
 .needs th.env { text-align: center; }
 .needs th.env small { display: block; font-weight: 400; font-size: 11.5px; }
@@ -181,7 +182,6 @@ details.fold[open] > summary { margin-bottom: 10px; }
 #ide-desc:empty { display: none; }
 </style>
 
-<div class="lang chips" id="lang"><button data-v="en">English</button><button data-v="fr">Français</button></div>
 <h1><span data-l="en">Debugging, profiling, coverage</span><span data-l="fr">Débogage, profilage, couverture</span></h1>
 <p class="lead" data-l="en">Tell your needs: the page picks the fewest tools of the fat images, then gives the
   configuration of your IDE, your AI agent and each environment.</p>
@@ -1115,8 +1115,7 @@ function details(o, env) {
 // ---------------------------------------------------------------- State in the URL
 function readHash() {
   const h = new URLSearchParams(location.hash.slice(1));
-  lang = h.get('lang') || ((navigator.language || '').startsWith('fr') ? 'fr' : 'en');
-  if (!['en', 'fr'].includes(lang)) lang = 'en';
+  lang = h.get('lang') === 'fr' ? 'fr' : 'en';
   Object.assign(ctx, DEFAULTS);
   for (const k of Object.keys(CHOICES)) {
     const v = h.get(k);
@@ -1142,7 +1141,6 @@ function writeHash() {
 function render() {
   document.body.dataset.lang = lang;
   document.documentElement.lang = lang;
-  document.querySelectorAll('#lang button').forEach(b => b.classList.toggle('on', b.dataset.v === lang));
   // The plans of the CI and the live environments first: development reuses their tools when it can
   reuse = new Set();
   const ci = plan('ci'), live = plan('live');
@@ -1172,7 +1170,6 @@ function keepPlace(el, find) {
   const n = top === null ? null : find();
   if (n) window.scrollBy(0, n.getBoundingClientRect().top - top);
 }
-$('lang').onclick = (e) => { const v = e.target.dataset.v; if (v) { lang = v; render(); } };
 $('needs').onclick = (e) => {
   const v = e.target.dataset.f, seg = e.target.closest('.seg');
   if (v && seg && !e.target.getAttribute('aria-disabled')) { freq[seg.dataset.k] = v; keepPlace(seg, () => document.querySelector(`.seg[data-k="${seg.dataset.k}"]`)); }

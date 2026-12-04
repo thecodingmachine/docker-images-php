@@ -32,7 +32,12 @@ h3 { font-size: 17px; margin: 24px 0 8px; }
 header.site { display: flex; align-items: baseline; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--line); background: var(--panel); }
 header.site .brand { font-weight: 700; color: var(--ink); text-decoration: none; font-size: 16px; }
 header.site .release { color: var(--muted); font-size: 13px; }
-header.site .repo { margin-left: auto; font-size: 14px; }
+header.site .langs { margin-left: auto; display: flex; gap: 2px; font-size: 13px; }
+header.site .langs a { padding: 2px 8px; border-radius: 6px; color: var(--muted); text-decoration: none; }
+header.site .langs a[aria-current] { background: var(--soft); color: var(--accent); font-weight: 600; }
+header.site .repo { font-size: 14px; }
+/* Pages in both languages: data-l="en" and data-l="fr" elements, the language of the body shows */
+body[data-lang=fr] [data-l=en], body:not([data-lang=fr]) [data-l=fr] { display: none !important; }
 .layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 32px; max-width: 1200px; margin: 0 auto; padding: 0 16px; }
 body.wide .layout { max-width: 1520px; }
 nav.side { padding-top: 24px; font-size: 14px; }

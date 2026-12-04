@@ -1,30 +1,66 @@
 <!doctype html>
-<html lang="en">
+{%- assign lang = page.lang | default: 'en' -%}
+{%- if lang == 'fr' -%}{%- assign en_url = page.url | remove_first: '/fr' -%}{%- assign fr_url = page.url -%}
+{%- else -%}{%- assign en_url = page.url -%}{%- assign fr_url = page.url | prepend: '/fr' -%}{%- endif -%}
+{%- assign title = page.title -%}{%- if lang == 'fr' and page.title_fr -%}{%- assign title = page.title_fr -%}{%- endif %}
+<html lang="{{ lang }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% if page.title and page.url != "/" %}{{ page.title }} · {% endif %}{{ site.title }}</title>
-<meta name="description" content="{{ page.description | default: site.description }}">
+<title>{% if title and page.url != "/" and page.url != "/fr/" %}{{ title }} · {% endif %}{{ site.title }}</title>
+<meta name="description" content="{% if lang == 'fr' %}{{ page.description_fr | default: page.description | default: site.description_fr }}{% else %}{{ page.description | default: site.description }}{% endif %}">
 <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+{%- if page.bilingual %}
+<link rel="alternate" hreflang="en" href="{{ page.url | relative_url }}">
+<link rel="alternate" hreflang="fr" href="{{ page.url | relative_url }}#lang=fr">
+{%- else %}
+<link rel="alternate" hreflang="en" href="{{ en_url | relative_url }}">
+<link rel="alternate" hreflang="fr" href="{{ fr_url | relative_url }}">
+{%- endif %}
 </head>
-<body{% if page.wide %} class="wide"{% endif %}>
+<body class="{% if page.wide %}wide{% endif %}" data-lang="{{ lang }}">
 <header class="site">
-  <a class="brand" href="{{ '/' | relative_url }}">thecodingmachine/php</a>
-  <span class="release">v5 documentation</span>
+  {%- if page.bilingual %}
+  <a class="brand" href="{{ '/' | relative_url }}" data-l="en">thecodingmachine/php</a>
+  <a class="brand" href="{{ '/fr/' | relative_url }}" data-l="fr">thecodingmachine/php</a>
+  <span class="release"><span data-l="en">v5 documentation</span><span data-l="fr">documentation v5</span></span>
+  {%- else %}
+  <a class="brand" href="{{ '/' | relative_url }}{% if lang == 'fr' %}fr/{% endif %}">thecodingmachine/php</a>
+  <span class="release">{% if lang == 'fr' %}documentation v5{% else %}v5 documentation{% endif %}</span>
+  {%- endif %}
+  <nav class="langs" aria-label="Language">
+    {%- if page.bilingual %}
+    <a href="#" data-set-lang="en" hreflang="en">English</a><a href="#lang=fr" data-set-lang="fr" hreflang="fr">Français</a>
+    {%- else %}
+    <a href="{{ en_url | relative_url }}" hreflang="en"{% if lang == 'en' %} aria-current="true"{% endif %}>English</a><a href="{{ fr_url | relative_url }}" hreflang="fr"{% if lang == 'fr' %} aria-current="true"{% endif %}>Français</a>
+    {%- endif %}
+  </nav>
   <a class="repo" href="https://github.com/thecodingmachine/docker-images-php">GitHub</a>
 </header>
 <div class="layout">
   <nav class="side" aria-label="Documentation">
     <details open>
       <summary>Menu</summary>
-      {% for section in site.data.nav %}
-      <h4>{{ section.title }}</h4>
+      {%- for section in site.data.nav %}
+      {%- if page.bilingual %}
+      <h4><span data-l="en">{{ section.title }}</span><span data-l="fr">{{ section.title_fr }}</span></h4>
+      {%- else %}
+      <h4>{% if lang == 'fr' %}{{ section.title_fr }}{% else %}{{ section.title }}{% endif %}</h4>
+      {%- endif %}
       <ul>
-        {% for item in section.items %}
+        {%- for item in section.items %}
+        {%- if item.bilingual %}{%- assign item_fr = item.url | append: '#lang=fr' -%}{%- else -%}{%- assign item_fr = item.url | prepend: '/fr' -%}{%- endif %}
+        {%- if page.bilingual %}
+        <li data-l="en"><a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
+        <li data-l="fr"><a href="{{ item_fr | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title_fr }}</a></li>
+        {%- elsif lang == 'fr' %}
+        <li><a href="{{ item_fr | relative_url }}"{% if page.url == item_fr %} aria-current="page"{% endif %}>{{ item.title_fr }}</a></li>
+        {%- else %}
         <li><a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
-        {% endfor %}
+        {%- endif %}
+        {%- endfor %}
       </ul>
-      {% endfor %}
+      {%- endfor %}
     </details>
   </nav>
   <main class="content">
@@ -37,6 +73,27 @@
 </footer>
 <script>
 if (matchMedia('(max-width: 860px)').matches) document.querySelector('nav.side details').removeAttribute('open');
+{%- if page.bilingual %}
+// One page in both languages: the lang parameter of the URL hash picks French, English otherwise
+(() => {
+  const titles = { en: {{ page.title | append: ' · ' | append: site.title | jsonify }}, fr: {{ page.title_fr | default: page.title | append: ' · ' | append: site.title | jsonify }} };
+  const apply = () => {
+    const lang = new URLSearchParams(location.hash.slice(1)).get('lang') === 'fr' ? 'fr' : 'en';
+    document.body.dataset.lang = lang;
+    document.documentElement.lang = lang;
+    document.title = titles[lang];
+    document.querySelectorAll('[data-set-lang]').forEach(a => a.toggleAttribute('aria-current', a.dataset.setLang === lang));
+  };
+  document.querySelectorAll('[data-set-lang]').forEach(a => a.addEventListener('click', (e) => {
+    e.preventDefault();
+    const h = new URLSearchParams(location.hash.slice(1));
+    h.set('lang', a.dataset.setLang);
+    location.hash = h.toString();
+  }));
+  window.addEventListener('hashchange', apply);
+  apply();
+})();
+{%- endif %}
 </script>
 </body>
 </html>

@@ -1,8 +1,11 @@
 ---
 layout: default
 title: Tuning simulator
+title_fr: Simulateur de réglages
+bilingual: true
 wide: true
 description: Choose between mod_php, PHP-FPM and FrankenPHP and size their settings for your application, your users and your servers.
+description_fr: Choisissez entre mod_php, PHP-FPM et FrankenPHP et dimensionnez leurs réglages pour votre application, vos utilisateurs et vos serveurs.
 ---
 <style>
 .lead { color: var(--muted); margin: 0; max-width: 860px; }
@@ -124,6 +127,7 @@ details.more > summary { cursor: pointer; font-size: 13px; color: var(--accent);
 .ex.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 6%, transparent); }
 .ex.on p { color: var(--ink); }
 .ex.on h3::after { content: " · your situation"; color: var(--accent); font-weight: 600; font-size: 12px; }
+body[data-lang=fr] .ex.on h3::after { content: " · votre situation"; }
 .bar .mark { background: #fff; box-shadow: 0 0 0 1px var(--ink); width: 3px; }
 .docs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
 .docs a { display: block; background: var(--soft); border-radius: 8px; padding: 10px 12px; text-decoration: none; color: var(--ink); font-size: 13px; }
@@ -133,15 +137,19 @@ details.more > summary { cursor: pointer; font-size: 13px; color: var(--accent);
 @media (max-width: 560px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .legend-box dl { grid-template-columns: minmax(0, 1fr); } .cmp th:first-child { width: 40%; } }
 </style>
 
-<h1>Tuning simulator: mod_php, PHP-FPM or FrankenPHP</h1>
-<p class="lead">Pick the situation closest to yours: each way to serve PHP shows what its default settings give, and
+<h1><span data-l="en">Tuning simulator: mod_php, PHP-FPM or FrankenPHP</span><span data-l="fr">Simulateur de réglages : mod_php, PHP-FPM ou FrankenPHP</span></h1>
+<p class="lead" data-l="en">Pick the situation closest to yours: each way to serve PHP shows what its default settings give, and
   the settings optimized for your situation. It is a model calibrated on our
   <a href="https://github.com/thecodingmachine/docker-images-php/blob/v5/benchmarks/capacity/README.md">benchmarks</a>,
   not a load test: use it to choose and to start, then measure.</p>
+<p class="lead" data-l="fr">Choisissez la situation la plus proche de la vôtre : chaque façon de servir PHP montre ce que
+  donnent ses réglages par défaut, et les réglages optimisés pour votre situation. C'est un modèle calibré sur nos
+  <a href="https://github.com/thecodingmachine/docker-images-php/blob/v5/benchmarks/capacity/README.md">benchmarks</a>,
+  pas un test de charge : servez-vous-en pour choisir et pour démarrer, puis mesurez.</p>
 
 <section class="panel" id="situation">
-  <h2><span class="step">1</span>Your situation</h2>
-  <div class="label">Application</div>
+  <h2><span class="step">1</span><span data-l="en">Your situation</span><span data-l="fr">Votre situation</span></h2>
+  <div class="label"><span data-l="en">Application</span><span data-l="fr">Application</span></div>
   <div class="apps" id="apps"></div>
 
   <div class="dials">
@@ -149,63 +157,63 @@ details.more > summary { cursor: pointer; font-size: 13px; color: var(--accent);
       <div class="label" id="users-label">Users at the busiest moment</div>
       <div class="value" id="v-users"></div>
       <div class="chips" id="users"></div>
-      <div class="hint">Simultaneous users of the application, all servers together.</div>
+      <div class="hint"><span data-l="en">Simultaneous users of the application, all servers together.</span><span data-l="fr">Utilisateurs simultanés de l'application, tous serveurs confondus.</span></div>
     </div>
     <div class="dial">
-      <div class="label">Average response time</div>
+      <div class="label"><span data-l="en">Average response time</span><span data-l="fr">Temps de réponse moyen</span></div>
       <div class="value" id="v-wall"></div>
       <input type="range" id="wall" min="0" max="1000">
-      <div class="hint">Of a PHP request, as measured in production (APM, access log) or by your profiler in prod mode.</div>
+      <div class="hint"><span data-l="en">Of a PHP request, as measured in production (APM, access log) or by your profiler in prod mode.</span><span data-l="fr">D'une requête PHP, tel que mesuré en production (APM, access log) ou par votre profileur en mode prod.</span></div>
     </div>
     <div class="dial">
-      <div class="label">Memory per request</div>
+      <div class="label"><span data-l="en">Memory per request</span><span data-l="fr">Mémoire par requête</span></div>
       <div class="value" id="v-mem"></div>
       <input type="range" id="mem" min="0" max="1000">
-      <div class="hint">Average peak of a request (<code>memory_get_peak_usage()</code>, profiler).</div>
+      <div class="hint"><span data-l="en">Average peak of a request (<code>memory_get_peak_usage()</code>, profiler).</span><span data-l="fr">Pic moyen d'une requête (<code>memory_get_peak_usage()</code>, profileur).</span></div>
     </div>
   </div>
 
   <div class="duo">
     <div class="box">
-      <div class="label">In front of the containers</div>
+      <div class="label"><span data-l="en">In front of the containers</span><span data-l="fr">Devant les conteneurs</span></div>
       <div class="chips" id="front" style="margin-top:8px">
-        <button data-v="proxy">Reverse proxy</button>
-        <button data-v="https">HTTPS served by the container</button>
+        <button data-v="proxy"><span data-l="en">Reverse proxy</span><span data-l="fr">Reverse proxy</span></button>
+        <button data-v="https"><span data-l="en">HTTPS served by the container</span><span data-l="fr">HTTPS servi par le conteneur</span></button>
       </div>
       <div class="hint" id="front-hint"></div>
       <div id="mix-box">
-        <div class="mix"><span>Desktop</span><input type="range" id="mobile" min="0" max="100" step="5"><span>Mobile</span><output id="o-mobile"></output></div>
-        <div class="hint">Mobile round trips are longer (≈ 50 ms against 20 ms): they hold the connections longer.
-          <a href="#" id="mix-reset">European mix (50%)</a></div>
+        <div class="mix"><span><span data-l="en">Desktop</span><span data-l="fr">Ordinateur</span></span><input type="range" id="mobile" min="0" max="100" step="5"><span>Mobile</span><output id="o-mobile"></output></div>
+        <div class="hint"><span data-l="en">Mobile round trips are longer (≈ 50 ms against 20 ms): they hold the connections longer.</span><span data-l="fr">Les allers-retours mobiles sont plus longs (≈ 50 ms contre 20 ms) : ils occupent les connexions plus longtemps.</span>
+          <a href="#" id="mix-reset"><span data-l="en">European mix (50%)</span><span data-l="fr">Répartition européenne (50 %)</span></a></div>
       </div>
     </div>
     <div class="box">
-      <div class="label">Production servers</div>
-      <div class="row"><span>CPUs per container</span><div class="chips" id="vcpu"></div></div>
-      <div class="row"><span>Memory per container</span><div class="chips" id="ram"></div></div>
-      <div class="row"><span>Containers</span><div class="chips" id="count"></div></div>
+      <div class="label"><span data-l="en">Production servers</span><span data-l="fr">Serveurs de production</span></div>
+      <div class="row"><span><span data-l="en">CPUs per container</span><span data-l="fr">CPU par conteneur</span></span><div class="chips" id="vcpu"></div></div>
+      <div class="row"><span><span data-l="en">Memory per container</span><span data-l="fr">Mémoire par conteneur</span></span><div class="chips" id="ram"></div></div>
+      <div class="row"><span><span data-l="en">Containers</span><span data-l="fr">Conteneurs</span></span><div class="chips" id="count"></div></div>
     </div>
   </div>
 
   <details class="more" id="more">
-    <summary>Application details: waiting time, heavy requests, framework boot, pages</summary>
+    <summary><span data-l="en">Application details: waiting time, heavy requests, framework boot, pages</span><span data-l="fr">Détails de l'application : temps d'attente, requêtes lourdes, boot du framework, pages</span></summary>
     <div class="adjust">
       <div>
-        <div class="field"><label>Share of the response time spent waiting <output></output></label>
-          <input type="range" data-s="wait" min="0" max="95" step="5"><div class="hint">Database, cache, HTTP APIs: time without CPU.</div></div>
-        <div class="field"><label>Heaviest request <output></output></label>
-          <input type="range" data-s="peakMem" min="32" max="4096" step="32"><div class="hint">An export, a report, an import: counted once in the worst-case memory.</div></div>
+        <div class="field"><label><span><span data-l="en">Share of the response time spent waiting</span><span data-l="fr">Part du temps de réponse passée à attendre</span></span> <output></output></label>
+          <input type="range" data-s="wait" min="0" max="95" step="5"><div class="hint"><span data-l="en">Database, cache, HTTP APIs: time without CPU.</span><span data-l="fr">Base de données, cache, API HTTP : du temps sans CPU.</span></div></div>
+        <div class="field"><label><span><span data-l="en">Heaviest request</span><span data-l="fr">Requête la plus lourde</span></span> <output></output></label>
+          <input type="range" data-s="peakMem" min="32" max="4096" step="32"><div class="hint"><span data-l="en">An export, a report, an import: counted once in the worst-case memory.</span><span data-l="fr">Un export, un rapport, un import : compté une fois dans la mémoire au pire cas.</span></div></div>
       </div>
       <div>
-        <div class="field"><label>Framework boot per request <output></output></label>
-          <input type="range" data-s="boot" min="0" max="200" step="5"><div class="hint">Kernel, container, service providers: what FrankenPHP's worker mode saves.</div></div>
-        <div class="field"><label>PHP requests per page <output></output></label>
-          <input type="range" data-s="php" min="1" max="10" step="1"><div class="hint">The page and its XHR / API calls.</div></div>
+        <div class="field"><label><span><span data-l="en">Framework boot per request</span><span data-l="fr">Boot du framework par requête</span></span> <output></output></label>
+          <input type="range" data-s="boot" min="0" max="200" step="5"><div class="hint"><span data-l="en">Kernel, container, service providers: what FrankenPHP's worker mode saves.</span><span data-l="fr">Kernel, conteneur de services, service providers : ce qu'économise le mode worker de FrankenPHP.</span></div></div>
+        <div class="field"><label><span><span data-l="en">PHP requests per page</span><span data-l="fr">Requêtes PHP par page</span></span> <output></output></label>
+          <input type="range" data-s="php" min="1" max="10" step="1"><div class="hint"><span data-l="en">The page and its XHR / API calls.</span><span data-l="fr">La page et ses appels XHR / API.</span></div></div>
       </div>
       <div>
-        <div class="field"><label>Static files per page from the container <output></output></label>
-          <input type="range" data-s="static" min="0" max="40" step="1"><div class="hint">Not in the browser cache yet. 0 with a CDN.</div></div>
-        <div class="field"><label>Time between two pages of a user <output></output></label>
+        <div class="field"><label><span><span data-l="en">Static files per page from the container</span><span data-l="fr">Fichiers statiques par page servis par le conteneur</span></span> <output></output></label>
+          <input type="range" data-s="static" min="0" max="40" step="1"><div class="hint"><span data-l="en">Not in the browser cache yet. 0 with a CDN.</span><span data-l="fr">Pas encore dans le cache du navigateur. 0 avec un CDN.</span></div></div>
+        <div class="field"><label><span><span data-l="en">Time between two pages of a user</span><span data-l="fr">Temps entre deux pages d'un utilisateur</span></span> <output></output></label>
           <input type="range" data-s="think" min="2" max="120" step="1"></div>
         <p class="hint"><a href="#" id="profile-reset"></a></p>
       </div>
@@ -214,10 +222,10 @@ details.more > summary { cursor: pointer; font-size: 13px; color: var(--accent);
 </section>
 
 <section class="panel" id="compare">
-  <h2><span class="step">2</span>Settings and impact</h2>
+  <h2><span class="step">2</span><span data-l="en">Settings and impact</span><span data-l="fr">Réglages et impact</span></h2>
   <details class="legend-box">
-    <summary>What the numbers mean</summary>
-    <dl>
+    <summary><span data-l="en">What the numbers mean</span><span data-l="fr">Ce que signifient les chiffres</span></summary>
+    <dl data-l="en">
       <dt>Max users</dt><dd>With a fixed number of containers: the simultaneous users they serve together, with pages
         in under 1 s (or twice the response time, for slow requests) and the CPU below 90%. The white mark is your
         number of users.</dd>
@@ -232,70 +240,119 @@ details.more > summary { cursor: pointer; font-size: 13px; color: var(--accent);
       <dt>Default / Optimized / Custom</dt><dd>The default settings of the v5 images, the settings optimized for your
         situation, and your own (“Custom”, from the optimized ones).</dd>
     </dl>
+    <dl data-l="fr">
+      <dt>Utilisateurs max</dt><dd>Avec un nombre fixe de conteneurs : les utilisateurs simultanés qu'ils servent
+        ensemble, avec des pages en moins d'1 s (ou deux fois le temps de réponse, pour les requêtes lentes) et le CPU
+        sous 90 %. Le repère blanc est votre nombre d'utilisateurs.</dd>
+      <dt>Conteneurs nécessaires</dt><dd>Avec un nombre automatique de conteneurs : combien il en faut pour vos
+        utilisateurs, avec 25 % de marge, et les utilisateurs qu'ils servent au maximum.</dd>
+      <dt>Temps de page</dt><dd>Ce qu'un de vos utilisateurs attend pour une page : PHP, l'attente d'un worker PHP
+        libre, et les allers-retours réseau pour ouvrir les connexions.</dd>
+      <dt>Utilisateurs × 2</dt><dd>Un pic de 5 minutes avec deux fois vos utilisateurs (une newsletter,
+        le lundi à 9 h) : le temps de page à la fin. Quand les conteneurs ne suivent pas, les requêtes s'accumulent
+        dans la file et le temps augmente ; au-delà de 60 s, les proxies et les navigateurs abandonnent. Mémoire
+        épuisée : le noyau tue des processus.</dd>
+      <dt>Mémoire, pire cas</dt><dd>Tous les workers PHP occupés par une requête moyenne, plus une requête la plus
+        lourde.</dd>
+      <dt>Par défaut / Optimisé / Personnalisé</dt><dd>Les réglages par défaut des images v5, les réglages optimisés
+        pour votre situation, et les vôtres (« Personnalisé », à partir des réglages optimisés).</dd>
+    </dl>
   </details>
   <div class="cards" id="cards"></div>
 </section>
 
 <section class="panel" id="choice">
-  <h2><span class="step">3</span>What to choose</h2>
+  <h2><span class="step">3</span><span data-l="en">What to choose</span><span data-l="fr">Que choisir</span></h2>
   <div id="verdict"></div>
   <div class="label" id="why-title" style="margin-top:16px"></div>
   <div class="why" id="why"></div>
   <div class="label" id="crit-title"></div>
   <div class="why" id="crit"></div>
   <div class="explain">
-    <div class="ex" id="ex-model"><h3>Two ways to run PHP</h3>
+    <div class="ex" id="ex-model"><h3><span data-l="en">Two ways to run PHP</span><span data-l="fr">Deux façons d'exécuter PHP</span></h3>
+      <div data-l="en">
       <p><b>mod_php</b> (<code>apache</code> variant) runs PHP inside each Apache process (<code>mpm_prefork</code>): a
         process is held for the whole life of a connection, PHP or not: static files, TLS handshakes, idle keep-alive
         connections. Each process costs the memory of a PHP request.</p>
       <p><b>PHP-FPM</b> (<code>fpm</code> variant, <code>PHP_FPM_WEB_SERVER=apache</code>) keeps the connections in
         Apache (<code>mpm_event</code>), with cheap threads; a PHP worker is only busy while PHP runs, and the number
         of workers is set for the CPU and the memory, not for the connections.</p></div>
-    <div class="ex" id="ex-proxy"><h3>Behind a reverse proxy</h3>
-      <p>The proxy terminates HTTPS and keeps the connections of the browsers: the container only receives short
+      <div data-l="fr">
+      <p><b>mod_php</b> (variante <code>apache</code>) exécute PHP dans chaque processus Apache (<code>mpm_prefork</code>) :
+        un processus est occupé pendant toute la vie d'une connexion, PHP ou non : fichiers statiques, handshakes TLS,
+        connexions keep-alive inactives. Chaque processus coûte la mémoire d'une requête PHP.</p>
+      <p><b>PHP-FPM</b> (variante <code>fpm</code>, <code>PHP_FPM_WEB_SERVER=apache</code>) garde les connexions dans
+        Apache (<code>mpm_event</code>), avec des threads peu coûteux ; un worker PHP n'est occupé que pendant que PHP
+        s'exécute, et le nombre de workers se règle selon le CPU et la mémoire, pas selon les connexions.</p></div></div>
+    <div class="ex" id="ex-proxy"><h3><span data-l="en">Behind a reverse proxy</span><span data-l="fr">Derrière un reverse proxy</span></h3>
+      <p data-l="en">The proxy terminates HTTPS and keeps the connections of the browsers: the container only receives short
         requests. Well tuned (keep-alive off, enough processes for the memory), mod_php serves about as many users as
         PHP-FPM, as measured in our benchmark. The difference is in the margins: the memory of the processes, and the
         behavior when twice the users come. Keep-alive must stay off for mod_php: the proxy parks its idle connections
-        on the processes (p99 of 14 s measured).</p></div>
-    <div class="ex" id="ex-https"><h3>HTTPS served by the container</h3>
-      <p>Every connection of a browser holds a mod_php process: with keep-alive, the idle connections (up to 6 per
+        on the processes (p99 of 14 s measured).</p>
+      <p data-l="fr">Le proxy termine HTTPS et garde les connexions des navigateurs : le conteneur ne reçoit que des
+        requêtes courtes. Bien réglé (keep-alive désactivé, assez de processus pour la mémoire), mod_php sert à peu près
+        autant d'utilisateurs que PHP-FPM, comme mesuré dans notre benchmark. La différence est dans les marges : la
+        mémoire des processus, et le comportement quand les utilisateurs doublent. Le keep-alive doit rester désactivé
+        pour mod_php : le proxy gare ses connexions inactives sur les processus (p99 de 14 s mesuré).</p></div>
+    <div class="ex" id="ex-https"><h3><span data-l="en">HTTPS served by the container</span><span data-l="fr">HTTPS servi par le conteneur</span></h3>
+      <p data-l="en">Every connection of a browser holds a mod_php process: with keep-alive, the idle connections (up to 6 per
         browser) hold processes for seconds; without it, each request pays a TCP and TLS handshake, in the heavy
         process and in the page time of the users, more on mobile networks. mod_php cannot serve HTTP/2. PHP-FPM keeps
         one HTTP/2 connection per browser in Apache: +63% of pages in our benchmark with light pages, less with heavy
-        pages where PHP dominates.</p></div>
-    <div class="ex" id="ex-memory"><h3>Memory and rushes</h3>
-      <p>The v5 default of the <code>apache</code> variant allows 150 processes: with requests of 100 MB, a rush starts
+        pages where PHP dominates.</p>
+      <p data-l="fr">Chaque connexion d'un navigateur occupe un processus mod_php : avec keep-alive, les connexions
+        inactives (jusqu'à 6 par navigateur) occupent des processus pendant des secondes ; sans, chaque requête paie un
+        handshake TCP et TLS, dans le processus lourd et dans le temps de page des utilisateurs, davantage sur les
+        réseaux mobiles. mod_php ne peut pas servir HTTP/2. PHP-FPM garde une connexion HTTP/2 par navigateur dans
+        Apache : +63 % de pages dans notre benchmark avec des pages légères, moins avec des pages lourdes où PHP domine.</p></div>
+    <div class="ex" id="ex-memory"><h3><span data-l="en">Memory and rushes</span><span data-l="fr">Mémoire et pics de charge</span></h3>
+      <p data-l="en">The v5 default of the <code>apache</code> variant allows 150 processes: with requests of 100 MB, a rush starts
         them all and exhausts the memory (208 processes killed in our benchmark with 48 MB pages). PHP-FPM caps the PHP
         workers independently of the connections: in a rush, the extra requests wait in a queue instead of starting
-        processes, and fewer processes compete for the CPU (+16% to +29% of pages served in our benchmark).</p></div>
-    <div class="ex" id="ex-nginx"><h3>nginx instead of the built-in Apache</h3>
-      <p>The <code>fpm</code> variant can also run without its Apache, behind your own nginx container: PHP-FPM is
+        processes, and fewer processes compete for the CPU (+16% to +29% of pages served in our benchmark).</p>
+      <p data-l="fr">Par défaut, la variante <code>apache</code> de la v5 autorise 150 processus : avec des requêtes de
+        100 MB, un pic de charge les démarre tous et épuise la mémoire (208 processus tués dans notre benchmark avec des
+        pages de 48 MB). PHP-FPM plafonne les workers PHP indépendamment des connexions : lors d'un pic, les requêtes en
+        trop attendent dans une file au lieu de démarrer des processus, et moins de processus se disputent le CPU (+16 %
+        à +29 % de pages servies dans notre benchmark).</p></div>
+    <div class="ex" id="ex-nginx"><h3><span data-l="en">nginx instead of the built-in Apache</span><span data-l="fr">nginx au lieu de l'Apache intégré</span></h3>
+      <p data-l="en">The <code>fpm</code> variant can also run without its Apache, behind your own nginx container: PHP-FPM is
         configured the same way, nginx serves the static files for a bit less CPU. It is worth it with many static
-        files and no CDN; otherwise the built-in Apache keeps a single container.</p></div>
-    <div class="ex" id="ex-franken"><h3>FrankenPHP (v6)</h3>
-      <p>Planned as a variant of the v6 images. Its worker mode keeps the application booted between requests: it saves
+        files and no CDN; otherwise the built-in Apache keeps a single container.</p>
+      <p data-l="fr">La variante <code>fpm</code> peut aussi tourner sans son Apache, derrière votre propre conteneur
+        nginx : PHP-FPM se configure de la même façon, nginx sert les fichiers statiques pour un peu moins de CPU. Cela
+        vaut le coup avec beaucoup de fichiers statiques et sans CDN ; sinon, l'Apache intégré garde un seul conteneur.</p></div>
+    <div class="ex" id="ex-franken"><h3><span data-l="en">FrankenPHP (v6)</span><span data-l="fr">FrankenPHP (v6)</span></h3>
+      <p data-l="en">Planned as a variant of the v6 images. Its worker mode keeps the application booted between requests: it saves
         the boot of the framework, a few percent of a heavy request, far from the ×3 of “hello world” benchmarks. PHP
         runs in threads (ZTS build), a few percent slower. WordPress does not run in worker mode. Not measured yet:
-        estimate only.</p></div>
+        estimate only.</p>
+      <p data-l="fr">Prévu comme variante des images v6. Son mode worker garde l'application démarrée entre les
+        requêtes : il économise le boot du framework, quelques pourcents d'une requête lourde, loin du ×3 des
+        benchmarks « hello world ». PHP tourne dans des threads (build ZTS), quelques pourcents plus lent. WordPress ne
+        tourne pas en mode worker. Pas encore mesuré : simple estimation.</p></div>
   </div>
   <div class="split" style="margin-top:16px">
     <div>
       <div class="chart" id="chart"></div>
       <div class="legend" id="legend"></div>
     </div>
-    <div class="hint">Page time when the number of users per container grows, with the settings selected in each card.
-      Dashed: FrankenPHP preview. The vertical line is your users per container, the dotted one the page time target.</div>
+    <div class="hint"><span data-l="en">Page time when the number of users per container grows, with the settings selected in each card.
+      Dashed: FrankenPHP preview. The vertical line is your users per container, the dotted one the page time target.</span><span data-l="fr">Temps de page quand le nombre d'utilisateurs par conteneur augmente, avec les réglages
+      choisis dans chaque carte. En tirets : l'aperçu FrankenPHP. La ligne verticale indique vos utilisateurs par
+      conteneur, la ligne pointillée la cible de temps de page.</span></div>
   </div>
 </section>
 
 <section class="panel" id="config">
-  <h2><span class="step">4</span>Configuration</h2>
+  <h2><span class="step">4</span><span data-l="en">Configuration</span><span data-l="fr">Configuration</span></h2>
   <div class="chips" id="config-for"></div>
   <pre id="compose"></pre>
   <button class="btn" id="copy">Copy</button>
   <details style="margin-top:16px">
-    <summary>Model</summary>
-    <ul>
+    <summary><span data-l="en">Model</span><span data-l="fr">Modèle</span></summary>
+    <ul data-l="en">
       <li>CPU per page = PHP requests × CPU time (response time minus waiting) + static files × 0.3-0.4 ms + new
         connections × (0.1 ms, + 0.9 ms for a TLS handshake); costs measured on a 2.6 GHz core, close to a cloud
         vCPU.</li>
@@ -309,16 +366,36 @@ details.more > summary { cursor: pointer; font-size: 13px; color: var(--accent);
       <li>Optimized settings: the most users within 90% of the container memory, then the best rush, then the fewest
         processes. In Custom, the settings you change are kept and the other ones are optimized around them.</li>
     </ul>
+    <ul data-l="fr">
+      <li>CPU par page = requêtes PHP × temps CPU (temps de réponse moins l'attente) + fichiers statiques × 0.3-0.4 ms
+        + nouvelles connexions × (0.1 ms, + 0.9 ms pour un handshake TLS) ; coûts mesurés sur un cœur à 2.6 GHz, proche
+        d'un vCPU cloud.</li>
+      <li>Le partage du CPU étire le temps CPU d'un facteur 1 / (1 − utilisation CPU). Une requête PHP occupe un worker
+        pendant son temps d'attente plus son temps CPU étiré ; l'attente d'un worker libre suit la formule d'Erlang C.</li>
+      <li>Les processus mod_php sont aussi occupés par les fichiers statiques et, en HTTPS, par les handshakes
+        (2 allers-retours) et, avec keep-alive, par les connexions inactives des navigateurs (jusqu'à 6, pendant
+        <code>KeepAliveTimeout</code>).</li>
+      <li>Mémoire : base + par worker 6 MB plus la mémoire de la requête, plus une requête la plus lourde. Pic : la
+        capacité CPU réduite par la contention des processus PHP (calibrée sur les pics mesurés) ; les requêtes
+        au-delà s'accumulent dans la file.</li>
+      <li>Réglages optimisés : le plus d'utilisateurs dans 90 % de la mémoire du conteneur, puis le meilleur
+        comportement en pic, puis le moins de processus. En Personnalisé, les réglages que vous modifiez sont conservés
+        et les autres sont optimisés autour.</li>
+    </ul>
   </details>
   <div class="docs">
-    <a href="../variants.html#connections-and-processes"><b>Apache settings</b>Connections, processes and keep-alive of the apache and fpm variants</a>
-    <a href="../fpm.html#number-of-workers-and-memory"><b>PHP-FPM workers</b>Number of workers, memory and process manager</a>
-    <a href="../fpm.html#migrating-from-the-apache-variant"><b>Migrating to fpm</b>From the apache variant, in 4 steps</a>
+    <a href="../variants.html#connections-and-processes"><b><span data-l="en">Apache settings</span><span data-l="fr">Réglages Apache</span></b><span data-l="en">Connections, processes and keep-alive of the apache and fpm variants</span><span data-l="fr">Connexions, processus et keep-alive des variantes apache et fpm</span></a>
+    <a href="../fpm.html#number-of-workers-and-memory"><b><span data-l="en">PHP-FPM workers</span><span data-l="fr">Workers PHP-FPM</span></b><span data-l="en">Number of workers, memory and process manager</span><span data-l="fr">Nombre de workers, mémoire et process manager</span></a>
+    <a href="../fpm.html#migrating-from-the-apache-variant"><b><span data-l="en">Migrating to fpm</span><span data-l="fr">Migrer vers fpm</span></b><span data-l="en">From the apache variant, in 4 steps</span><span data-l="fr">Depuis la variante apache, en 4 étapes</span></a>
   </div>
 </section>
 
 <script>
 'use strict';
+const T = (en, fr) => ({ en, fr });
+let lang = 'en';
+const L = (o) => (o && typeof o === 'object' ? o[lang] : o);
+const EN = (o) => (o && typeof o === 'object' ? o.en : o);
 const ICON = {
   crm: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 13h8M8 16h5"/></svg>',
   api: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg>',
@@ -326,11 +403,11 @@ const ICON = {
 };
 // Typical values of business applications: the averages hide pages of several seconds and exports of 1 GB
 const APPS = {
-  crm: { name: 'Business back-office', stack: 'CRM, ERP... on Symfony or Laravel', who: 'employees',
+  crm: { name: T('Business back-office', 'Back-office métier'), stack: T('CRM, ERP... on Symfony or Laravel', 'CRM, ERP... sous Symfony ou Laravel'), who: T('employees', 'salariés'),
     wall: 800, mem: 128, wait: 40, peakMem: 1024, boot: 30, php: 1, static: 3, think: 20, vcpu: 2, ram: 4096, worker: true },
-  api: { name: 'High-traffic API', stack: 'Symfony or Laravel, for a mobile app', who: 'app users',
+  api: { name: T('High-traffic API', 'API à fort trafic'), stack: T('Symfony or Laravel, for a mobile app', 'Symfony ou Laravel, pour une app mobile'), who: T('app users', "utilisateurs de l'app"),
     wall: 250, mem: 64, wait: 50, peakMem: 256, boot: 20, php: 1, static: 0, think: 5, vcpu: 2, ram: 2048, worker: true },
-  wp: { name: 'Showcase site', stack: 'WordPress with plugins, without page cache', who: 'visitors',
+  wp: { name: T('Showcase site', 'Site vitrine'), stack: T('WordPress with plugins, without page cache', 'WordPress avec plugins, sans cache de pages'), who: T('visitors', 'visiteurs'),
     wall: 700, mem: 96, wait: 30, peakMem: 256, boot: 0, php: 1, static: 10, think: 30, vcpu: 1, ram: 2048, worker: false },
 };
 const PROFILE = ['wall', 'mem', 'wait', 'peakMem', 'boot', 'php', 'static', 'think', 'vcpu', 'ram'];
@@ -341,11 +418,11 @@ const RTT = { desktop: 20, mobile: 50 };
 const EU_MOBILE = 50;
 const MEM = { proc: 6, keep: 0.3, apache: 25, eventChild: 6, nginx: 10, opcache: 64, franken: 40, thread: 3, appWorker: 15 };
 const OPTIONS = {
-  modphp: { name: 'Apache + mod_php', tag: 'apache variant', line: 'var(--muted)',
+  modphp: { name: 'Apache + mod_php', tag: T('apache variant', 'variante apache'), line: 'var(--muted)',
     icon: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/>' },
-  apachefpm: { name: 'Apache + PHP-FPM', tag: 'fpm variant, built-in Apache', line: 'var(--accent)',
+  apachefpm: { name: 'Apache + PHP-FPM', tag: T('fpm variant, built-in Apache', 'variante fpm, Apache intégré'), line: 'var(--accent)',
     icon: '<rect x="3" y="4" width="8" height="16" rx="2"/><path d="M11 12h3"/><rect x="14" y="7" width="7" height="4" rx="1"/><rect x="14" y="13" width="7" height="4" rx="1"/>' },
-  franken: { name: 'FrankenPHP', tag: 'v6 preview, estimate', line: 'var(--c-franken)', soon: true,
+  franken: { name: 'FrankenPHP', tag: T('v6 preview, estimate', 'aperçu v6, estimation'), line: 'var(--c-franken)', soon: true,
     icon: '<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>' },
 };
 const DOC = {
@@ -357,7 +434,12 @@ const DOC = {
 // Default settings of the v5 images (FrankenPHP: its own defaults)
 const DEFAULTS = { modphp: { workers: 150, keepAlive: true, kaTimeout: 5 }, apachefpm: { children: 5, threads: 150, pm: [2, 1, 3] } };
 const defaultsOf = (k, d) => (k === 'franken' ? { numThreads: Math.ceil(2 * d.vcpu), maxThreads: Math.ceil(2 * d.vcpu), worker: false } : DEFAULTS[k]);
-const MODES = { default: 'Default', optimized: 'Optimized', custom: 'Custom' };
+const MODES = { default: T('Default', 'Par défaut'), optimized: T('Optimized', 'Optimisé'), custom: T('Custom', 'Personnalisé') };
+// What stops the next users, as shown after "limited by"
+const LIMITS = {
+  memory: T('memory', 'la mémoire'), CPU: T('CPU', 'le CPU'), 'Apache processes': T('Apache processes', 'les processus Apache'),
+  'PHP threads': T('PHP threads', 'les threads PHP'), 'PHP-FPM workers': T('PHP-FPM workers', 'les workers PHP-FPM'),
+};
 const RUSH_S = 300;
 const LOG = { wall: [20, 5000], mem: [8, 2048] };
 
@@ -585,18 +667,19 @@ function evaluate() {
 function flagsOf(k, d, r) {
   const f = [], p = r.p, https = d.front === 'https';
   if (k === 'modphp') {
-    if (p.keepAlive && !https) f.push(['bad', 'Keep-alive behind a proxy: its idle connections hold processes (measured: p99 of 14 s near the limit).']);
-    if (p.keepAlive && https && r.now.idle > 1) f.push(['warn', `Keep-alive: ≈ ${Math.round(r.now.idle)} processes held by idle browser connections.`]);
-    if (!p.keepAlive && https) f.push(['warn', `No keep-alive: a TCP + TLS connection per request, +${fmtMs(r.now.extraRtt)} per page.`]);
-    if (r.now.wait > 100 && r.now.wait !== Infinity) f.push(['bad', `Processes almost all held: connections wait ≈ ${fmtMs(r.now.wait)} for a free one.`]);
+    if (p.keepAlive && !https) f.push(['bad', T('Keep-alive behind a proxy: its idle connections hold processes (measured: p99 of 14 s near the limit).', 'Keep-alive derrière un proxy : ses connexions inactives occupent des processus (mesuré : p99 de 14 s près de la limite).')]);
+    if (p.keepAlive && https && r.now.idle > 1) f.push(['warn', T(`Keep-alive: ≈ ${Math.round(r.now.idle)} processes held by idle browser connections.`, `Keep-alive : ≈ ${Math.round(r.now.idle)} processus occupés par des connexions inactives des navigateurs.`)]);
+    if (!p.keepAlive && https) f.push(['warn', T(`No keep-alive: a TCP + TLS connection per request, +${fmtMs(r.now.extraRtt)} per page.`, `Sans keep-alive : une connexion TCP + TLS par requête, +${fmtMs(r.now.extraRtt)} par page.`)]);
+    if (r.now.wait > 100 && r.now.wait !== Infinity) f.push(['bad', T(`Processes almost all held: connections wait ≈ ${fmtMs(r.now.wait)} for a free one.`, `Processus presque tous occupés : les connexions attendent ≈ ${fmtMs(r.now.wait)} qu'un se libère.`)]);
   }
   if (k === 'franken') {
-    if (!d.workerOk) f.push(['warn', 'WordPress does not run in worker mode: FrankenPHP works like PHP-FPM here.']);
-    else if (p.worker) f.push(['ok', `Worker mode: saves the framework boot, ${fmtMs(d.boot)} of ${fmtMs(d.cpu)} of CPU per request.`]);
+    if (!d.workerOk) f.push(['warn', T('WordPress does not run in worker mode: FrankenPHP works like PHP-FPM here.', 'WordPress ne tourne pas en mode worker : FrankenPHP fonctionne ici comme PHP-FPM.')]);
+    else if (p.worker) f.push(['ok', T(`Worker mode: saves the framework boot, ${fmtMs(d.boot)} of ${fmtMs(d.cpu)} of CPU per request.`, `Mode worker : économise le boot du framework, ${fmtMs(d.boot)} sur ${fmtMs(d.cpu)} de CPU par requête.`)]);
   }
-  if (r.now.mem.worst > d.ram) f.push(['bad', `Allows ${poolOf(k, p)} PHP ${k === 'modphp' ? 'processes' : k === 'franken' ? 'threads' : 'workers'}: ${fmtMb(r.now.mem.worst)} when they all run, for ${fmtMb(d.ram)}. The users are counted up to the memory, beyond it the kernel kills processes.`]);
+  if (r.now.mem.worst > d.ram) f.push(['bad', T(`Allows ${poolOf(k, p)} PHP ${k === 'modphp' ? 'processes' : k === 'franken' ? 'threads' : 'workers'}: ${fmtMb(r.now.mem.worst)} when they all run, for ${fmtMb(d.ram)}. The users are counted up to the memory, beyond it the kernel kills processes.`,
+    `Autorise ${poolOf(k, p)} ${k === 'modphp' ? 'processus' : k === 'franken' ? 'threads' : 'workers'} PHP : ${fmtMb(r.now.mem.worst)} quand ils tournent tous, pour ${fmtMb(d.ram)}. Les utilisateurs sont comptés jusqu'à la limite de mémoire, au-delà le noyau tue des processus.`)]);
 
-  if (r.containers === Infinity) f.push(['bad', 'Cannot serve a single user with these settings.']);
+  if (r.containers === Infinity) f.push(['bad', T('Cannot serve a single user with these settings.', 'Ne peut servir aucun utilisateur avec ces réglages.')]);
   return f;
 }
 
@@ -621,7 +704,7 @@ function settingRows(k, d) {
     [link('APACHE_KEEPALIVE_TIMEOUT', DOC.apache), p => (p.keepAlive ? p.kaTimeout : '–')],
   ];
   if (k === 'franken') return [
-    [link('worker mode', DOC.franken), p => (d.workerOk ? (p.worker ? 'on' : 'off') : 'n/a')],
+    [link(L(T('worker mode', 'mode worker')), DOC.franken), p => (d.workerOk ? (p.worker ? 'on' : 'off') : L(T('n/a', 'n.d.')))],
     [link('num_threads', DOC.franken), p => p.numThreads],
     [link('max_threads', DOC.franken), p => p.maxThreads],
   ];
@@ -634,16 +717,17 @@ function settingRows(k, d) {
 }
 
 function rushText(e) {
-  if (e.rush.oom) return ['out of memory', 'bad'];
+  if (e.rush.oom) return [L(T('out of memory', 'mémoire épuisée')), 'bad'];
   const t = e.rush.page;
-  if (e.rush.saturated && t > 60000) return ['> 60 s, timeouts', 'bad'];
+  if (e.rush.saturated && t > 60000) return [L(T('> 60 s, timeouts', '> 60 s, timeouts')), 'bad'];
   return [fmtMs(t), t <= e.cap.slo ? 'good' : t <= 3 * e.cap.slo ? 'meh' : 'bad'];
 }
 
 function capacityText(d, e) {
   if (e.containers === Infinity) return ['–', ''];
-  if (d.count === 'auto') return [`${e.containers}`, `max ${fmtUsers(e.total)} users, limited by the ${e.cap.limit}`];
-  return [`${fmtUsers(e.total)}`, `for ${d.users} wanted · limited by the ${e.cap.limit}`];
+  const limit = L(LIMITS[e.cap.limit]);
+  if (d.count === 'auto') return [`${e.containers}`, L(T(`max ${fmtUsers(e.total)} users, limited by the ${limit}`, `max ${fmtUsers(e.total)} utilisateurs, limité par ${limit}`))];
+  return [`${fmtUsers(e.total)}`, L(T(`for ${d.users} wanted · limited by the ${limit}`, `pour ${d.users} voulus · limité par ${limit}`))];
 }
 
 function slider(k, key, label, min, max, step, value) {
@@ -654,19 +738,19 @@ function slider(k, key, label, min, max, step, value) {
 function adjustHtml(k, p, d) {
   let h = '';
   if (k === 'modphp') {
-    h += slider(k, 'workers', 'Processes at most', 1, 400, 1, p.workers);
+    h += slider(k, 'workers', L(T('Processes at most', 'Processus au maximum')), 1, 400, 1, p.workers);
     h += `<div class="field"><label>Keep-alive</label><div class="seg" data-opt="${k}" data-key="keepAlive">
       <button data-v="1" class="${p.keepAlive ? 'on' : ''}">On</button><button data-v="0" class="${p.keepAlive ? '' : 'on'}">Off</button></div></div>`;
-    if (p.keepAlive) h += slider(k, 'kaTimeout', 'Keep-alive timeout (s)', 1, 15, 1, p.kaTimeout);
+    if (p.keepAlive) h += slider(k, 'kaTimeout', L(T('Keep-alive timeout (s)', 'Timeout du keep-alive (s)')), 1, 15, 1, p.kaTimeout);
   } else if (k === 'franken') {
-    if (d.workerOk) h += `<div class="field"><label>Worker mode</label><div class="seg" data-opt="${k}" data-key="worker">
+    if (d.workerOk) h += `<div class="field"><label>${L(T('Worker mode', 'Mode worker'))}</label><div class="seg" data-opt="${k}" data-key="worker">
       <button data-v="1" class="${p.worker ? 'on' : ''}">On</button><button data-v="0" class="${p.worker ? '' : 'on'}">Off</button></div></div>`;
-    h += slider(k, 'maxThreads', 'PHP threads (max_threads)', 1, 300, 1, p.maxThreads);
+    h += slider(k, 'maxThreads', L(T('PHP threads (max_threads)', 'Threads PHP (max_threads)')), 1, 300, 1, p.maxThreads);
   } else {
-    h += slider(k, 'children', 'PHP workers', 1, 300, 1, p.children);
-    h += slider(k, 'threads', 'Apache threads', 16, 2048, 16, p.threads);
+    h += slider(k, 'children', L(T('PHP workers', 'Workers PHP')), 1, 300, 1, p.children);
+    h += slider(k, 'threads', L(T('Apache threads', 'Threads Apache')), 16, 2048, 16, p.threads);
   }
-  return `<div class="adjust-box">${h}<p class="hint">The settings you change are kept, the other ones are optimized around them.</p></div>`;
+  return `<div class="adjust-box">${h}<p class="hint">${L(T('The settings you change are kept, the other ones are optimized around them.', 'Les réglages que vous modifiez sont conservés, les autres sont optimisés autour.'))}</p></div>`;
 }
 
 function renderCards(d, res, best) {
@@ -674,38 +758,38 @@ function renderCards(d, res, best) {
   const maxCap = Math.max(d.users, ...Object.values(res).flatMap(r => Object.values(r.sets).map(e => e.total))) * 1.1;
   $('cards').innerHTML = Object.entries(OPTIONS).map(([k, o]) => {
     const r = res[k];
-    const badge = o.soon ? '<span class="badge">Coming in v6</span>' : k === best ? '<span class="badge">Recommended</span>' : '';
+    const badge = o.soon ? `<span class="badge">${L(T('Coming in v6', 'Arrive en v6'))}</span>` : k === best ? `<span class="badge">${L(T('Recommended', 'Recommandé'))}</span>` : '';
     const pageCls = r.now.page === Infinity ? 'bad' : r.now.page <= r.cap.slo * 0.6 ? 'good' : r.now.page <= r.cap.slo ? 'meh' : 'bad';
     const [rushTxt, rushCls] = rushText(r);
     const memCls = r.now.mem.worst > d.ram ? 'bad' : r.now.mem.worst > d.ram * 0.9 ? 'meh' : '';
     const [capV, capS] = capacityText(d, r);
     const capCls = r.over ? 'bad' : '';
     const capStat = fixed
-      ? `<div class="stat main"><div class="k">Max users, ${d.count} container${d.count > 1 ? 's' : ''}</div><div class="v ${capCls}">${capV}</div>${bar(r.total, maxCap, r.over ? 'var(--bad)' : 'var(--accent)', d.users)}<div class="s">${capS}</div></div>`
-      : `<div class="stat main"><div class="k">Containers needed</div><div class="v">${capV}</div><div class="s">(${capS})</div></div>`;
+      ? `<div class="stat main"><div class="k">${L(T(`Max users, ${d.count} container${d.count > 1 ? 's' : ''}`, `Utilisateurs max, ${d.count} conteneur${d.count > 1 ? 's' : ''}`))}</div><div class="v ${capCls}">${capV}</div>${bar(r.total, maxCap, r.over ? 'var(--bad)' : 'var(--accent)', d.users)}<div class="s">${capS}</div></div>`
+      : `<div class="stat main"><div class="k">${L(T('Containers needed', 'Conteneurs nécessaires'))}</div><div class="v">${capV}</div><div class="s">(${capS})</div></div>`;
     const cols = Object.keys(MODES).filter(m => r.sets[m]);
-    const th = cols.map(m => `<th class="${m === r.mode ? 'col-best' : ''}">${MODES[m]}</th>`).join('');
+    const th = cols.map(m => `<th class="${m === r.mode ? 'col-best' : ''}">${L(MODES[m])}</th>`).join('');
     const rows = settingRows(k, d).map(([label, get]) => `<tr><td>${label}</td>${cols.map(m => `<td class="${m === r.mode ? 'col-best' : ''}">${get(r.sets[m].p)}</td>`).join('')}</tr>`).join('');
     const impact = (label, get, cls = '') => `<tr class="impact ${cls}"><td>${label}</td>${cols.map(m => `<td class="${m === r.mode ? 'col-best' : ''}">${get(r.sets[m])}</td>`).join('')}</tr>`;
     return `<div class="card ${o.soon ? 'soon' : ''} ${k === best ? 'best' : ''}">${badge}
-      <div class="name"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">${o.icon}</svg>${o.name}<span class="tag">${o.tag}</span></div>
-      <div class="modes">${Object.entries(MODES).map(([m, t]) => `<button data-mode="${k}:${m}" class="${m === r.mode ? 'on' : ''}">${t}</button>`).join('')}</div>
+      <div class="name"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">${o.icon}</svg>${o.name}<span class="tag">${L(o.tag)}</span></div>
+      <div class="modes">${Object.entries(MODES).map(([m, t]) => `<button data-mode="${k}:${m}" class="${m === r.mode ? 'on' : ''}">${L(t)}</button>`).join('')}</div>
       <div class="stats">
         ${capStat}
-        ${fixed && r.over ? `<div class="stat impossible"><div class="k">Not possible</div><p>${r.cap.users < 0.5 ? 'This container cannot serve a single user with these settings.' : `${d.users} ${APPS[d.app].who} need ${Math.ceil(d.users / (r.cap.users * HEADROOM))} containers of ${d.vcpu} CPU${d.vcpu > 1 ? 's' : ''} and ${fmtMb(d.ram)}, or bigger containers.`}</p></div>
-        <div class="stat"><div class="k">Memory, worst case</div><div class="v ${memCls}">${fmtMb(r.now.mem.worst)}</div>${bar(r.now.mem.worst, d.ram, memCls === 'bad' ? 'var(--bad)' : 'var(--accent)')}<div class="s">of ${fmtMb(d.ram)}</div></div>` : `
-        <div class="stat"><div class="k">Page time</div><div class="v ${pageCls}">${r.now.page === Infinity ? 'overload' : fmtMs(r.now.page)}</div><div class="s">target ${fmtMs(r.cap.slo)}</div></div>
-        <div class="stat"><div class="k">Twice the users, 5 min</div><div class="v ${rushCls}">${rushTxt}</div><div class="s">per page at the end</div></div>
-        <div class="stat"><div class="k">Memory, worst case</div><div class="v ${memCls}">${fmtMb(r.now.mem.worst)}</div>${bar(r.now.mem.worst, d.ram, memCls === 'bad' ? 'var(--bad)' : 'var(--accent)')}<div class="s">of ${fmtMb(d.ram)} · ${fmtMb(r.now.memAt)} at your load</div></div>`}
+        ${fixed && r.over ? `<div class="stat impossible"><div class="k">${L(T('Not possible', 'Impossible'))}</div><p>${r.cap.users < 0.5 ? L(T('This container cannot serve a single user with these settings.', 'Ce conteneur ne peut servir aucun utilisateur avec ces réglages.')) : L(T(`${d.users} ${L(APPS[d.app].who)} need ${Math.ceil(d.users / (r.cap.users * HEADROOM))} containers of ${d.vcpu} CPU${d.vcpu > 1 ? 's' : ''} and ${fmtMb(d.ram)}, or bigger containers.`, `${d.users} ${L(APPS[d.app].who)} demandent ${Math.ceil(d.users / (r.cap.users * HEADROOM))} conteneurs de ${d.vcpu} CPU et ${fmtMb(d.ram)}, ou des conteneurs plus gros.`))}</p></div>
+        <div class="stat"><div class="k">${L(T('Memory, worst case', 'Mémoire, pire cas'))}</div><div class="v ${memCls}">${fmtMb(r.now.mem.worst)}</div>${bar(r.now.mem.worst, d.ram, memCls === 'bad' ? 'var(--bad)' : 'var(--accent)')}<div class="s">${L(T('of', 'sur'))} ${fmtMb(d.ram)}</div></div>` : `
+        <div class="stat"><div class="k">${L(T('Page time', 'Temps de page'))}</div><div class="v ${pageCls}">${r.now.page === Infinity ? L(T('overload', 'surcharge')) : fmtMs(r.now.page)}</div><div class="s">${L(T('target', 'cible'))} ${fmtMs(r.cap.slo)}</div></div>
+        <div class="stat"><div class="k">${L(T('Twice the users, 5 min', 'Utilisateurs × 2, 5 min'))}</div><div class="v ${rushCls}">${rushTxt}</div><div class="s">${L(T('per page at the end', 'par page à la fin'))}</div></div>
+        <div class="stat"><div class="k">${L(T('Memory, worst case', 'Mémoire, pire cas'))}</div><div class="v ${memCls}">${fmtMb(r.now.mem.worst)}</div>${bar(r.now.mem.worst, d.ram, memCls === 'bad' ? 'var(--bad)' : 'var(--accent)')}<div class="s">${L(T(`of ${fmtMb(d.ram)} · ${fmtMb(r.now.memAt)} at your load`, `sur ${fmtMb(d.ram)} · ${fmtMb(r.now.memAt)} à votre charge`))}</div></div>`}
       </div>
-      <table class="cmp"><tr><th>Setting</th>${th}</tr>
+      <table class="cmp"><tr><th>${L(T('Setting', 'Réglage'))}</th>${th}</tr>
         ${rows}
-        ${impact(fixed ? 'Max users' : 'Containers', e => capacityText(d, e)[0], 'sep')}
-        ${impact('Twice the users', e => (e.rush.oom ? 'OOM' : rushText(e)[0].replace(', timeouts', '')))}
-        ${impact('Memory, worst case', e => fmtMb(e.now.mem.worst))}
+        ${impact(fixed ? L(T('Max users', 'Utilisateurs max')) : L(T('Containers', 'Conteneurs')), e => capacityText(d, e)[0], 'sep')}
+        ${impact(L(T('Twice the users', 'Utilisateurs × 2')), e => (e.rush.oom ? 'OOM' : rushText(e)[0].replace(', timeouts', '')))}
+        ${impact(L(T('Memory, worst case', 'Mémoire, pire cas')), e => fmtMb(e.now.mem.worst))}
       </table>
       ${r.mode === 'custom' ? adjustHtml(k, r.p, d) : ''}
-      <ul class="flags">${r.flags.map(([c, t]) => `<li class="${c}">${t}</li>`).join('')}</ul>
+      <ul class="flags">${r.flags.map(([c, t]) => `<li class="${c}">${L(t)}</li>`).join('')}</ul>
     </div>`;
   }).join('');
   document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => {
@@ -726,83 +810,84 @@ function escapeHtml(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); 
 
 // docker-compose file of a setup: [line, comment]
 function compose(k, p, d) {
-  const L = [];
-  const add = (line, comment = '') => L.push([line, comment]);
+  const out = [];
+  const add = (line, comment = '') => out.push([line, L(comment)]);
   const memLimit = `${Math.max(128, Math.ceil(d.peakMem * 1.25 / 64) * 64)}M`;
   const limits = () => {
     add('    deploy:');
-    add(`      replicas: ${d.count === 'auto' ? Math.max(1, Math.min(999, evaluateOpt(k, d, p).containers)) : d.count}`, 'containers behind your load balancer');
+    add(`      replicas: ${d.count === 'auto' ? Math.max(1, Math.min(999, evaluateOpt(k, d, p).containers)) : d.count}`, T('containers behind your load balancer', 'conteneurs derrière votre load balancer'));
     add('      resources:');
     add('        limits:');
-    add(`          cpus: "${d.vcpu}"`, 'the settings above are sized for this CPU');
-    add(`          memory: ${d.ram}M`, `worst case of these settings: ${fmtMb(memory(k, d, p).worst)}`);
+    add(`          cpus: "${d.vcpu}"`, T('the settings above are sized for this CPU', 'les réglages ci-dessus sont dimensionnés pour ce CPU'));
+    add(`          memory: ${d.ram}M`, T(`worst case of these settings: ${fmtMb(memory(k, d, p).worst)}`, `pire cas de ces réglages : ${fmtMb(memory(k, d, p).worst)}`));
   };
   add('services:');
   if (k === 'modphp') {
     add('  app:');
-    add('    image: thecodingmachine/php:8.4-v5-apache', 'apache variant: Apache mpm_prefork with mod_php');
+    add('    image: thecodingmachine/php:8.4-v5-apache', T('apache variant: Apache mpm_prefork with mod_php', 'variante apache : Apache mpm_prefork avec mod_php'));
     add('    environment:');
-    add(`      APACHE_MAX_REQUEST_WORKERS: ${p.workers}`, `Apache processes at most, each one embedding PHP (≈ ${fmtMb(MEM.proc + d.mem)})`);
-    add(`      APACHE_KEEPALIVE: "${p.keepAlive ? 'On' : 'Off'}"`, p.keepAlive ? 'idle browser connections keep a process' : d.front === 'proxy' ? 'the reverse proxy keeps the browser connections' : 'a process is freed after each request');
-    if (p.keepAlive) add(`      APACHE_KEEPALIVE_TIMEOUT: ${p.kaTimeout}`, 'seconds an idle connection holds a process');
-    add(`      PHP_INI_MEMORY_LIMIT: ${memLimit}`, 'limit per request: above your heaviest request');
+    add(`      APACHE_MAX_REQUEST_WORKERS: ${p.workers}`, T(`Apache processes at most, each one embedding PHP (≈ ${fmtMb(MEM.proc + d.mem)})`, `processus Apache au maximum, chacun embarquant PHP (≈ ${fmtMb(MEM.proc + d.mem)})`));
+    add(`      APACHE_KEEPALIVE: "${p.keepAlive ? 'On' : 'Off'}"`, p.keepAlive ? T('idle browser connections keep a process', 'les connexions inactives des navigateurs gardent un processus') : d.front === 'proxy' ? T('the reverse proxy keeps the browser connections', 'le reverse proxy garde les connexions des navigateurs') : T('a process is freed after each request', 'un processus est libéré après chaque requête'));
+    if (p.keepAlive) add(`      APACHE_KEEPALIVE_TIMEOUT: ${p.kaTimeout}`, T('seconds an idle connection holds a process', 'secondes pendant lesquelles une connexion inactive occupe un processus'));
+    add(`      PHP_INI_MEMORY_LIMIT: ${memLimit}`, T('limit per request: above your heaviest request', 'limite par requête : au-dessus de votre requête la plus lourde'));
     limits();
   } else if (k === 'apachefpm') {
     const pm = p.pm || fpmPm(p.children);
     add('  app:');
-    add('    image: thecodingmachine/php:8.4-v5-fpm', 'fpm variant: PHP-FPM');
+    add('    image: thecodingmachine/php:8.4-v5-fpm', T('fpm variant: PHP-FPM', 'variante fpm : PHP-FPM'));
     add('    environment:');
-    add('      PHP_FPM_WEB_SERVER: apache', 'built-in Apache (mpm_event) in front of PHP-FPM');
-    add(`      APACHE_MAX_REQUEST_WORKERS: ${p.threads}`, 'Apache threads for the connections: cheap, started on demand');
-    add('      PHP_FPM_PM: dynamic', 'workers started on demand, between the spare limits');
-    add(`      PHP_FPM_PM_MAX_CHILDREN: ${p.children}`, `PHP requests processed at the same time (≈ ${fmtMb(MEM.proc + d.mem)} each)`);
-    add(`      PHP_FPM_PM_START_SERVERS: ${pm[0]}`, 'workers started with the container');
-    add(`      PHP_FPM_PM_MIN_SPARE_SERVERS: ${pm[1]}`, 'idle workers kept ready for a burst');
-    add(`      PHP_FPM_PM_MAX_SPARE_SERVERS: ${pm[2]}`, 'idle workers above this number are stopped');
-    add(`      PHP_INI_MEMORY_LIMIT: ${memLimit}`, 'limit per request: above your heaviest request');
+    add('      PHP_FPM_WEB_SERVER: apache', T('built-in Apache (mpm_event) in front of PHP-FPM', 'Apache intégré (mpm_event) devant PHP-FPM'));
+    add(`      APACHE_MAX_REQUEST_WORKERS: ${p.threads}`, T('Apache threads for the connections: cheap, started on demand', 'threads Apache pour les connexions : peu coûteux, démarrés à la demande'));
+    add('      PHP_FPM_PM: dynamic', T('workers started on demand, between the spare limits', 'workers démarrés à la demande, entre les limites de spare'));
+    add(`      PHP_FPM_PM_MAX_CHILDREN: ${p.children}`, T(`PHP requests processed at the same time (≈ ${fmtMb(MEM.proc + d.mem)} each)`, `requêtes PHP traitées en même temps (≈ ${fmtMb(MEM.proc + d.mem)} chacune)`));
+    add(`      PHP_FPM_PM_START_SERVERS: ${pm[0]}`, T('workers started with the container', 'workers démarrés avec le conteneur'));
+    add(`      PHP_FPM_PM_MIN_SPARE_SERVERS: ${pm[1]}`, T('idle workers kept ready for a burst', 'workers inactifs gardés prêts pour un pic'));
+    add(`      PHP_FPM_PM_MAX_SPARE_SERVERS: ${pm[2]}`, T('idle workers above this number are stopped', 'les workers inactifs au-delà de ce nombre sont arrêtés'));
+    add(`      PHP_INI_MEMORY_LIMIT: ${memLimit}`, T('limit per request: above your heaviest request', 'limite par requête : au-dessus de votre requête la plus lourde'));
     add('    healthcheck:');
-    add('      test: ["CMD", "php-fpm-healthcheck"]', 'checks that PHP-FPM answers');
+    add('      test: ["CMD", "php-fpm-healthcheck"]', T('checks that PHP-FPM answers', 'vérifie que PHP-FPM répond'));
     limits();
   } else {
-    add('  app:', 'FrankenPHP comes with the v6 images: image and variables may change');
-    add('    image: thecodingmachine/php:8.4-v6-frankenphp', 'Caddy with PHP built in (threads)');
+    add('  app:', T('FrankenPHP comes with the v6 images: image and variables may change', 'FrankenPHP arrive avec les images v6 : image et variables peuvent changer'));
+    add('    image: thecodingmachine/php:8.4-v6-frankenphp', T('Caddy with PHP built in (threads)', 'Caddy avec PHP intégré (threads)'));
     add('    environment:');
-    add('      FRANKENPHP_CONFIG: |', 'global options of FrankenPHP');
-    add(`        num_threads ${p.numThreads}`, 'PHP threads started with the container');
-    add(`        max_threads ${p.maxThreads}`, 'PHP threads at most, started when requests wait');
-    if (p.worker && d.workerOk) add(`        worker ./public/index.php ${p.maxThreads}`, 'worker mode: the application stays booted between requests');
+    add('      FRANKENPHP_CONFIG: |', T('global options of FrankenPHP', 'options globales de FrankenPHP'));
+    add(`        num_threads ${p.numThreads}`, T('PHP threads started with the container', 'threads PHP démarrés avec le conteneur'));
+    add(`        max_threads ${p.maxThreads}`, T('PHP threads at most, started when requests wait', 'threads PHP au maximum, démarrés quand des requêtes attendent'));
+    if (p.worker && d.workerOk) add(`        worker ./public/index.php ${p.maxThreads}`, T('worker mode: the application stays booted between requests', "mode worker : l'application reste démarrée entre les requêtes"));
     limits();
   }
-  return L;
+  return out;
 }
 
 function renderConfig(d, res, best) {
   const cfg = state.config || best;
-  $('config-for').innerHTML = Object.entries(OPTIONS).map(([k, o]) => `<button data-cfg="${k}" class="${cfg === k ? 'on' : ''}">${o.name} · ${MODES[res[k].mode].toLowerCase()}</button>`).join('');
+  $('config-for').innerHTML = Object.entries(OPTIONS).map(([k, o]) => `<button data-cfg="${k}" class="${cfg === k ? 'on' : ''}">${o.name} · ${L(MODES[res[k].mode]).toLowerCase()}</button>`).join('');
   document.querySelectorAll('[data-cfg]').forEach(b => b.onclick = () => { state.config = b.dataset.cfg; render(); });
   const lines = compose(cfg, res[cfg].p, d);
   const w = Math.max(...lines.map(([l]) => l.length)) + 2;
   $('compose').innerHTML = lines.map(([l, c]) => escapeHtml(l) + (c ? ' '.repeat(w - l.length) + `<span class="c"># ${escapeHtml(c)}</span>` : '')).join('\n');
   $('copy').onclick = () => {
     navigator.clipboard?.writeText(lines.map(([l, c]) => l + (c ? ' '.repeat(w - l.length) + '# ' + c : '')).join('\n'));
-    $('copy').textContent = 'Copied'; setTimeout(() => ($('copy').textContent = 'Copy'), 1200);
+    $('copy').textContent = L(T('Copied', 'Copié')); setTimeout(() => ($('copy').textContent = L(T('Copy', 'Copier'))), 1200);
   };
+  $('copy').textContent = L(T('Copy', 'Copier'));
 }
 
 function renderChart(d, res, best) {
-  const W = 640, H = 300, L = 48, R = 12, T = 12, B = 44;
+  const W = 640, H = 300, PL = 48, R = 12, PT = 12, B = 44;
   const load = res[best].load;
   const xmax = Math.max(5, Math.ceil(Math.max(load * 1.5, ...Object.values(res).map(r => r.cap.users * 1.3)) / 5) * 5);
   const slo = res[best].cap.slo;
   const ymax = Math.max(2000, Math.ceil(slo * 1.6 / 500) * 500);
-  const x = v => L + v / xmax * (W - L - R);
-  const y = v => T + (1 - Math.min(v, ymax) / ymax) * (H - T - B);
-  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Page time per number of users">`;
-  for (let v = 0; v <= ymax; v += ymax / 4) svg += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${fmtMs(v)}</text>`;
+  const x = v => PL + v / xmax * (W - PL - R);
+  const y = v => PT + (1 - Math.min(v, ymax) / ymax) * (H - PT - B);
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${T('Page time per number of users', "Temps de page selon le nombre d'utilisateurs")[lang]}">`;
+  for (let v = 0; v <= ymax; v += ymax / 4) svg += `<line x1="${PL}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${PL - 6}" y="${y(v) + 4}" text-anchor="end">${fmtMs(v)}</text>`;
   for (let i = 0; i <= 5; i++) { const v = xmax * i / 5; svg += `<text x="${x(v)}" y="${H - 26}" text-anchor="middle">${Math.round(v)}</text>`; }
-  svg += `<text x="${(L + W - R) / 2}" y="${H - 6}" text-anchor="middle">simultaneous users per container</text>`;
-  svg += `<line x1="${L}" x2="${W - R}" y1="${y(slo)}" y2="${y(slo)}" stroke="var(--warn)" stroke-dasharray="3 4"/>`;
-  svg += `<line x1="${x(load)}" x2="${x(load)}" y1="${T}" y2="${H - B}" stroke="var(--ink)" stroke-width="1.5"/>`;
+  svg += `<text x="${(PL + W - R) / 2}" y="${H - 6}" text-anchor="middle">${T('simultaneous users per container', 'utilisateurs simultanés par conteneur')[lang]}</text>`;
+  svg += `<line x1="${PL}" x2="${W - R}" y1="${y(slo)}" y2="${y(slo)}" stroke="var(--warn)" stroke-dasharray="3 4"/>`;
+  svg += `<line x1="${x(load)}" x2="${x(load)}" y1="${PT}" y2="${H - B}" stroke="var(--ink)" stroke-width="1.5"/>`;
   for (const [k, o] of Object.entries(OPTIONS)) {
     const pts = [];
     for (let i = 0; i <= 120; i++) {
@@ -833,12 +918,17 @@ function decide(d, res) {
   };
   const [m, f] = PAIR.map((k) => res[k].cap.users);
   const lead = m > f ? 'modphp' : 'apachefpm';
-  return only((e) => e.now.mem.worst <= d.ram, (o) => `the worst case of ${name(o)} needs ${fmtMb(res[o].now.mem.worst)}, more than the ${fmtMb(d.ram)} of the container`)
-    || only((e) => !e.over, (o) => `${name(o)} cannot serve them with ${d.count} container${d.count > 1 ? 's' : ''}`)
+  const pct = Math.round((Math.max(m, f) / Math.min(m, f) - 1) * 100);
+  return only((e) => e.now.mem.worst <= d.ram, (o) => T(`the worst case of ${name(o)} needs ${fmtMb(res[o].now.mem.worst)}, more than the ${fmtMb(d.ram)} of the container`,
+      `le pire cas d'${name(o)} demande ${fmtMb(res[o].now.mem.worst)}, plus que les ${fmtMb(d.ram)} du conteneur`))
+    || only((e) => !e.over, (o) => T(`${name(o)} cannot serve them with ${d.count} container${d.count > 1 ? 's' : ''}`,
+      `${name(o)} ne peut pas les servir avec ${d.count} conteneur${d.count > 1 ? 's' : ''}`))
     || (Math.max(m, f) > Math.min(m, f) * (1 + CLEAR_GAP)
-      ? { best: lead, why: `it serves ${Math.min(m, f) < 0.1 ? 'users where the other cannot' : `${Math.round((Math.max(m, f) / Math.min(m, f) - 1) * 100)}% more users`} with the same container` }
+      ? { best: lead, why: T(`it serves ${Math.min(m, f) < 0.1 ? 'users where the other cannot' : `${pct}% more users`} with the same container`,
+        `il sert ${Math.min(m, f) < 0.1 ? "des utilisateurs là où l'autre ne le peut pas" : `${pct} % d'utilisateurs en plus`} avec le même conteneur`) }
       : null)
-    || only(rushOk, (o) => `${name(o)} ${res[o].rush.oom ? 'runs out of memory' : 'leaves the pages far above the target'} when twice your users come`)
+    || only(rushOk, (o) => T(`${name(o)} ${res[o].rush.oom ? 'runs out of memory' : 'leaves the pages far above the target'} when twice your users come`,
+      `${name(o)} ${res[o].rush.oom ? 'manque de mémoire' : 'laisse les pages bien au-dessus de la cible'} quand vos utilisateurs doublent`))
     || { best: null };
 }
 
@@ -851,91 +941,117 @@ function measures(d, res) {
   if (gap >= 5) {
     const share = m.now.used ? Math.round((m.now.connHeld + m.now.idle) / m.now.used * 100) : 0;
     let cause;
-    if (m.cap.limit === 'memory' && f.cap.limit !== 'memory') cause = `mod_php runs out of memory before the CPU: about ${maxPool('modphp', d, m.p)} processes of ≈ ${fmtMb(MEM.proc + d.mem)} fit in ${fmtMb(d.ram)}, and they also serve the static files and hold the connections.`;
-    else if (share >= 10) cause = `${share}% of the time of the mod_php processes goes to static files and connections, not to PHP.`;
-    else cause = d.front === 'https' ? 'mod_php opens a TCP + TLS connection per request, in its heavy processes.' : 'PHP-FPM leaves the static files to the Apache threads.';
-    out.push({ for: 'apachefpm', n: `+${gap}%`, t: 'users per container', p: cause });
-  } else if (back >= 5) out.push({ for: 'modphp', n: `+${back}%`, t: 'users per container', p: /workers/.test(f.cap.limit) ? `Limited by its ${f.p.children} PHP-FPM workers: more workers would close the gap.` : 'No FastCGI hop between the web server and PHP.' });
+    if (m.cap.limit === 'memory' && f.cap.limit !== 'memory') cause = T(`mod_php runs out of memory before the CPU: about ${maxPool('modphp', d, m.p)} processes of ≈ ${fmtMb(MEM.proc + d.mem)} fit in ${fmtMb(d.ram)}, and they also serve the static files and hold the connections.`,
+      `mod_php manque de mémoire avant de manquer de CPU : environ ${maxPool('modphp', d, m.p)} processus de ≈ ${fmtMb(MEM.proc + d.mem)} tiennent dans ${fmtMb(d.ram)}, et ils servent aussi les fichiers statiques et occupent les connexions.`);
+    else if (share >= 10) cause = T(`${share}% of the time of the mod_php processes goes to static files and connections, not to PHP.`,
+      `${share} % du temps des processus mod_php part dans les fichiers statiques et les connexions, pas dans PHP.`);
+    else cause = d.front === 'https' ? T('mod_php opens a TCP + TLS connection per request, in its heavy processes.', 'mod_php ouvre une connexion TCP + TLS par requête, dans ses processus lourds.')
+      : T('PHP-FPM leaves the static files to the Apache threads.', 'PHP-FPM laisse les fichiers statiques aux threads Apache.');
+    out.push({ for: 'apachefpm', n: T(`+${gap}%`, `+${gap} %`), t: T('users per container', 'utilisateurs par conteneur'), p: cause });
+  } else if (back >= 5) out.push({ for: 'modphp', n: T(`+${back}%`, `+${back} %`), t: T('users per container', 'utilisateurs par conteneur'), p: /workers/.test(f.cap.limit)
+    ? T(`Limited by its ${f.p.children} PHP-FPM workers: more workers would close the gap.`, `Limité par ses ${f.p.children} workers PHP-FPM : plus de workers combleraient l'écart.`)
+    : T('No FastCGI hop between the web server and PHP.', 'Pas de saut FastCGI entre le serveur web et PHP.') });
   const memGap = m.now.mem.worst - f.now.mem.worst;
   if (Math.abs(memGap) > Math.max(128, d.ram * 0.1)) out.push(memGap > 0
-    ? { for: 'apachefpm', n: `−${fmtMb(memGap)}`, t: 'memory, worst case', p: `${m.p.workers} mod_php processes against ${f.p.children} PHP-FPM workers: a mod_php process is needed for every connection in progress, a PHP-FPM worker only for PHP.` }
-    : { for: 'modphp', n: `−${fmtMb(-memGap)}`, t: 'memory, worst case', p: `${m.p.workers} mod_php processes against ${f.p.children} PHP-FPM workers.` });
+    ? { for: 'apachefpm', n: `−${fmtMb(memGap)}`, t: T('memory, worst case', 'mémoire, pire cas'), p: T(`${m.p.workers} mod_php processes against ${f.p.children} PHP-FPM workers: a mod_php process is needed for every connection in progress, a PHP-FPM worker only for PHP.`,
+      `${m.p.workers} processus mod_php contre ${f.p.children} workers PHP-FPM : il faut un processus mod_php pour chaque connexion en cours, un worker PHP-FPM seulement pour PHP.`) }
+    : { for: 'modphp', n: `−${fmtMb(-memGap)}`, t: T('memory, worst case', 'mémoire, pire cas'), p: T(`${m.p.workers} mod_php processes against ${f.p.children} PHP-FPM workers.`, `${m.p.workers} processus mod_php contre ${f.p.children} workers PHP-FPM.`) });
   const pageGap = m.now.page - f.now.page;
   if (Math.abs(pageGap) > 50 && Number.isFinite(pageGap)) out.push(pageGap > 0
-    ? { for: 'apachefpm', n: `−${fmtMs(pageGap)}`, t: 'per page for your users', p: d.front === 'https' ? `Without keep-alive, mod_php makes the browsers open a TCP + TLS connection per request (${fmtMs(d.rtt)} of round trip on average); PHP-FPM keeps one HTTP/2 connection.` : 'The requests wait less for a free PHP process.' }
-    : { for: 'modphp', n: `−${fmtMs(-pageGap)}`, t: 'per page for your users', p: 'The requests wait less for a free PHP process.' });
+    ? { for: 'apachefpm', n: `−${fmtMs(pageGap)}`, t: T('per page for your users', 'par page pour vos utilisateurs'), p: d.front === 'https'
+      ? T(`Without keep-alive, mod_php makes the browsers open a TCP + TLS connection per request (${fmtMs(d.rtt)} of round trip on average); PHP-FPM keeps one HTTP/2 connection.`,
+        `Sans keep-alive, mod_php fait ouvrir aux navigateurs une connexion TCP + TLS par requête (${fmtMs(d.rtt)} d'aller-retour en moyenne) ; PHP-FPM garde une seule connexion HTTP/2.`)
+      : T('The requests wait less for a free PHP process.', "Les requêtes attendent moins qu'un processus PHP se libère.") }
+    : { for: 'modphp', n: `−${fmtMs(-pageGap)}`, t: T('per page for your users', 'par page pour vos utilisateurs'), p: T('The requests wait less for a free PHP process.', "Les requêtes attendent moins qu'un processus PHP se libère.") });
   const mr = m.rush.oom ? Infinity : m.rush.page, fr = f.rush.oom ? Infinity : f.rush.page;
-  if (fr < mr * 0.8) out.push({ for: 'apachefpm', n: m.rush.oom ? 'no OOM' : `−${fmtMs(Math.min(mr - fr, 600000))}`, t: 'per page when twice the users come', p: m.rush.oom ? 'mod_php runs out of memory when twice your users come: the kernel kills its processes.' : `Fewer PHP processes compete for the CPU: ${f.p.children} PHP-FPM workers against ${m.p.workers} mod_php processes.` });
-  else if (mr < fr * 0.8) out.push({ for: 'modphp', n: f.rush.oom ? 'no OOM' : `−${fmtMs(Math.min(fr - mr, 600000))}`, t: 'per page when twice the users come', p: f.rush.oom ? 'PHP-FPM runs out of memory when twice your users come.' : `More PHP processes to absorb the rush: ${m.p.workers} against ${f.p.children} PHP-FPM workers.` });
+  const noOom = T('no OOM', "pas d'OOM"), rushT = T('per page when twice the users come', 'par page quand les utilisateurs doublent');
+  if (fr < mr * 0.8) out.push({ for: 'apachefpm', n: m.rush.oom ? noOom : `−${fmtMs(Math.min(mr - fr, 600000))}`, t: rushT, p: m.rush.oom
+    ? T('mod_php runs out of memory when twice your users come: the kernel kills its processes.', 'mod_php manque de mémoire quand vos utilisateurs doublent : le noyau tue ses processus.')
+    : T(`Fewer PHP processes compete for the CPU: ${f.p.children} PHP-FPM workers against ${m.p.workers} mod_php processes.`, `Moins de processus PHP se disputent le CPU : ${f.p.children} workers PHP-FPM contre ${m.p.workers} processus mod_php.`) });
+  else if (mr < fr * 0.8) out.push({ for: 'modphp', n: f.rush.oom ? noOom : `−${fmtMs(Math.min(fr - mr, 600000))}`, t: rushT, p: f.rush.oom
+    ? T('PHP-FPM runs out of memory when twice your users come.', 'PHP-FPM manque de mémoire quand vos utilisateurs doublent.')
+    : T(`More PHP processes to absorb the rush: ${m.p.workers} against ${f.p.children} PHP-FPM workers.`, `Plus de processus PHP pour absorber le pic : ${m.p.workers} contre ${f.p.children} workers PHP-FPM.`) });
   return out;
 }
 
 // What the numbers do not show
 function criteria(d) {
   const out = [
-    { for: 'modphp', n: 'Simplicity', t: 'one process, one configuration', p: '<code>php_value</code> and <code>php_flag</code> in <code>.htaccess</code> work, as some WordPress plugins and older applications expect; with PHP-FPM, Apache rejects them (error 500) and they move to <code>.user.ini</code>.' },
-    { for: 'apachefpm', n: 'Room to grow', t: 'PHP and connections sized apart', p: 'The PHP workers are set for the CPU and the memory, the Apache threads for the connections: HTTPS in the container, HTTP/2, more static files or more visitors need no more PHP processes.' },
-    { for: 'apachefpm', n: 'Isolation', t: 'PHP apart from the web server', p: 'The Apache threads that serve the static files and hold the connections never run PHP; a crash or a leak hits one PHP worker, which <code>PHP_FPM_PM_MAX_REQUESTS</code> can recycle.' },
+    { for: 'modphp', n: T('Simplicity', 'Simplicité'), t: T('one process, one configuration', 'un processus, une configuration'),
+      p: T('<code>php_value</code> and <code>php_flag</code> in <code>.htaccess</code> work, as some WordPress plugins and older applications expect; with PHP-FPM, Apache rejects them (error 500) and they move to <code>.user.ini</code>.',
+        "<code>php_value</code> et <code>php_flag</code> dans <code>.htaccess</code> fonctionnent, comme l'attendent certains plugins WordPress et des applications anciennes ; avec PHP-FPM, Apache les rejette (erreur 500) et ils passent dans <code>.user.ini</code>.") },
+    { for: 'apachefpm', n: T('Room to grow', 'Marge pour grandir'), t: T('PHP and connections sized apart', 'PHP et connexions dimensionnés à part'),
+      p: T('The PHP workers are set for the CPU and the memory, the Apache threads for the connections: HTTPS in the container, HTTP/2, more static files or more visitors need no more PHP processes.',
+        "Les workers PHP se règlent selon le CPU et la mémoire, les threads Apache selon les connexions : HTTPS dans le conteneur, HTTP/2, plus de fichiers statiques ou plus de visiteurs ne demandent pas plus de processus PHP.") },
+    { for: 'apachefpm', n: T('Isolation', 'Isolation'), t: T('PHP apart from the web server', 'PHP à part du serveur web'),
+      p: T('The Apache threads that serve the static files and hold the connections never run PHP; a crash or a leak hits one PHP worker, which <code>PHP_FPM_PM_MAX_REQUESTS</code> can recycle.',
+        "Les threads Apache qui servent les fichiers statiques et gardent les connexions n'exécutent jamais PHP ; un crash ou une fuite touche un seul worker PHP, que <code>PHP_FPM_PM_MAX_REQUESTS</code> peut recycler.") },
   ];
-  if (d.front === 'https') out.push({ for: 'apachefpm', n: 'HTTP/2', t: 'for the browsers', p: 'mod_php needs mpm_prefork, which does not serve HTTP/2.' });
+  if (d.front === 'https') out.push({ for: 'apachefpm', n: 'HTTP/2', t: T('for the browsers', 'pour les navigateurs'), p: T('mod_php needs mpm_prefork, which does not serve HTTP/2.', 'mod_php a besoin de mpm_prefork, qui ne sert pas HTTP/2.') });
   if (d.front === 'proxy') {
     const alt = derive({ ...state, front: 'https' });
     const am = evaluateOpt('modphp', alt, optimize('modphp', alt)), af = evaluateOpt('apachefpm', alt, optimize('apachefpm', alt));
     const ag = Math.round((af.cap.users - am.cap.users) / Math.max(0.1, am.cap.users) * 100);
-    if (ag >= 5) out[1].p += ` Without the reverse proxy, optimized PHP-FPM would serve ${ag}% more users here.`;
+    if (ag >= 5) out[1].p = T(`${out[1].p.en} Without the reverse proxy, optimized PHP-FPM would serve ${ag}% more users here.`, `${out[1].p.fr} Sans le reverse proxy, PHP-FPM optimisé servirait ici ${ag} % d'utilisateurs en plus.`);
   }
   return out;
 }
 
-const tile = (o) => `<div class="reason"><div class="for">${o.for ? OPTIONS[o.for].name : 'Both'}</div><div class="n">${o.n}</div><div class="t">${o.t}</div><p>${o.p}</p></div>`;
+const tile = (o) => `<div class="reason"><div class="for">${o.for ? OPTIONS[o.for].name : L(T('Both', 'Les deux'))}</div><div class="n">${L(o.n)}</div><div class="t">${L(o.t)}</div><p>${L(o.p)}</p></div>`;
 
 function renderVerdict(d, res, best, why) {
-  const who = APPS[d.app].who;
+  const who = L(APPS[d.app].who);
+  const fr = lang === 'fr';
   const m = res.modphp, f = res.apachefpm;
-  const cpu = `${d.vcpu} CPU${d.vcpu > 1 ? 's' : ''}`;
+  const cpu = fr ? `${d.vcpu} CPU` : `${d.vcpu} CPU${d.vcpu > 1 ? 's' : ''}`;
+  const ctn = (n, shown = n) => `${shown} ${fr ? 'conteneur' : 'container'}${n > 1 ? 's' : ''}`;
   const reach = (e) => d.count === 'auto'
-    ? `${e.containers === Infinity ? '–' : e.containers} container${e.containers > 1 ? 's' : ''}`
-    : `up to ${fmtUsers(e.total)} ${who}`;
-  const modes = `mod_php ${MODES[m.mode].toLowerCase()}, PHP-FPM ${MODES[f.mode].toLowerCase()}`;
-  let html = `<p class="hint">With the settings selected in the cards: ${modes}.</p>`;
+    ? ctn(e.containers, e.containers === Infinity ? '–' : e.containers)
+    : `${fr ? "jusqu'à" : 'up to'} ${fmtUsers(e.total)} ${who}`;
+  const modes = `mod_php ${L(MODES[m.mode]).toLowerCase()}, PHP-FPM ${L(MODES[f.mode]).toLowerCase()}`;
+  let html = `<p class="hint">${L(T(`With the settings selected in the cards: ${modes}.`, `Avec les réglages choisis dans les cartes : ${modes}.`))}</p>`;
   let warn = false;
   if (best) {
-    html += `<p><b>Use ${OPTIONS[best].name}</b> (${OPTIONS[best].tag}): ${reach(res[best])}${d.count === 'auto' ? ` of ${cpu}` : ` with ${d.count} container${d.count > 1 ? 's' : ''} of ${cpu}`} for your ${d.users} ${who}, because ${why}.</p>`;
-    if (res[best].over) { warn = true; html += `<p>Not enough for your ${who}: add containers, CPUs or memory.</p>`; }
+    html += L(T(`<p><b>Use ${OPTIONS[best].name}</b> (${OPTIONS[best].tag.en}): ${reach(res[best])}${d.count === 'auto' ? ` of ${cpu}` : ` with ${ctn(d.count)} of ${cpu}`} for your ${d.users} ${who}, because ${why.en}.</p>`,
+      `<p><b>Utilisez ${OPTIONS[best].name}</b> (${OPTIONS[best].tag.fr}) : ${reach(res[best])}${d.count === 'auto' ? ` de ${cpu}` : ` avec ${ctn(d.count)} de ${cpu}`} pour vos ${d.users} ${who}, car ${why.fr}.</p>`));
+    if (res[best].over) { warn = true; html += L(T(`<p>Not enough for your ${who}: add containers, CPUs or memory.</p>`, `<p>Insuffisant pour vos ${who} : ajoutez des conteneurs, des CPU ou de la mémoire.</p>`)); }
   } else {
-    html += `<p><b>mod_php and PHP-FPM are equivalent here.</b> mod_php: ${reach(m)}, PHP-FPM: ${reach(f)}${d.count === 'auto' ? ` of ${cpu}` : ''}, a difference within the precision of the model.`;
+    html += L(T(`<p><b>mod_php and PHP-FPM are equivalent here.</b> mod_php: ${reach(m)}, PHP-FPM: ${reach(f)}${d.count === 'auto' ? ` of ${cpu}` : ''}, a difference within the precision of the model.`,
+      `<p><b>mod_php et PHP-FPM se valent ici.</b> mod_php : ${reach(m)}, PHP-FPM : ${reach(f)}${d.count === 'auto' ? ` de ${cpu}` : ''}, un écart dans la marge de précision du modèle.`));
     const fails = [];
-    if (m.over || f.over) fails.push(`neither serves your ${d.users} ${who}: add containers, CPUs or memory`);
-    if (m.now.mem.worst > d.ram && f.now.mem.worst > d.ram) fails.push('both can exceed the memory of the container: lower the processes and workers');
-    if (!rushOk(m) && !rushOk(f)) fails.push('neither holds twice your users: keep some headroom');
-    if (fails.length) { warn = true; html += ` But ${fails.join('; ')}.`; }
-    html += ' Choose on what the numbers do not show, below.</p>';
+    if (m.over || f.over) fails.push(L(T(`neither serves your ${d.users} ${who}: add containers, CPUs or memory`, `aucun ne sert vos ${d.users} ${who} : ajoutez des conteneurs, des CPU ou de la mémoire`)));
+    if (m.now.mem.worst > d.ram && f.now.mem.worst > d.ram) fails.push(L(T('both can exceed the memory of the container: lower the processes and workers', 'les deux peuvent dépasser la mémoire du conteneur : baissez les processus et les workers')));
+    if (!rushOk(m) && !rushOk(f)) fails.push(L(T('neither holds twice your users: keep some headroom', 'aucun ne tient deux fois vos utilisateurs : gardez de la marge')));
+    if (fails.length) { warn = true; html += L(T(` But ${fails.join('; ')}.`, ` Mais ${fails.join(' ; ')}.`)); }
+    html += L(T(' Choose on what the numbers do not show, below.</p>', ' Choisissez sur ce que les chiffres ne montrent pas, ci-dessous.</p>'));
   }
-  const fr = res.franken.sets.optimized, ref = res[best || 'apachefpm'];
-  const frGain = Math.round((fr.cap.users - ref.cap.users) / Math.max(0.1, ref.cap.users) * 100);
-  html += `<p class="hint">FrankenPHP (v6 preview): ${d.workerOk ? `${frGain >= 0 ? '+' : ''}${frGain}% of users here with its optimized settings and its worker mode, an estimate` : 'no worker mode for WordPress, no gain here'}.</p>`;
+  const fo = res.franken.sets.optimized, ref = res[best || 'apachefpm'];
+  const frGain = Math.round((fo.cap.users - ref.cap.users) / Math.max(0.1, ref.cap.users) * 100);
+  html += L(T(`<p class="hint">FrankenPHP (v6 preview): ${d.workerOk ? `${frGain >= 0 ? '+' : ''}${frGain}% of users here with its optimized settings and its worker mode, an estimate` : 'no worker mode for WordPress, no gain here'}.</p>`,
+    `<p class="hint">FrankenPHP (aperçu v6) : ${d.workerOk ? `${frGain >= 0 ? '+' : ''}${frGain} % d'utilisateurs ici avec ses réglages optimisés et son mode worker, une estimation` : 'pas de mode worker pour WordPress, aucun gain ici'}.</p>`));
   $('verdict').innerHTML = `<div class="verdict ${warn ? 'warn' : ''}">${html}</div>`;
   const ms = measures(d, res);
-  $('why-title').textContent = best || !ms.length ? 'The numbers' : 'Small differences, not enough to choose';
-  $('why').innerHTML = ms.length ? ms.map(tile).join('') : tile({ n: '≈', t: 'same numbers', p: 'Same users, page time, memory and rush with these settings.' });
-  $('crit-title').textContent = 'What the numbers do not show';
+  $('why-title').textContent = best || !ms.length ? L(T('The numbers', 'Les chiffres')) : L(T('Small differences, not enough to choose', 'Petites différences, pas assez pour choisir'));
+  $('why').innerHTML = ms.length ? ms.map(tile).join('') : tile({ n: '≈', t: T('same numbers', 'mêmes chiffres'), p: T('Same users, page time, memory and rush with these settings.', 'Mêmes utilisateurs, temps de page, mémoire et comportement en pic avec ces réglages.') });
+  $('crit-title').textContent = L(T('What the numbers do not show', 'Ce que les chiffres ne montrent pas'));
   $('crit').innerHTML = criteria(d).map(tile).join('');
   $('ex-proxy').classList.toggle('on', d.front === 'proxy');
   $('ex-https').classList.toggle('on', d.front === 'https');
-  $('ex-memory').classList.toggle('on', ms.some((o) => /memory|OOM|twice/.test(o.t + o.n)));
+  $('ex-memory').classList.toggle('on', ms.some((o) => /memory|OOM|twice/.test(EN(o.t) + EN(o.n))));
   $('ex-nginx').classList.toggle('on', d.static >= 10);
 }
 
-const FMT = { wait: v => v + '%', peakMem: fmtMb, boot: v => (state.app === 'wp' ? 'n/a' : v + ' ms'), php: v => v, static: v => v, think: v => v + ' s' };
+const pct = (v) => v + (lang === 'fr' ? ' %' : '%');
+const FMT = { wait: pct, peakMem: fmtMb, boot: v => (state.app === 'wp' ? L(T('n/a', 'n.d.')) : v + ' ms'), php: v => v, static: v => v, think: v => v + ' s' };
 
 function renderSituation() {
-  $('apps').innerHTML = Object.entries(APPS).map(([k, a]) => `<button class="app ${state.app === k ? 'on' : ''}" data-app="${k}">${ICON[k]}<div><b>${a.name}</b><span>${a.stack}</span></div></button>`).join('');
+  $('apps').innerHTML = Object.entries(APPS).map(([k, a]) => `<button class="app ${state.app === k ? 'on' : ''}" data-app="${k}">${ICON[k]}<div><b>${L(a.name)}</b><span>${L(a.stack)}</span></div></button>`).join('');
   document.querySelectorAll('[data-app]').forEach(b => b.onclick = () => { Object.assign(state, { app: b.dataset.app, ...profileOf(b.dataset.app), touched: {} }); render(); });
-  const who = APPS[state.app].who;
-  $('users-label').textContent = `${who} at the busiest moment`;
+  const who = L(APPS[state.app].who);
+  $('users-label').textContent = L(T(`${who} at the busiest moment`, `${who} au moment le plus chargé`));
   $('v-users').innerHTML = `${state.users} <small>${who}</small>`;
   $('users').innerHTML = USERS.map(u => `<button data-u="${u}" class="${state.users === u ? 'on' : ''}">${u === 1000 ? '1000' : u}</button>`).join('')
-    + `<input type="number" id="users-n" min="1" max="100000" value="${state.users}" aria-label="Number of users">`;
+    + `<input type="number" id="users-n" min="1" max="100000" value="${state.users}" aria-label="${L(T('Number of users', "Nombre d'utilisateurs"))}">`;
   document.querySelectorAll('[data-u]').forEach(b => b.onclick = () => { state.users = Number(b.dataset.u); render(); });
   $('users-n').onchange = (e) => { const v = Math.round(Number(e.target.value)); if (v >= 1) { state.users = v; } render(); };
   $('v-wall').innerHTML = state.wall >= 1000 ? `${(state.wall / 1000).toFixed(2).replace(/0$/, '')} <small>s</small>` : `${state.wall} <small>ms</small>`;
@@ -943,15 +1059,15 @@ function renderSituation() {
   for (const k of ['wall', 'mem']) if (document.activeElement !== $(k)) $(k).value = toSlider(k, state[k]);
   document.querySelectorAll('#front button').forEach(b => b.classList.toggle('on', state.front === b.dataset.v));
   $('front-hint').textContent = state.front === 'proxy'
-    ? 'Traefik, nginx, a load balancer: it terminates HTTPS and keeps the connections of the browsers, their network does not matter.'
-    : 'Browsers connect to the container, which terminates HTTPS.';
+    ? L(T('Traefik, nginx, a load balancer: it terminates HTTPS and keeps the connections of the browsers, their network does not matter.', "Traefik, nginx, un load balancer : il termine HTTPS et garde les connexions des navigateurs, leur réseau n'a pas d'importance."))
+    : L(T('Browsers connect to the container, which terminates HTTPS.', 'Les navigateurs se connectent au conteneur, qui termine HTTPS.'));
   $('mix-box').hidden = state.front !== 'https';
   if (document.activeElement !== $('mobile')) $('mobile').value = state.mobile;
-  $('o-mobile').textContent = `${state.mobile}%`;
+  $('o-mobile').textContent = pct(state.mobile);
   $('vcpu').innerHTML = VCPUS.map(v => `<button data-c="${v}" class="${state.vcpu === v ? 'on' : ''}">${v}</button>`).join('');
   $('ram').innerHTML = RAMS.map(v => `<button data-r="${v}" class="${state.ram === v ? 'on' : ''}">${fmtMb(v)}</button>`).join('');
   $('count').innerHTML = `<button data-n="auto" class="${state.count === 'auto' ? 'on' : ''}">Auto</button>`
-    + `<input type="number" id="count-n" min="1" max="500" value="${state.count === 'auto' ? '' : state.count}" placeholder="fixed" aria-label="Number of containers">`;
+    + `<input type="number" id="count-n" min="1" max="500" value="${state.count === 'auto' ? '' : state.count}" placeholder="${L(T('fixed', 'fixe'))}" aria-label="${L(T('Number of containers', 'Nombre de conteneurs'))}">`;
   document.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { state.vcpu = Number(b.dataset.c); render(); });
   document.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { state.ram = Number(b.dataset.r); render(); });
   document.querySelector('[data-n]').onclick = () => { state.count = 'auto'; render(); };
@@ -961,12 +1077,13 @@ function renderSituation() {
     el.previousElementSibling.querySelector('output').textContent = FMT[el.dataset.s](state[el.dataset.s]);
     el.disabled = el.dataset.s === 'boot' && state.app === 'wp';
   });
-  $('profile-reset').textContent = `Back to the ${APPS[state.app].name} profile`;
+  $('profile-reset').textContent = L(T(`Back to the ${APPS[state.app].name.en} profile`, `Revenir au profil ${APPS[state.app].name.fr}`));
 }
 
 const HASH_KEYS = ['app', 'users', 'front', 'mobile', 'count', ...PROFILE];
 function readHash() {
   const h = new URLSearchParams(location.hash.slice(1));
+  lang = h.get('lang') === 'fr' ? 'fr' : 'en';
   if (h.get('app') && APPS[h.get('app')]) Object.assign(state, { app: h.get('app'), ...profileOf(h.get('app')) });
   for (const k of HASH_KEYS) {
     const v = h.get(k);
@@ -979,11 +1096,14 @@ function readHash() {
 function writeHash() {
   const base = { ...profileOf(state.app), mobile: EU_MOBILE, count: 'auto' };
   const h = new URLSearchParams();
+  h.set('lang', lang);
   for (const k of HASH_KEYS) if (['app', 'users', 'front'].includes(k) || state[k] !== base[k]) h.set(k, state[k]);
   history.replaceState(null, '', '#' + h.toString());
 }
 
 function render() {
+  document.body.dataset.lang = lang;
+  document.documentElement.lang = lang;
   const { d, res } = evaluate();
   const { best, why } = decide(d, res);
   renderSituation();
