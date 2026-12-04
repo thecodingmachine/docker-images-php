@@ -26,7 +26,7 @@ As an alternative, an executable file mounted at `/etc/container/startup.sh` is 
 
 ```bash
 $ docker run --rm -v "$PWD":/usr/src/app -v "$PWD/my-startup-script.sh":/etc/container/startup.sh \
-    thecodingmachine/php:8.4-v5-cli php your-script.php
+    thecodingmachine/php:8.6-v5-cli php your-script.php
 ```
 
 ## Cron jobs
@@ -70,7 +70,7 @@ It is **installed by default in the fat images**. With a slim image, install it 
 
 ```Dockerfile
 ARG INSTALL_CRON=1
-FROM thecodingmachine/php:8.4-v5-slim-apache
+FROM thecodingmachine/php:8.6-v5-slim-apache
 ```
 
 `SUPERCRONIC_OPTIONS` passes options to Supercronic. For instance, by default, a job is not started again while its

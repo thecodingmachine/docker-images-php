@@ -39,7 +39,7 @@ Les tests utilisent [bash_unit](https://github.com/pgrange/bash_unit) (voir la
 *apache* et *fpm*) :
 
 ```bash
-$ make test-8.4
+$ make test-8.6
 ```
 
 `make test-quick` construit et teste la variante *cli* des versions de PHP maintenues, sans NodeJS.
@@ -47,14 +47,14 @@ $ make test-8.4
 Pour tester des images déjà construites, lancez directement la suite de tests :
 
 ```bash
-$ PHP_VERSION=8.4 BRANCH=v5 VARIANT=apache ./tests-suite/bash_unit -f tap ./tests-suite/*.sh
+$ PHP_VERSION=8.6 BRANCH=v5 VARIANT=apache ./tests-suite/bash_unit -f tap ./tests-suite/*.sh
 ```
 
 Pour lancer en parallèle les fichiers de test de plusieurs variantes, comme le fait la CI (`TEST_JOBS` fichiers de
 test en même temps, 2 par défaut, avec un log par fichier de test) :
 
 ```bash
-$ PHP_VERSION=8.4 BRANCH=v5 VARIANTS="apache cli fpm" NODE_VERSIONS="22 24 26" ./tests-suite/run_tests.sh
+$ PHP_VERSION=8.6 BRANCH=v5 VARIANTS="apache cli fpm" NODE_VERSIONS="22 24 26" ./tests-suite/run_tests.sh
 ```
 
 Les variables de [`tests-suite/config`](../../tests-suite/config) choisissent les images à tester, par ex.

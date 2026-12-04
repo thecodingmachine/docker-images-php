@@ -9,13 +9,13 @@ La variante *fpm* fait tourner [PHP-FPM](https://www.php.net/manual/fr/install.f
 ## Apache intégré {#built-in-apache}
 
 ```bash
-$ docker run -p 80:80 -e PHP_FPM_WEB_SERVER=apache -v "$PWD":/var/www/html thecodingmachine/php:8.4-v5-fpm
+$ docker run -p 80:80 -e PHP_FPM_WEB_SERVER=apache -v "$PWD":/var/www/html thecodingmachine/php:8.6-v5-fpm
 ```
 
 ```yml
 services:
   app:
-    image: thecodingmachine/php:8.4-v5-fpm
+    image: thecodingmachine/php:8.6-v5-fpm
     ports:
       - "80:80"
     environment:
@@ -65,7 +65,7 @@ ont besoin des fichiers de l'application. Exemple avec nginx :
 ```yml
 services:
   php:
-    image: thecodingmachine/php:8.4-v5-fpm
+    image: thecodingmachine/php:8.6-v5-fpm
     volumes:
       - .:/var/www/html
   web:
@@ -107,7 +107,7 @@ travail : par défaut, les commandes tournent avec le propriétaire du répertoi
 ```yml
 services:
   app:
-    image: thecodingmachine/php:8.4-v5-fpm
+    image: thecodingmachine/php:8.6-v5-fpm
     working_dir: /var/www
     environment:
       PHP_FPM_WEB_SERVER: apache
@@ -151,12 +151,12 @@ Avec l'Apache intégré, envoyez les requêtes du back-office à ce pool :
 ```yml
 services:
   app:
-    image: thecodingmachine/php:8.4-v5-fpm
+    image: thecodingmachine/php:8.6-v5-fpm
     environment:
       PHP_FPM_WEB_SERVER: apache
     volumes:
       - .:/var/www/html
-      - ./admin-pool.conf:/etc/php/8.4/fpm/pool.d/admin.conf:ro
+      - ./admin-pool.conf:/etc/php/8.6/fpm/pool.d/admin.conf:ro
       - ./apache-admin-pool.conf:/etc/apache2/conf-enabled/admin-pool.conf:ro
 ```
 
@@ -219,8 +219,8 @@ répond par une erreur `500`. Utilisez les variables d'environnement `PHP_INI_*`
 
 ## Migrer depuis la variante apache {#migrating-from-the-apache-variant}
 
-1. Utilisez l'image *fpm* et activez l'Apache intégré : `thecodingmachine/php:8.4-v5-apache` devient
-   `thecodingmachine/php:8.4-v5-fpm` avec `PHP_FPM_WEB_SERVER=apache`. Gardez vos variables `APACHE_*`.
+1. Utilisez l'image *fpm* et activez l'Apache intégré : `thecodingmachine/php:8.6-v5-apache` devient
+   `thecodingmachine/php:8.6-v5-fpm` avec `PHP_FPM_WEB_SERVER=apache`. Gardez vos variables `APACHE_*`.
 2. Configurez le nombre de workers PHP (`PHP_FPM_PM_MAX_CHILDREN`) selon votre trafic et votre mémoire (voir plus haut,
    ou le [simulateur de tuning](../tuning/#lang=fr)).
 3. Remplacez les directives `php_value` / `php_flag` de vos fichiers `.htaccess`.

@@ -17,7 +17,7 @@ nouveaux paquets.
 
 Les tags des images :
 
-- `X.Y-v5-*` (par ex. `8.4-v5-apache`) est mis à jour à chaque build : utilisez-le pour recevoir les correctifs.
+- `X.Y-v5-*` (par ex. `8.6-v5-apache`) est mis à jour à chaque build : utilisez-le pour recevoir les correctifs.
 - `X.Y.Z-v5-*` (par ex. `8.4.28-v5-apache`) est le dernier build de PHP X.Y.Z : il est publié dès qu'amd64 et arm64
   ont la même version de PHP, puis mis à jour par chaque build jusqu'à la version suivante de PHP. Utilisez le digest
   d'une image pour la figer.

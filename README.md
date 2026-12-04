@@ -29,15 +29,15 @@ See the [documentation](#documentation) for all the features.
 
 ## Images
 
-The main images, for PHP 8.4:
+The main images, for PHP 8.6:
 
 | Use                                                          | Image                                                          |
 |--------------------------------------------------------------|----------------------------------------------------------------|
-| Web application: Apache + `mod_php`                          | `thecodingmachine/php:8.4-v5-apache`                         |
-| Web application: PHP-FPM (see [the fpm variant](docs/fpm.md)) | `thecodingmachine/php:8.4-v5-fpm`                            |
-| CLI: scripts, workers, CI                                    | `thecodingmachine/php:8.4-v5-cli`                            |
-| With NodeJS 24, to build your assets                           | `thecodingmachine/php:8.4-v5-apache-node24`                     |
-| Production (*slim*): only the extensions listed at build time | `thecodingmachine/php:8.4-v5-slim-apache`                       |
+| Web application: Apache + `mod_php`                          | `thecodingmachine/php:8.6-v5-apache`                         |
+| Web application: PHP-FPM (see [the fpm variant](docs/fpm.md)) | `thecodingmachine/php:8.6-v5-fpm`                            |
+| CLI: scripts, workers, CI                                    | `thecodingmachine/php:8.6-v5-cli`                            |
+| With NodeJS 24, to build your assets                           | `thecodingmachine/php:8.6-v5-apache-node24`                     |
+| Production (*slim*): only the extensions listed at build time | `thecodingmachine/php:8.6-v5-slim-apache`                       |
 
 A tag reads `<PHP version>-v5-[slim-]<variant>[-node<NodeJS version>]`, for PHP 8.6 to 8.1 and NodeJS 22, 24 and 26.
 In production, prefer the **slim** image: it contains only the extensions you list, so it is smaller and exposes less;
@@ -80,32 +80,32 @@ The images are based on Ubuntu 24.04, with PHP from the [Ondřej Surý's PHP rep
 Example with CLI:
 
 ```bash
-$ docker run -it --rm --name my-running-script -v "$PWD":/usr/src/app thecodingmachine/php:8.4-v5-cli php your-script.php
+$ docker run -it --rm --name my-running-script -v "$PWD":/usr/src/app thecodingmachine/php:8.6-v5-cli php your-script.php
 ```
 
 Example with PHP-FPM and its built-in Apache (in the same container), recommended to serve a web application:
 
 ```bash
-$ docker run -p 80:80 --rm --name my-apache-fpm-app -e PHP_FPM_WEB_SERVER=apache -v "$PWD":/var/www/html thecodingmachine/php:8.4-v5-fpm
+$ docker run -p 80:80 --rm --name my-apache-fpm-app -e PHP_FPM_WEB_SERVER=apache -v "$PWD":/var/www/html thecodingmachine/php:8.6-v5-fpm
 ```
 
 Example with PHP-FPM alone, behind your own web server:
 
 ```bash
-$ docker run -p 9000:9000 --rm --name my-php-fpm -v "$PWD":/var/www/html thecodingmachine/php:8.4-v5-fpm
+$ docker run -p 9000:9000 --rm --name my-php-fpm -v "$PWD":/var/www/html thecodingmachine/php:8.6-v5-fpm
 ```
 
 Example with Apache and `mod_php`:
 
 ```bash
-$ docker run -p 80:80 --rm --name my-apache-php-app -v "$PWD":/var/www/html thecodingmachine/php:8.4-v5-apache
+$ docker run -p 80:80 --rm --name my-apache-php-app -v "$PWD":/var/www/html thecodingmachine/php:8.6-v5-apache
 ```
 
 Example with Apache + Node 24.x in a Dockerfile:
 
 **Dockerfile**
 ```Dockerfile
-FROM thecodingmachine/php:8.4-v5-apache-node24
+FROM thecodingmachine/php:8.6-v5-apache-node24
 
 COPY src/ /var/www/html/
 RUN composer install

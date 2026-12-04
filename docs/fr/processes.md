@@ -26,7 +26,7 @@ Autre possibilité, un fichier exécutable monté sur `/etc/container/startup.sh
 
 ```bash
 $ docker run --rm -v "$PWD":/usr/src/app -v "$PWD/my-startup-script.sh":/etc/container/startup.sh \
-    thecodingmachine/php:8.4-v5-cli php your-script.php
+    thecodingmachine/php:8.6-v5-cli php your-script.php
 ```
 
 ## Tâches cron {#cron-jobs}
@@ -71,7 +71,7 @@ le `FROM` :
 
 ```Dockerfile
 ARG INSTALL_CRON=1
-FROM thecodingmachine/php:8.4-v5-slim-apache
+FROM thecodingmachine/php:8.6-v5-slim-apache
 ```
 
 `SUPERCRONIC_OPTIONS` passe des options à Supercronic. Par exemple, par défaut, une tâche n'est pas relancée tant que

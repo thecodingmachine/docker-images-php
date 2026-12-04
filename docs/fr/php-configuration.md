@@ -2,7 +2,7 @@
 
 ## Fichier php.ini de base {#base-phpini-file}
 
-Par défaut, le fichier `php.ini` de base est le [php.ini de *développement*](https://github.com/php/php-src/blob/PHP-8.4/php.ini-development)
+Par défaut, le fichier `php.ini` de base est le [php.ini de *développement*](https://github.com/php/php-src/blob/PHP-8.6/php.ini-development)
 fourni avec PHP. La variable `TEMPLATE_PHP_INI` choisit plutôt celui de *production* :
 
 ```bash
@@ -16,7 +16,7 @@ Les variables d'environnement `PHP_INI_<paramètre>` définissent n'importe quel
 ```yml
 services:
   my_app:
-    image: thecodingmachine/php:8.4-v5-apache
+    image: thecodingmachine/php:8.6-v5-apache
     environment:
       # memory_limit=1g
       PHP_INI_MEMORY_LIMIT: 1g

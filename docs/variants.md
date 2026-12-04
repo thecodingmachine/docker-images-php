@@ -16,7 +16,7 @@ The *cli* images expect a command: override the Docker *command*, never the *ent
 user, the cron jobs... see [Processes](processes.md)).
 
 ```Dockerfile
-FROM thecodingmachine/php:8.4-v5-cli
+FROM thecodingmachine/php:8.6-v5-cli
 
 CMD ["php", "myprogram.php", "some_param"]
 ```
@@ -24,7 +24,7 @@ CMD ["php", "myprogram.php", "some_param"]
 ```yml
 services:
   my_app:
-    image: thecodingmachine/php:8.4-v5-cli
+    image: thecodingmachine/php:8.6-v5-cli
     command: php myprogram.php some_param
 ```
 
@@ -64,7 +64,7 @@ Use the `APACHE_EXTENSION_<module name>` environment variables:
 ```yml
 services:
   my_app:
-    image: thecodingmachine/php:8.4-v5-apache
+    image: thecodingmachine/php:8.6-v5-apache
     environment:
       APACHE_EXTENSION_DAV: 1
       APACHE_EXTENSION_SSL: 1
@@ -97,7 +97,7 @@ For the built-in Apache of the *fpm* variant, `mpm_event` `proxy` `proxy_fcgi` a
 `socache_dbm` `socache_memcache` `socache_redis` `socache_shmcb` `speling` `ssl` `status` `substitute` `suexec`
 `unique_id` `userdir` `usertrack` `vhost_alias` `xml2enc`
 
-This list can be outdated, you can verify it with: `docker run --rm thecodingmachine/php:8.4-v5-slim-apache a2enmod`
+This list can be outdated, you can verify it with: `docker run --rm thecodingmachine/php:8.6-v5-slim-apache a2enmod`
 
 ### Connections and processes
 
@@ -126,7 +126,7 @@ ignored.
 ```yml
 services:
   app:
-    image: thecodingmachine/php:8.4-v5-fpm
+    image: thecodingmachine/php:8.6-v5-fpm
     environment:
       PHP_FPM_WEB_SERVER: apache
       # The name of the Traefik service
@@ -154,7 +154,7 @@ it, the logs are lost with the container.
 ```yml
 services:
   app:
-    image: thecodingmachine/php:8.4-v5-apache
+    image: thecodingmachine/php:8.6-v5-apache
     environment:
       APACHE_LOG_FORMAT: json
       APACHE_LOG_OUTPUT: file
@@ -170,7 +170,7 @@ Apache runs as the `docker` user, which has the rights of the owner of your file
 [Permissions](advanced.md#permissions)). In production, run it as `www-data` instead:
 
 ```Dockerfile
-FROM thecodingmachine/php:8.4-v5-apache
+FROM thecodingmachine/php:8.6-v5-apache
 
 ENV APACHE_RUN_USER=www-data \
     APACHE_RUN_GROUP=www-data
@@ -182,7 +182,7 @@ PHP-FPM listens on port 9000 and speaks FastCGI, not HTTP: put a web server (ngi
 in another container, and point it to `fpm-container:9000`.
 
 ```bash
-$ docker run -p 9000:9000 --rm -v "$PWD":/var/www/html thecodingmachine/php:8.4-v5-fpm
+$ docker run -p 9000:9000 --rm -v "$PWD":/var/www/html thecodingmachine/php:8.6-v5-fpm
 ```
 
 A `docker stop` stops PHP-FPM gracefully (`SIGQUIT`), with or without the built-in Apache: the running requests are
@@ -197,7 +197,7 @@ container, with the Apache features of the *apache* variant (`.htaccess`, [docum
 by default).
 
 ```bash
-$ docker run -p 80:80 --rm -e PHP_FPM_WEB_SERVER=apache -v "$PWD":/var/www/html thecodingmachine/php:8.4-v5-fpm
+$ docker run -p 80:80 --rm -e PHP_FPM_WEB_SERVER=apache -v "$PWD":/var/www/html thecodingmachine/php:8.6-v5-fpm
 ```
 
 [Serving an application with the fpm variant](fpm.md) details its advantages, the constraints of PHP-FPM (number of
@@ -225,7 +225,7 @@ healthcheck or as a Kubernetes probe:
 ```yml
 services:
   my_app:
-    image: thecodingmachine/php:8.4-v5-fpm
+    image: thecodingmachine/php:8.6-v5-fpm
     healthcheck:
       test: ["CMD", "php-fpm-healthcheck"]
 ```

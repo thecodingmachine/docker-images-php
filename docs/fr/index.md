@@ -1,10 +1,10 @@
 <div class="hero">
 <h1>Des images PHP pour Docker, <em>configurées par des variables d’environnement</em></h1>
 <p>Des images généralistes : variantes <em>cli</em>, <em>apache</em> et <em>fpm</em>, slim et fat. La liste complète des images et le démarrage rapide sont dans le <a href="https://github.com/thecodingmachine/docker-images-php#readme">README</a> (en anglais).</p>
-<a class="chips" href="images.html"><span>8.4-v5-apache</span><span>8.4-v5-fpm</span><span>8.4-v5-cli</span><span>8.4-v5-slim-apache</span><span>8.4-v5-apache-node24</span></a>
+<a class="chips" href="images.html"><span>8.6-v5-apache</span><span>8.6-v5-fpm</span><span>8.6-v5-cli</span><span>8.6-v5-slim-apache</span><span>8.6-v5-apache-node24</span></a>
 <pre><code>docker run -p 80:80 -v "$PWD":/var/www/html \
   -e PHP_EXTENSION_XDEBUG=1 -e PHP_INI_MEMORY_LIMIT=1g \
-  thecodingmachine/php:8.4-v5-apache</code></pre>
+  thecodingmachine/php:8.6-v5-apache</code></pre>
 </div>
 
 ## Choix et tuning {#choose-and-size}

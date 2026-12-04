@@ -14,7 +14,7 @@ Ces extensions sont activées par défaut dans les images slim : `calendar` `cty
 `Reflection` `session` `shmop` `SimpleXML` `sockets` `sodium` `SPL` `sysvmsg` `sysvsem` `sysvshm` `tokenizer` `xml`
 `xmlreader` `xmlwriter` `xsl` `zip`
 
-Cette liste peut être obsolète, vous pouvez la vérifier avec : `docker run --rm thecodingmachine/php:8.4-v5-slim-cli php -m`
+Cette liste peut être obsolète, vous pouvez la vérifier avec : `docker run --rm thecodingmachine/php:8.6-v5-slim-cli php -m`
 
 ## Extensions des images fat {#extensions-of-the-fat-images}
 
@@ -27,7 +27,7 @@ Cette liste peut être obsolète, vous pouvez la vérifier avec : `docker run --
 `pdo_odbc` `pdo_pgsql` `pdo_sqlite` `pgsql` `pspell` `rdkafka` `shmop` `snmp` `sockets` `spx` `sqlite3` `swoole` `tidy`
 `uploadprogress` `uuid` `xdebug` `xhprof` `xmlrpc` `xsl` `yaml` `zstd`
 
-Cette liste peut être obsolète, vous pouvez la vérifier avec : `docker run --rm thecodingmachine/php:8.4-v5-cli php -m`
+Cette liste peut être obsolète, vous pouvez la vérifier avec : `docker run --rm thecodingmachine/php:8.6-v5-cli php -m`
 
 **Remarques :**
 
@@ -48,7 +48,7 @@ Utilisez les variables d'environnement `PHP_EXTENSION_<nom de l'extension>` :
 ```yml
 services:
   my_app:
-    image: thecodingmachine/php:8.4-v5-apache
+    image: thecodingmachine/php:8.6-v5-apache
     environment:
       # Active l'extension PostgreSQL
       PHP_EXTENSION_PGSQL: 1
@@ -68,7 +68,7 @@ Avec une image slim, l'ARG `PHP_EXTENSIONS` liste les extensions à installer pe
 
 ```Dockerfile
 ARG PHP_EXTENSIONS="apcu mysqli pdo_mysql redis soap"
-FROM thecodingmachine/php:8.4-v5-slim-apache
+FROM thecodingmachine/php:8.6-v5-slim-apache
 # Le build télécharge et compile automatiquement les extensions
 # (grâce à un hook ONBUILD de l'image slim)
 ```
@@ -84,7 +84,7 @@ Attention :
 # L'ARG PHP_EXTENSIONS s'applique à l'image slim
 ARG PHP_EXTENSIONS="apcu mysqli pdo_mysql soap"
 
-FROM thecodingmachine/php:8.4-v5-apache-node24 AS builder
+FROM thecodingmachine/php:8.6-v5-apache-node24 AS builder
 
 COPY --chown=docker:docker sources/web .
 RUN composer install &&\
@@ -92,7 +92,7 @@ RUN composer install &&\
     yarn build
 
 # L'image slim compile les extensions listées tout en haut du fichier
-FROM thecodingmachine/php:8.4-v5-slim-apache
+FROM thecodingmachine/php:8.6-v5-slim-apache
 
 ENV APP_ENV=prod \
     APACHE_DOCUMENT_ROOT=public/

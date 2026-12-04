@@ -9,13 +9,13 @@ not HTTP. To serve your application over HTTP, you need a web server in front of
 ## Built-in Apache
 
 ```bash
-$ docker run -p 80:80 -e PHP_FPM_WEB_SERVER=apache -v "$PWD":/var/www/html thecodingmachine/php:8.4-v5-fpm
+$ docker run -p 80:80 -e PHP_FPM_WEB_SERVER=apache -v "$PWD":/var/www/html thecodingmachine/php:8.6-v5-fpm
 ```
 
 ```yml
 services:
   app:
-    image: thecodingmachine/php:8.4-v5-fpm
+    image: thecodingmachine/php:8.6-v5-fpm
     ports:
       - "80:80"
     environment:
@@ -64,7 +64,7 @@ files of the application. Example with nginx:
 ```yml
 services:
   php:
-    image: thecodingmachine/php:8.4-v5-fpm
+    image: thecodingmachine/php:8.6-v5-fpm
     volumes:
       - .:/var/www/html
   web:
@@ -105,7 +105,7 @@ commands run with the owner of the working directory (see [Permissions](advanced
 ```yml
 services:
   app:
-    image: thecodingmachine/php:8.4-v5-fpm
+    image: thecodingmachine/php:8.6-v5-fpm
     working_dir: /var/www
     environment:
       PHP_FPM_WEB_SERVER: apache
@@ -149,12 +149,12 @@ With the built-in Apache, send the requests of the back office to this pool:
 ```yml
 services:
   app:
-    image: thecodingmachine/php:8.4-v5-fpm
+    image: thecodingmachine/php:8.6-v5-fpm
     environment:
       PHP_FPM_WEB_SERVER: apache
     volumes:
       - .:/var/www/html
-      - ./admin-pool.conf:/etc/php/8.4/fpm/pool.d/admin.conf:ro
+      - ./admin-pool.conf:/etc/php/8.6/fpm/pool.d/admin.conf:ro
       - ./apache-admin-pool.conf:/etc/apache2/conf-enabled/admin-pool.conf:ro
 ```
 
@@ -215,8 +215,8 @@ error. Use the `PHP_INI_*` environment variables, or a [`.user.ini` file](https:
 
 ## Migrating from the apache variant
 
-1. Use the *fpm* image and enable the built-in Apache: `thecodingmachine/php:8.4-v5-apache` becomes
-   `thecodingmachine/php:8.4-v5-fpm` with `PHP_FPM_WEB_SERVER=apache`. Keep your `APACHE_*` variables.
+1. Use the *fpm* image and enable the built-in Apache: `thecodingmachine/php:8.6-v5-apache` becomes
+   `thecodingmachine/php:8.6-v5-fpm` with `PHP_FPM_WEB_SERVER=apache`. Keep your `APACHE_*` variables.
 2. Set the number of PHP workers (`PHP_FPM_PM_MAX_CHILDREN`) for your traffic and your memory (see above, or the
    [tuning simulator](tuning/)).
 3. Replace the `php_value` / `php_flag` directives of your `.htaccess` files.

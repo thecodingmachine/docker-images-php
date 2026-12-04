@@ -824,7 +824,7 @@ function compose(k, p, d) {
   add('services:');
   if (k === 'modphp') {
     add('  app:');
-    add('    image: thecodingmachine/php:8.4-v5-apache', T('apache variant: Apache mpm_prefork with mod_php', 'variante apache : Apache mpm_prefork avec mod_php'));
+    add('    image: thecodingmachine/php:8.6-v5-apache', T('apache variant: Apache mpm_prefork with mod_php', 'variante apache : Apache mpm_prefork avec mod_php'));
     add('    environment:');
     add(`      APACHE_MAX_REQUEST_WORKERS: ${p.workers}`, T(`Apache processes at most, each one embedding PHP (≈ ${fmtMb(MEM.proc + d.mem)})`, `processus Apache au maximum, chacun embarquant PHP (≈ ${fmtMb(MEM.proc + d.mem)})`));
     add(`      APACHE_KEEPALIVE: "${p.keepAlive ? 'On' : 'Off'}"`, p.keepAlive ? T('idle browser connections keep a process', 'les connexions inactives des navigateurs gardent un processus') : d.front === 'proxy' ? T('the reverse proxy keeps the browser connections', 'le reverse proxy garde les connexions des navigateurs') : T('a process is freed after each request', 'un processus est libéré après chaque requête'));
@@ -834,7 +834,7 @@ function compose(k, p, d) {
   } else if (k === 'apachefpm') {
     const pm = p.pm || fpmPm(p.children);
     add('  app:');
-    add('    image: thecodingmachine/php:8.4-v5-fpm', T('fpm variant: PHP-FPM', 'variante fpm : PHP-FPM'));
+    add('    image: thecodingmachine/php:8.6-v5-fpm', T('fpm variant: PHP-FPM', 'variante fpm : PHP-FPM'));
     add('    environment:');
     add('      PHP_FPM_WEB_SERVER: apache', T('built-in Apache (mpm_event) in front of PHP-FPM', 'Apache intégré (mpm_event) devant PHP-FPM'));
     add(`      APACHE_MAX_REQUEST_WORKERS: ${p.threads}`, T('Apache threads for the connections: cheap, started on demand', 'threads Apache pour les connexions : peu coûteux, démarrés à la demande'));
@@ -849,7 +849,7 @@ function compose(k, p, d) {
     limits();
   } else {
     add('  app:', T('FrankenPHP comes with the v6 images: image and variables may change', 'FrankenPHP arrive avec les images v6 : image et variables peuvent changer'));
-    add('    image: thecodingmachine/php:8.4-v6-frankenphp', T('Caddy with PHP built in (threads)', 'Caddy avec PHP intégré (threads)'));
+    add('    image: thecodingmachine/php:8.6-v6-frankenphp', T('Caddy with PHP built in (threads)', 'Caddy avec PHP intégré (threads)'));
     add('    environment:');
     add('      FRANKENPHP_CONFIG: |', T('global options of FrankenPHP', 'options globales de FrankenPHP'));
     add(`        num_threads ${p.numThreads}`, T('PHP threads started with the container', 'threads PHP démarrés avec le conteneur'));
