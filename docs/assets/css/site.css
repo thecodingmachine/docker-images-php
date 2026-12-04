@@ -119,6 +119,35 @@ button.copy.copied { opacity: 1; border-color: var(--mint); background-image: ur
 .prose td > code.tag-copy.copied { border-color: var(--mint); background: color-mix(in srgb, var(--mint) 18%, var(--panel)); }
 .prose td > code.tag-copy.copied::after { content: " ✓"; color: var(--accent); }
 
+/* Tag picker of the Images page */
+#tag-picker { background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--mint); border-radius: var(--radius); padding: 18px 20px; margin: 8px 0 28px; font-size: 14px; line-height: 1.5; }
+#tag-picker:empty { display: none; }
+.tp-row { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 10px; align-items: baseline; margin-bottom: 10px; }
+.tp-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.tp-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.tp-chips button { font: inherit; font-size: 13px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 3px 12px; cursor: pointer; }
+.tp-chips button:hover:not(:disabled) { border-color: var(--accent); }
+.tp-chips button.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.tp-chips button:disabled { opacity: 0.4; cursor: default; }
+.tp-chips button.dim:not(.on) { color: var(--muted); border-style: dashed; background: transparent; }
+.tp-chips small { font-size: 10px; font-weight: 700; opacity: 0.75; }
+.tp-out { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+.tp-tag, .tp-cmd { display: flex; align-items: center; gap: 10px; background: var(--code-bg); border-radius: 8px; padding: 10px 10px 10px 14px; }
+#tag-picker .tp-tag code, #tag-picker .tp-cmd code { flex: 1; min-width: 0; background: none; border: 0; padding: 0; color: var(--code-ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+#tag-picker .tp-tag code { font-size: 17px; font-weight: 600; color: var(--mint); }
+#tag-picker .tp-cmd code { font-size: 13px; line-height: 1.6; }
+.tp-note { margin: 8px 0 10px; color: var(--muted); font-size: 13px; }
+.tp-copy { flex: none; font: inherit; font-size: 12px; font-weight: 600; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.08); color: #fff; border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+.tp-copy:hover { border-color: var(--mint); }
+.tp-node { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tp-input { font: 13px var(--mono); padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--ink); }
+.tp-input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+.tp-ext { width: 100%; max-width: 420px; }
+.tp-tabs { margin: 14px 0 8px; }
+#tag-picker .tp-cmd { align-items: flex-start; }
+#tag-picker .tp-cmd code { white-space: pre; overflow-x: auto; overflow-wrap: normal; padding-bottom: 8px; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.25) transparent; }
+@media (max-width: 600px) { .tp-row { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
+
 /* Home: one card per page */
 .home-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; margin: 8px 0 28px; }
 .home-cards a.card { display: block; padding: 16px 18px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); color: var(--ink); text-decoration: none; font-weight: 400; transition: border-color 0.15s, transform 0.15s; }

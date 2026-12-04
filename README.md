@@ -29,10 +29,21 @@ See the [documentation](#documentation) for all the features.
 
 ## Images
 
-The images are `thecodingmachine/php:<PHP version>-v5-[slim-]<variant>[-node<NodeJS version>]`, e.g.
-`thecodingmachine/php:8.4-v5-apache` or `thecodingmachine/php:8.4-v5-fpm-node24`.
-The [list of the images](https://thecodingmachine.github.io/docker-images-php/images.html) gives every tag, one click to copy it
-(also [on GitHub](docs/images.md)).
+The main images, for PHP 8.4:
+
+| Use                                                          | Image                                                          |
+|--------------------------------------------------------------|----------------------------------------------------------------|
+| Web application: Apache + `mod_php`                          | `thecodingmachine/php:8.4-v5-apache`                         |
+| Web application: PHP-FPM (see [the fpm variant](docs/fpm.md)) | `thecodingmachine/php:8.4-v5-fpm`                            |
+| CLI: scripts, workers, CI                                    | `thecodingmachine/php:8.4-v5-cli`                            |
+| With NodeJS 24, to build your assets                           | `thecodingmachine/php:8.4-v5-apache-node24`                     |
+| Production (*slim*): only the extensions listed at build time | `thecodingmachine/php:8.4-v5-slim-apache`                       |
+
+A tag reads `<PHP version>-v5-[slim-]<variant>[-node<NodeJS version>]`, for PHP 8.6 to 8.1 and NodeJS 22, 24 and 26.
+In production, prefer the **slim** image: it contains only the extensions you list, so it is smaller and exposes less;
+the **fat** image is handy in development.
+The [Images page](https://thecodingmachine.github.io/docker-images-php/images.html) builds the tag, the Dockerfile and
+the `compose.yml` for your use, and lists all the tags (also [on GitHub](docs/images.md)).
 
 ## Supported versions
 
