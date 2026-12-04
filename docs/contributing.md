@@ -18,7 +18,7 @@ or `utils/README.blueprint.md`, then run:
 $ make blueprint
 ```
 
-The pages of the `docs` directory are not generated: edit them directly. Each English page has its French
+The pages of the `docs` directory are not generated, except `images.md` (`utils/images.blueprint.md`): edit them directly. Each English page has its French
 translation in `docs/fr/` (same file name), to update with it; the interactive pages (`tuning/`, `reverse-proxy/`,
 `debugging/`) hold both languages in the same file.
 
@@ -66,7 +66,7 @@ groups of the maintained PHP versions) are built and tested by the `legacy-v5.ym
 
 ## Adding a PHP or NodeJS version
 
-- `utils/README.blueprint.md`: the version lists of the "Images" section
+- `utils/README.blueprint.md` and `utils/images.blueprint.md`: the lists of versions
 - `utils/docker-bake.blueprint.hcl`: the build targets
 - `.github/workflows/workflow.yml` (maintained versions) or `.github/workflows/legacy-v5.yml` (non-maintained
   versions): the CI matrix

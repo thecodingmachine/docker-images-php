@@ -109,6 +109,16 @@ div.highlight pre.highlight, .prose pre { margin: 0; padding: 14px 16px; backgro
 .highlight .o, .highlight .p, .highlight .pi { color: #b6c2d1; }
 .highlight .err { color: inherit; background: none; }
 
+/* Copy buttons */
+div.highlight { position: relative; }
+button.copy { position: absolute; top: 8px; right: 8px; width: 30px; height: 30px; border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 6px; background: rgba(255, 255, 255, 0.06) center / 16px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b6c2d1' stroke-width='2'%3E%3Crect x='9' y='9' width='12' height='12' rx='2'/%3E%3Cpath d='M5 15V5a2 2 0 0 1 2-2h10'/%3E%3C/svg%3E"); cursor: pointer; opacity: 0; transition: opacity 0.15s; }
+div.highlight:hover button.copy, button.copy:focus-visible { opacity: 1; }
+button.copy.copied { opacity: 1; border-color: var(--mint); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300ecae' stroke-width='2.5'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E"); }
+.prose td > code.tag-copy { cursor: pointer; white-space: nowrap; display: inline-block; margin: 2px 0; transition: border-color 0.15s, background 0.15s; }
+.prose td > code.tag-copy:hover, .prose td > code.tag-copy:focus-visible { border-color: var(--accent); outline: none; }
+.prose td > code.tag-copy.copied { border-color: var(--mint); background: color-mix(in srgb, var(--mint) 18%, var(--panel)); }
+.prose td > code.tag-copy.copied::after { content: " ✓"; color: var(--accent); }
+
 /* Home: one card per page */
 .home-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; margin: 8px 0 28px; }
 .home-cards a.card { display: block; padding: 16px 18px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); color: var(--ink); text-decoration: none; font-weight: 400; transition: border-color 0.15s, transform 0.15s; }
@@ -123,7 +133,7 @@ div.highlight pre.highlight, .prose pre { margin: 0; padding: 14px 16px; backgro
 .hero h1 em { font-style: normal; color: var(--mint); }
 .hero p { margin: 0 0 16px; max-width: 640px; color: #c3cedb; }
 .hero pre { position: relative; z-index: 1; margin: 0; background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.08); color: var(--code-ink); }
-.hero .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; }
+.hero .chips { text-decoration: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; }
 .hero .chips span { font: 12px var(--mono); padding: 2px 8px; border-radius: 999px; background: rgba(0, 236, 174, 0.12); color: var(--mint); }
 
 @media (max-width: 900px) {

@@ -8,6 +8,9 @@
     - title: Variants
       title_fr: Variantes
       url: /variants.html
+    - title: Images
+      title_fr: Images
+      url: /images.html
 - title: Web server and tuning
   title_fr: Serveur web et tuning
   items:
