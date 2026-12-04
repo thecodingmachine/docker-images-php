@@ -85,6 +85,32 @@
 </footer>
 <script>
 if (matchMedia('(max-width: 900px)').matches) document.querySelector('nav.side details').removeAttribute('open');
+// Copy buttons: on the code blocks, and on the image tags of the tables
+(() => {
+  const label = (en, fr) => document.documentElement.lang === 'fr' ? fr : en;
+  const copy = (el, text) => navigator.clipboard.writeText(text).then(() => {
+    el.classList.add('copied');
+    setTimeout(() => el.classList.remove('copied'), 1200);
+  });
+  document.querySelectorAll('main div.highlight').forEach((block) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'copy';
+    b.addEventListener('mouseenter', () => { b.title = label('Copy', 'Copier'); });
+    b.addEventListener('click', () => copy(b, block.innerText.replace(/^\$ /gm, '').trimEnd()));
+    block.append(b);
+  });
+  document.querySelectorAll('main td > code').forEach((code) => {
+    if (!/^\d+\.\d+(\.\d+)?-v5-[a-z0-9-]+$/.test(code.textContent)) return;
+    code.classList.add('tag-copy');
+    code.tabIndex = 0;
+    code.setAttribute('role', 'button');
+    const go = () => copy(code, 'thecodingmachine/php:' + code.textContent);
+    code.addEventListener('mouseenter', () => { code.title = label('Copy thecodingmachine/php:', 'Copier thecodingmachine/php:') + code.textContent; });
+    code.addEventListener('click', go);
+    code.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  });
+})();
 {%- if page.bilingual %}
 // One page in both languages: the lang parameter of the URL hash picks French, English otherwise
 (() => {

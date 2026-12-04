@@ -1,7 +1,7 @@
 <div class="hero">
 <h1>Des images PHP pour Docker, <em>configurées par des variables d’environnement</em></h1>
 <p>Des images généralistes : variantes <em>cli</em>, <em>apache</em> et <em>fpm</em>, slim et fat. La liste complète des images et le démarrage rapide sont dans le <a href="https://github.com/thecodingmachine/docker-images-php#readme">README</a> (en anglais).</p>
-<div class="chips"><span>8.4-v5-apache</span><span>8.4-v5-fpm</span><span>8.4-v5-cli</span><span>8.4-v5-slim-apache</span><span>8.4-v5-apache-node24</span></div>
+<a class="chips" href="images.html"><span>8.4-v5-apache</span><span>8.4-v5-fpm</span><span>8.4-v5-cli</span><span>8.4-v5-slim-apache</span><span>8.4-v5-apache-node24</span></a>
 <pre><code>docker run -p 80:80 -v "$PWD":/var/www/html \
   -e PHP_EXTENSION_XDEBUG=1 -e PHP_INI_MEMORY_LIMIT=1g \
   thecodingmachine/php:8.4-v5-apache</code></pre>
@@ -10,6 +10,7 @@
 ## Choix et tuning {#choose-and-size}
 
 <div class="home-cards">
+<a class="card" href="images.html"><b>Images</b><span>Tous les tags par variante et version de PHP, copiés en un clic.</span></a>
 <a class="card" href="../tuning/#lang=fr"><b>Simulateur de tuning</b><span>Votre type d’application et votre nombre d’utilisateurs donnent la variante à utiliser et ses paramètres.</span><span class="tag">Interactif</span></a>
 <a class="card" href="variants.html"><b>Variantes</b><span><em>cli</em>, <em>apache</em> (racine web, ports, modules, connexions) et <em>fpm</em>.</span></a>
 <a class="card" href="fpm.html"><b>La variante fpm</b><span>Apache intégré ou votre propre serveur web, contraintes de PHP-FPM, migration depuis <em>apache</em>.</span></a>

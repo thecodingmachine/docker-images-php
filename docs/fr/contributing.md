@@ -19,7 +19,7 @@ avec [Orbit](https://github.com/gulien/orbit) : modifiez `utils/Dockerfile.*.blu
 $ make blueprint
 ```
 
-Les pages du répertoire `docs` ne sont pas générées : modifiez-les directement. Chaque page en anglais a sa traduction
+Les pages du répertoire `docs` ne sont pas générées, sauf `images.md` (`utils/images.blueprint.md`) : modifiez-les directement. Chaque page en anglais a sa traduction
 française dans `docs/fr/` (même nom de fichier), à mettre à jour avec elle ; les pages interactives (`tuning/`,
 `reverse-proxy/`, `debugging/`) portent les deux langues dans le même fichier.
 
@@ -71,7 +71,7 @@ main.
 
 ## Ajouter une version de PHP ou de NodeJS {#adding-a-php-or-nodejs-version}
 
-- `utils/README.blueprint.md` : les listes de versions de la section « Images »
+- `utils/README.blueprint.md` et `utils/images.blueprint.md` : les listes de versions
 - `utils/docker-bake.blueprint.hcl` : les cibles de build
 - `.github/workflows/workflow.yml` (versions maintenues) ou `.github/workflows/legacy-v5.yml` (versions non
   maintenues) : la matrice de la CI
