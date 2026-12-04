@@ -16,6 +16,8 @@ test_profileCommand() {
 }
 
 test_profileCommandWithSpx() {
+  # SPX does not support PHP 8.6 yet: not in the 8.6 images
+  if [[ "${PHP_VERSION}" == "8.6" ]]; then return; fi
   RESULT=$(docker run ${RUN_OPTIONS} --rm -e PHP_PROFILER=spx "${IMAGE}" bash -c "echo '<?php ${SCRIPT}' > /tmp/f.php && php-profile /tmp/f.php 2>&1")
   assert_matches "SPX Report" "${RESULT}" "SPX did not print its report"
 }
