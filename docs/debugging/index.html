@@ -8,8 +8,8 @@ description: Start from your needs in development, CI and production, get the fe
 .lead { color: var(--muted); margin: 0; max-width: 860px; }
 .draft { border-left: 4px solid var(--warn); background: var(--soft); border-radius: 0 8px 8px 0; padding: 8px 14px; font-size: 14px; margin: 14px 0 0; max-width: 860px; }
 .step { display: inline-flex; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 13px; font-weight: 700; align-items: center; justify-content: center; margin-right: 8px; vertical-align: 2px; }
-section.panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; margin: 16px 0; }
-section.panel h2 { font-size: 18px; margin: 0 0 14px; }
+section.panel, details.panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; margin: 16px 0; }
+section.panel h2, details.panel h2 { font-size: 18px; margin: 0 0 14px; }
 section.panel > h3 { font-size: 15px; margin: 18px 0 6px; }
 .label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
 .hint { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
@@ -56,7 +56,6 @@ body[data-lang=fr] [data-l=en], body:not([data-lang=fr]) [data-l=fr] { display: 
 .needs th.env { text-align: center; }
 .needs th.env small { display: block; font-weight: 400; font-size: 11.5px; }
 .needs td.need b { display: block; }
-.needs td.need small { color: var(--muted); font-size: 12.5px; }
 .needs td.cell { text-align: center; white-space: nowrap; vertical-align: middle; }
 .needs td.na { color: var(--muted); text-align: center; vertical-align: middle; }
 .needs tr.group td { background: var(--soft); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
@@ -85,14 +84,10 @@ body[data-lang=fr] [data-l=en], body:not([data-lang=fr]) [data-l=fr] { display: 
 .swaps button:hover { border-color: var(--accent); color: var(--accent); }
 .swaps [data-tip]:hover::after { white-space: normal; width: 280px; left: 0; transform: none; }
 .swaps button.reset { border-style: dashed; color: var(--muted); }
-.loadline { font-size: 12.5px; color: var(--muted); margin: -2px 0 4px; }
-.loadline b { color: var(--ink); font-weight: 600; }
 .tool.flip { animation: flip 0.5s ease; }
 @keyframes flip { 0% { transform: perspective(600px) rotateY(90deg); opacity: 0.3; } 100% { transform: none; opacity: 1; } }
 .tool p.ai { border-top: 1px dashed var(--line); padding-top: 6px; }
 .tool p.ai b { color: var(--accent); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; margin-right: 4px; }
-.total { font-size: 12.5px; color: var(--muted); margin: 10px 0 0; }
-.total b { color: var(--ink); font-weight: 600; }
 .textin { display: block; width: 100%; box-sizing: border-box; margin-top: 8px; font: 13px var(--mono); border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; background: var(--panel); color: var(--ink); }
 .chipdesc { font-size: 12.5px; color: var(--muted); margin: 8px 0 0; }
 .mapping { font-family: var(--mono); font-size: 13px; background: var(--soft); border-radius: 8px; padding: 10px 14px; margin: 12px 0 0; line-height: 1.7; white-space: pre-wrap; }
@@ -125,7 +120,9 @@ body[data-lang=fr] [data-l=en], body:not([data-lang=fr]) [data-l=fr] { display: 
 .ref td { font-size: 13px; }
 h3.env-title { font-size: 15px; margin: 4px 0 8px; }
 h3.env-title ~ h3.env-title { margin-top: 16px; }
-#machine .form { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+#machine .form { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1100px) { #machine .form { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { #machine .form { grid-template-columns: minmax(0, 1fr); } }
 #ide .diagram { margin-top: 12px; }
 .tool p.same { font-size: 12.5px; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 6px; }
 .tool p.same button, .setup button { font: inherit; font-size: 12px; }
@@ -162,118 +159,83 @@ h3.env-title ~ h3.env-title { margin-top: 16px; }
 .ide-shot .hit { display: inline-block; width: 100%; background: color-mix(in srgb, var(--accent) 22%, transparent); }
 .envc .ide-shot { grid-template-columns: minmax(0, 1fr); }
 .envc .ide-shot .vars { border-left: 0; border-top: 1px solid var(--line); }
-.gallery { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 16px; margin-top: 12px; align-items: start; }
-.gallery .shot { margin-top: 0; }
-.gallery .shot pre { font-size: 12.5px; }
-.facts { margin: 0; font-size: 14px; }
-.facts dt { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 10px; }
-.facts dt:first-child { margin-top: 0; }
-.facts dd { margin: 2px 0 0; }
-.facts .prop { color: var(--warn); }
 .tip { border-left: 3px solid var(--accent); background: var(--soft); border-radius: 0 8px 8px 0; padding: 8px 12px; margin-top: 12px; font-size: 13.5px; }
 .tip b { color: var(--accent); margin-right: 4px; }
 .setup { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; font-size: 13px; color: var(--muted); }
-@media (max-width: 860px) { .gallery, .ide-shot { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 860px) { .ide-shot { grid-template-columns: minmax(0, 1fr); } }
 .chips.tabs { border-bottom: 1px solid var(--line); gap: 2px; margin-bottom: 12px; }
 .chips.tabs button { border: 1px solid transparent; border-bottom: 0; border-radius: 8px 8px 0 0; background: none; margin-bottom: -1px; padding: 6px 14px; }
 .chips.tabs button.on { border-color: var(--line); background: var(--panel); color: var(--accent); font-weight: 600; }
+.needs td.need [data-tip] { cursor: help; text-decoration: underline dotted var(--line); text-underline-offset: 3px; }
+.needs td.need [data-tip]:hover::after { white-space: normal; width: 280px; left: 0; transform: none; font-weight: 400; }
+.peek p { margin: 6px 0; }
+.peek .prop { color: var(--warn); font-weight: 600; }
+details.fold > summary { list-style: none; cursor: pointer; }
+details.fold > summary::-webkit-details-marker { display: none; }
+details.fold > summary h2 { margin: 0; display: inline-block; }
+#machine .box.wide { grid-column: span 2; }
+@media (max-width: 1100px) { #machine .box.wide { grid-column: auto; } }
+details.fold > summary h2::after { content: '▸'; margin-left: 8px; color: var(--muted); font-size: 0.8em; }
+details.fold[open] > summary h2::after { content: '▾'; }
+details.fold[open] > summary { margin-bottom: 10px; }
+#ide-desc:empty { display: none; }
 </style>
 
 <div class="lang chips" id="lang"><button data-v="en">English</button><button data-v="fr">Français</button></div>
 <h1><span data-l="en">Debugging, profiling, coverage</span><span data-l="fr">Débogage, profilage, couverture</span></h1>
-<p class="lead" data-l="en">The fat images ship a step debugger, two coverage drivers, four profilers and OpenTelemetry,
-  all disabled by default. Start from your needs in development, in the CI and on the live environments: the page picks
-  as few tools as possible, helps you connect your IDE and your AI agent, and writes the configuration of each
-  environment.</p>
-<p class="lead" data-l="fr">Les images fat embarquent un débogueur pas à pas, deux outils de couverture, quatre profileurs
-  et OpenTelemetry, tous désactivés par défaut. Partez de vos besoins en développement, en CI et sur les environnements
-  live : la page choisit le moins d'outils possible, vous aide à brancher votre IDE et votre agent IA, et écrit la
-  configuration de chaque environnement.</p>
+<p class="lead" data-l="en">Tell your needs: the page picks the fewest tools of the fat images, then gives the
+  configuration of your IDE, your AI agent and each environment.</p>
+<p class="lead" data-l="fr">Indiquez vos besoins : la page choisit le moins d'outils possible parmi ceux des images fat,
+  puis donne la configuration de votre IDE, de votre agent IA et de chaque environnement.</p>
 
 <section class="panel" id="needs-panel">
   <h2><span class="step">1</span><span data-l="en">Your needs</span><span data-l="fr">Vos besoins</span></h2>
-  <p class="hint" style="margin:0 0 10px" data-l="en">Start from a situation, then adjust: how often each need comes up
-    in each environment. Pre-production and production are both live environments: the same answers.</p>
-  <p class="hint" style="margin:0 0 10px" data-l="fr">Partez d'une situation, puis ajustez : à quelle fréquence chaque
-    besoin se présente dans chaque environnement. Préproduction et production sont toutes deux des environnements live :
-    mêmes réponses.</p>
   <div class="presets" id="presets"></div>
   <div class="scroll"><table class="needs" id="needs"></table></div>
 </section>
 
 <section class="panel" id="tools-panel">
-  <h2><span class="step">2</span><span data-l="en">The tools for these needs</span><span data-l="fr">Les outils pour ces besoins</span></h2>
-  <p class="hint" style="margin:0 0 10px" data-l="en">As few tools as possible per environment. Xdebug comes in only
-    where nothing else can do the job, and the same tool is preferred from one environment to the next. Under each tool, the other choices:
-    hover one to see what you gain or lose, click it to switch. Each tool in detail: <a href="#tools-detail">step 9</a>.</p>
-  <p class="hint" style="margin:0 0 10px" data-l="fr">Le moins d'outils possible par environnement. Xdebug n'entre que là
-    où aucun autre outil ne sait faire, et le même outil est préféré d'un environnement à l'autre. Sous chaque outil, les autres
-    choix : survolez-en un pour voir ce que vous gagnez ou perdez, cliquez pour changer. Chaque outil en détail : <a href="#tools-detail">étape 9</a>.</p>
+  <h2><span class="step">2</span><span data-l="en">The tools</span><span data-l="fr">Les outils</span></h2>
+  <p class="hint" style="margin:0 0 10px" data-l="en">Hover an alternative to see what it changes, click it to pick it.</p>
+  <p class="hint" style="margin:0 0 10px" data-l="fr">Survolez une alternative pour voir ce qu'elle change, cliquez pour la choisir.</p>
   <div class="envs" id="envs"></div>
-  <p class="total" id="total"></p>
 </section>
 
 <section class="panel" id="machine">
-  <h2><span class="step">3</span><span data-l="en">Your machine</span><span data-l="fr">Votre machine</span></h2>
-  <p class="hint" style="margin:0 0 10px" data-l="en">What the IDE configuration depends on: where Docker runs, which image, and where your code is.</p>
-  <p class="hint" style="margin:0 0 10px" data-l="fr">Ce dont dépend la configuration de l'IDE : où tourne Docker, quelle image, et où se trouve votre code.</p>
+  <h2><span class="step">3</span><span data-l="en">Your workstation</span><span data-l="fr">Votre poste</span></h2>
   <div class="form" id="machine-form"></div>
   <div id="machine-notes"></div>
-</section>
-
-<section class="panel" id="ide">
-  <h2><span class="step">4</span><span data-l="en">Your IDE</span><span data-l="fr">Votre IDE</span></h2>
-  <div id="ide-chips"></div>
-  <p class="chipdesc" id="ide-desc"></p>
-  <div id="ide-setup"></div>
-  <div class="diagram" id="diagram"></div>
-  <div id="ide-files"></div>
-</section>
-
-<section class="panel" id="agent">
-  <h2><span class="step">5</span><span data-l="en">Your AI agent</span><span data-l="fr">Votre agent IA</span></h2>
-  <div id="agent-chips"></div>
+  <div id="ide">
+    <p class="chipdesc" id="ide-desc"></p>
+    <div id="ide-setup"></div>
+    <div class="diagram" id="diagram"></div>
+    <div id="ide-files"></div>
+  </div>
   <div id="agent-files"></div>
 </section>
 
 <section class="panel" id="envconf">
-  <h2><span class="step">6</span><span data-l="en">Configure each environment</span><span data-l="fr">Configurer chaque environnement</span></h2>
+  <h2><span class="step">4</span><span data-l="en">Configuration</span><span data-l="fr">Configuration</span></h2>
   <div id="env-tabs"></div>
   <div class="tab" data-tab="dev">
-    <p class="hint" style="margin:0 0 10px" data-l="en">The comments say when to switch each optional line on or off.</p>
-    <p class="hint" style="margin:0 0 10px" data-l="fr">Les commentaires disent quand activer ou désactiver chaque ligne optionnelle.</p>
     <div id="dev-files"></div>
+    <div id="dev-usage"></div>
   </div>
   <div class="tab" data-tab="ci">
     <div id="ci-chips"></div>
     <div id="ci-files"></div>
   </div>
   <div class="tab" data-tab="live">
-    <p class="hint" style="margin:0 0 10px" data-l="en">The image carries the settings; the secrets and the addresses are given at runtime.</p>
-    <p class="hint" style="margin:0 0 10px" data-l="fr">L'image porte les réglages ; les secrets et les adresses sont fournis à l'exécution.</p>
     <div id="live-files"></div>
+    <div id="live-usage"></div>
   </div>
 </section>
 
-<section class="panel">
-  <h2><span class="step">7</span><span data-l="en">Use it</span><span data-l="fr">Au quotidien</span></h2>
-  <div id="usage"></div>
-</section>
-
-<section class="panel">
-  <h2><span class="step">8</span><span data-l="en">Reference</span><span data-l="fr">Référence</span></h2>
-  <p class="hint" style="margin:0 0 10px" data-l="en">The variables of your tools are highlighted.</p>
-  <p class="hint" style="margin:0 0 10px" data-l="fr">Les variables de vos outils sont mises en avant.</p>
+<details class="panel fold" id="reference">
+  <summary><h2><span class="step">5</span><span data-l="en">Reference of the variables</span><span data-l="fr">Référence des variables</span></h2></summary>
+  <label class="sub"><input type="checkbox" id="ref-all"><span data-l="en">All the variables, not only those of your tools</span><span data-l="fr">Toutes les variables, pas seulement celles de vos outils</span></label>
   <div class="scroll"><table id="ref" class="ref"></table></div>
-</section>
-
-<section class="panel" id="tools-detail">
-  <h2><span class="step">9</span><span data-l="en">The tools in detail</span><span data-l="fr">Les outils en détail</span></h2>
-  <p class="hint" style="margin:0 0 10px" data-l="en">Pick a tool to see what it does and what it looks like. The screens are illustrative examples.</p>
-  <p class="hint" style="margin:0 0 10px" data-l="fr">Choisissez un outil pour voir ce qu'il fait et à quoi il ressemble. Les écrans sont des exemples illustratifs.</p>
-  <div id="gallery-chips"></div>
-  <div class="gallery" id="gallery"></div>
-</section>
+</details>
 
 {% raw %}
 <script>
@@ -326,7 +288,7 @@ const on = (need, env) => f(need, env) !== 'n';
 function renderNeeds() {
   let h = '<tr><th></th>' + ENVS.map(e => `<th class="env">${L(e.name)}<small>${L(e.sub)}</small></th>`).join('') + '</tr>';
   for (const n of NEEDS) {
-    h += `<tr><td class="need"><b>${esc(L(n.text))}</b><small>${esc(L(n.hint))}</small>`;
+    h += `<tr><td class="need"><b data-tip="${esc(L(n.hint))}">${esc(L(n.text))}</b>`;
     if (n.id === 'cov') h += `<br><label class="sub"><input type="checkbox" id="opt-branch"${opts.branch ? ' checked' : ''}>${L(T('Branches and paths too', 'Aussi les branches et les chemins'))}</label>`;
     h += '</td>';
     for (const e of ENVS) {
@@ -511,18 +473,11 @@ const peekOpen = new Set();
 const needIndex = (o) => Math.min(...o.covers.map(n => NEEDS.findIndex(x => x.id === n)));
 function renderTools() {
   const per = ENVS.map(e => [e, [...plans[e.id]].sort((a, b) => needIndex(a) - needIndex(b))]);
-  const all = [...new Set(per.flatMap(([, r]) => r.map(o => o.tool)))];
-  $('total').innerHTML = all.length
-    ? L(T(`In all, across the environments: ${all.length === 1 ? '1 tool' : all.length + ' tools'}, `, `Au total, sur l'ensemble des environnements : ${all.length === 1 ? '1 outil' : all.length + ' outils'}, `)) + all.map(x => `<b>${esc(x)}</b>`).join(', ') + '.'
-    : L(T('No tool: nothing loaded, nothing slowed down.', 'Aucun outil : rien de chargé, rien de ralenti.'));
   const LOAD = { a: T('all the time', 'en permanence'), s: T('when needed', 'au besoin') };
   const FR = { s: T('sometimes', 'parfois'), a: T('always', 'toujours') };
   const now = {};
   $('envs').innerHTML = per.map(([e, r]) => {
-    const perm = r.filter(o => o.level === 'a').map(o => o.tool), dem = r.filter(o => o.level === 's').map(o => o.tool);
     let h = `<div class="envc" data-env="${e.id}"><h3>${L(e.name)}</h3>`;
-    if (r.length) h += `<p class="loadline">${L(T('Loaded all the time:', 'Chargés en permanence :'))} <b>${perm.join(', ') || L(T('none', 'aucun'))}</b>` +
-      (dem.length ? ` · ${L(T('when needed:', 'au besoin :'))} <b>${dem.join(', ')}</b>` : '') + '</p>';
     h += r.length ? r.map(o => {
       for (const n of o.covers) now[e.id + ':' + n] = o.tool;
       const flip = !picked && o.covers.some(n => shown[e.id + ':' + n] && shown[e.id + ':' + n] !== o.tool);
@@ -533,13 +488,11 @@ function renderTools() {
         `<div class="head"><b>${esc(o.tool)}</b>${o.pinned ? `<span class="pinned">${L(T('your choice', 'votre choix'))}</span>` : ''}<span class="load">${L(LOAD[o.level])}</span></div>` +
         `<div class="covers">${o.covers.map(n => `<span>${esc(L(NEEDS.find(x => x.id === n).short))} <i>· ${L(FR[f(n, e.id)])}</i></span>`).join('')}</div>` +
         `<p>${esc(L(why(o, e.id)))}</p>` + (w ? `<p class="${w[0]}">${esc(L(w[1]))}</p>` : '') +
-        `<p class="pc"><span class="pro">+ ${esc(L(PROS[o.tool][0]))}</span><br><span class="con">− ${esc(L(PROS[o.tool][1]))}</span></p>` +
-        (e.id === 'dev' ? `<p class="ai"><b>${L(T('AI agent', 'Agent IA'))}</b>${esc(aiLine(o))}</p>` : '') +
         sameHint(o, e.id) +
         (alts.length || o.pinned ? `<div class="swaps">${L(T('Or:', 'Ou :'))}` +
           alts.map(x => `<button data-pick="${x}" data-env="${e.id}" data-tip="${esc(tip(x))}">${esc(x)}</button>`).join('') +
           (o.pinned ? `<button class="reset" data-unpin="${o.tool}" data-env="${e.id}">${L(T('automatic choice', 'choix automatique'))}</button>` : '') + '</div>' : '') +
-        `<details class="peek" data-peek="${e.id}:${o.tool}"${peekOpen.has(e.id + ':' + o.tool) ? ' open' : ''}><summary>${L(T('What it looks like', 'À quoi ça ressemble'))}</summary>${shot(o.tool)}</details>` +
+        `<details class="peek" data-peek="${e.id}:${o.tool}"${peekOpen.has(e.id + ':' + o.tool) ? ' open' : ''}><summary>${L(T('What it looks like', 'À quoi ça ressemble'))}</summary>${details(o, e.id)}</details>` +
         '</div>';
     }).join('') : `<p class="hint">${L(T('Nothing to load.', 'Rien à charger.'))}</p>`;
     return h + '</div>';
@@ -610,38 +563,28 @@ function block(path, sub, body) {
 
 // ---------------------------------------------------------------- 3. Your machine
 function renderMachine() {
-  const box = (label, inner, hint) => `<div class="box"><div class="label">${esc(L(label))}</div>${inner}${hint ? `<p class="hint">${L(hint)}</p>` : ''}</div>`;
-  const DOCKER_HINT = {
-    engine: T('Xdebug reaches the IDE through the gateway of the Docker network.', "Xdebug joint l'IDE par la passerelle du réseau Docker."),
-    desktop: T('Xdebug reaches the IDE through <code>host.docker.internal</code>.', "Xdebug joint l'IDE par <code>host.docker.internal</code>."),
-    orbstack: T('Xdebug reaches the IDE through <code>host.docker.internal</code>.', "Xdebug joint l'IDE par <code>host.docker.internal</code>."),
-    wsl: T('Run the IDE in WSL too (JetBrains Gateway, VS Code WSL): Xdebug then reaches it through the gateway, as on Linux.',
-      "Lancez aussi l'IDE dans WSL (JetBrains Gateway, VS Code WSL) : Xdebug le joint alors par la passerelle, comme sous Linux."),
-  };
+  const box = (label, inner, hint, wide) => `<div class="box${wide ? ' wide' : ''}"><div class="label">${esc(L(label))}</div>${inner}${hint ? `<p class="hint">${L(hint)}</p>` : ''}</div>`;
+  const wsl = T('Run the IDE in WSL too (JetBrains Gateway, VS Code WSL).', "Lancez aussi l'IDE dans WSL (JetBrains Gateway, VS Code WSL).");
   $('machine-form').innerHTML =
     box(T('System', 'Système'), chips('os')) +
-    box(T('Docker', 'Docker'), chips('docker'), toolFor('dev', 'step') ? DOCKER_HINT[ctx.docker] : null) +
-    box(T('Variant of the image', "Variante de l'image"), chips('variant'),
-      T('<i>apache</i> and <i>fpm</i> serve pages, <i>cli</i> only runs commands.', '<i>apache</i> et <i>fpm</i> servent des pages, <i>cli</i> ne lance que des commandes.')) +
-    box(T('Folder of your PHP code, from the root of the repository', 'Dossier de votre code PHP, depuis la racine du dépôt'),
-      `<input class="textin" data-ctx-in="dir" value="${esc(ctx.dir)}" placeholder="." spellcheck="false">`,
-      T('The folder of <code>composer.json</code>: <code>.</code>, <code>app</code>, <code>src/api</code>…', 'Le dossier de <code>composer.json</code> : <code>.</code>, <code>app</code>, <code>src/api</code>…'));
-  const d = hostDir(), rows = [[d, '⇄', '/var/www/html', T('mounted in the container, and mapped in the IDE', "monté dans le conteneur, et associé dans l'IDE")]];
+    box(T('Docker', 'Docker'), chips('docker'), ctx.docker === 'wsl' && toolFor('dev', 'step') ? wsl : null) +
+    box(T('Variant of the image', "Variante de l'image"), chips('variant')) +
+    box(T('Folder mounted on /var/www/html', 'Dossier monté sur /var/www/html'),
+      `<input class="textin" data-ctx-in="dir" value="${esc(ctx.dir)}" placeholder="., app, src/api…" spellcheck="false">`) +
+    box(T('IDE', 'IDE'), chips('ide'), null, true) +
+    box(T('AI agent', 'Agent IA'), chips('agent'), null, true);
+  const d = hostDir(), rows = [[d, '⇄', '/var/www/html', T('the same mapping in the IDE, for the breakpoints', "la même association dans l'IDE, pour les points d'arrêt")]];
   const w = Math.max(...rows.map(r => r[0].length)) + 2;
-  $('machine-notes').innerHTML = `<div class="mapping">${rows.map(([l, s, r, t]) => esc(l.padEnd(w)) + s + '  ' + esc(r.padEnd(24)) + c(t, '')).join('\n')}</div>` +
-    `<div class="tip"><b>${L(T('Tip', 'Conseil'))}</b> ${L(T('Mount the folder that holds <code>composer.json</code>, even when the web root is a subfolder such as <code>public/</code> (Symfony, Laravel; it is only an example): the commands (<code>bin/console</code>, <code>vendor/bin/phpunit</code>) then run from <code>/var/www/html</code> too, and the web server serves the subfolder. The IDE maps this same folder to <code>/var/www/html</code> to open the right file on a breakpoint: with a wrong mapping, the breakpoints never stop.',
-      'Montez le dossier qui contient <code>composer.json</code>, même quand la racine web est un sous-dossier comme <code>public/</code> (Symfony, Laravel ; ce n\'est qu\'un exemple) : les commandes (<code>bin/console</code>, <code>vendor/bin/phpunit</code>) tournent alors aussi depuis <code>/var/www/html</code>, et le serveur web sert le sous-dossier. L\'IDE associe ce même dossier à <code>/var/www/html</code> pour ouvrir le bon fichier sur un point d\'arrêt : avec une association fausse, les points d\'arrêt ne s\'arrêtent jamais.'))}</div>`;
+  $('machine-notes').innerHTML = `<div class="mapping">${rows.map(([l, s, r, t]) => esc(l.padEnd(w)) + s + '  ' + esc(r.padEnd(24)) + c(t, '')).join('\n')}</div>`;
 }
 
 // ---------------------------------------------------------------- 4. Your IDE
 const IDE_DESC = {
-  phpstorm: T('PhpStorm on your machine, PHP in the container. The files and the menus give the same settings, stored in <code>.idea/</code>: shared with the team if you commit it.',
-    "PhpStorm sur votre machine, PHP dans le conteneur. Les fichiers et les menus donnent les mêmes réglages, rangés dans <code>.idea/</code> : partagés avec l'équipe si vous le versionnez."),
-  vscode: T('VS Code on your machine, PHP in the container, with the <i>PHP Debug</i> extension.', "VS Code sur votre machine, PHP dans le conteneur, avec l'extension <i>PHP Debug</i>."),
-  devcontainer: T('The <i>Dev Containers</i> extension reopens the project inside the <code>app</code> container: the window stays on your machine, the terminal, PHP and the extensions run in the container. No path mapping: Xdebug connects to <code>127.0.0.1</code>.',
-    "L'extension <i>Dev Containers</i> rouvre le projet dans le conteneur <code>app</code> : la fenêtre reste sur votre machine, le terminal, PHP et les extensions tournent dans le conteneur. Pas d'association de chemins : Xdebug se connecte à <code>127.0.0.1</code>."),
-  other: T('Any IDE that speaks DBGp: listen on port 9003 and map the folder of your code to <code>/var/www/html</code>.',
-    "Tout IDE qui parle DBGp : écoutez sur le port 9003 et associez le dossier de votre code à <code>/var/www/html</code>."),
+  phpstorm: T('The settings are stored in <code>.idea/</code>: commit it to share them.', 'Les réglages sont rangés dans <code>.idea/</code> : versionnez-le pour les partager.'),
+  vscode: T('With the <i>PHP Debug</i> extension.', "Avec l'extension <i>PHP Debug</i>."),
+  devcontainer: T('VS Code reopens the project inside the <code>app</code> container: no path mapping, Xdebug connects to <code>127.0.0.1</code>.',
+    "VS Code rouvre le projet dans le conteneur <code>app</code> : pas d'association de chemins, Xdebug se connecte à <code>127.0.0.1</code>."),
+  other: T('Any IDE that speaks DBGp.', 'Tout IDE qui parle DBGp.'),
 };
 const PS_SERVER_ID = '3c5e2f0a-6b1d-4e8a-9f27-0d4b8a1c7e55', PS_INTERP_ID = '9a7d4c1e-2f3b-4a5c-8d6e-1b0f3e2a4c77';
 const covEnv = (cov) => (cov.tool === 'PCOV' ? [['PHP_EXTENSION_PCOV', '1']] : [['PHP_EXTENSION_XDEBUG', '1'], ['XDEBUG_MODE', 'coverage']]);
@@ -698,19 +641,11 @@ function vscodeFiles(inside) {
 }
 
 function renderIde() {
-  $('ide-chips').innerHTML = chips('ide');
   $('ide-desc').innerHTML = L(IDE_DESC[ctx.ide]);
   const x = toolFor('dev', 'step'), cov = toolFor('dev', 'cov');
   $('ide-setup').innerHTML = ctx.ide !== 'other' && (x || cov) ? `<div class="setup"><span>${L(T('Configure with', 'Configurer avec'))}</span>${chips('setup')}</div>` : '';
   const files = [], steps = [];
-  const trig = web()
-    ? T('Trigger a session: the <a href="https://xdebug.org/docs/step_debug#browser-extensions">Xdebug helper</a> of your browser (Debug), or <code>XDEBUG_TRIGGER=1</code> on a command.',
-      'Déclenchez une session : l\'extension <a href="https://xdebug.org/docs/step_debug#browser-extensions">Xdebug helper</a> du navigateur (Debug), ou <code>XDEBUG_TRIGGER=1</code> sur une commande.')
-    : T('Trigger a session: <code>XDEBUG_TRIGGER=1</code> on a command.', 'Déclenchez une session : <code>XDEBUG_TRIGGER=1</code> sur une commande.');
-  const start = x && x.level === 's' ? (ctx.ide === 'devcontainer'
-    ? T('To debug, put <code>XDEBUG=1</code> in the <code>.env</code> file next to <code>compose.yaml</code>, then <i>Dev Containers: Rebuild Container</i>.', 'Pour déboguer, mettez <code>XDEBUG=1</code> dans le fichier <code>.env</code> à côté de <code>compose.yaml</code>, puis <i>Dev Containers: Rebuild Container</i>.')
-    : T('To debug, start the container with Xdebug: <code>XDEBUG=1 docker compose up -d</code>.', 'Pour déboguer, démarrez le conteneur avec Xdebug : <code>XDEBUG=1 docker compose up -d</code>.')) : null;
-  const fw = x && gateway() && ctx.ide !== 'devcontainer'
+  const fw = x && ctx.os === 'linux' && ctx.docker === 'engine' && ctx.ide !== 'devcontainer'
     ? T('With a firewall (ufw), let the containers reach the IDE: <code>sudo ufw allow from 172.16.0.0/12 to any port 9003</code>.',
       'Avec un pare-feu (ufw), laissez les conteneurs joindre l\'IDE : <code>sudo ufw allow from 172.16.0.0/12 to any port 9003</code>.') : null;
   const ui = ctx.setup === 'ui', d = esc(hostDir());
@@ -727,12 +662,9 @@ function renderIde() {
         '<i>Settings › PHP › Test Frameworks</i>, <i>+ › PHPUnit by Remote Interpreter</i> : <code>app</code>, autoloader <code>/var/www/html/vendor/autoload.php</code>.'),
       ui && cov && T(`<i>Run › Edit Configurations</i>, <i>+ › PHPUnit</i>, named <code>Tests</code>: <i>Defined in the configuration file</i>, and in the environment variables <code>${covEnv(cov).map(([k, v]) => k + '=' + v).join(';')}</code>.`,
         `<i>Run › Edit Configurations</i>, <i>+ › PHPUnit</i>, nommée <code>Tests</code> : <i>Defined in the configuration file</i>, et dans les variables d'environnement <code>${covEnv(cov).map(([k, v]) => k + '=' + v).join(';')}</code>.`),
-      fw, start,
-      x && T('Click <i>Start Listening for PHP Debug Connections</i> in the toolbar.', 'Cliquez sur <i>Start Listening for PHP Debug Connections</i> dans la barre d\'outils.'),
-      x && trig,
-      cov && ui && T('<i>Run › Tests</i> with coverage: the covered lines show in the editor.', '<i>Run › Tests</i> avec couverture : les lignes couvertes s\'affichent dans l\'éditeur.'),
-      cov && !ui && T('<i>Settings › PHP</i>: choose the CLI interpreter <code>app</code> (a setting of each developer). Then <i>Run › Tests</i> with coverage: the covered lines show in the editor.',
-        '<i>Settings › PHP</i> : choisissez l\'interpréteur CLI <code>app</code> (un réglage propre à chaque développeur). Puis <i>Run › Tests</i> avec couverture : les lignes couvertes s\'affichent dans l\'éditeur.')]));
+      fw,
+      cov && !ui && T('<i>Settings › PHP</i>: choose the CLI interpreter <code>app</code> (a setting of each developer).',
+        '<i>Settings › PHP</i> : choisissez l\'interpréteur CLI <code>app</code> (un réglage propre à chaque développeur).')]));
   } else if (ctx.ide === 'vscode' || ctx.ide === 'devcontainer') {
     const inside = ctx.ide === 'devcontainer';
     if (!ui) files.push(...vscodeFiles(inside));
@@ -748,20 +680,13 @@ function renderIde() {
         : T(`<i>Run and Debug › create a launch.json file › PHP</i>. VS Code has no menu for the path mappings: in <i>Listen for Xdebug</i>, add <code>"pathMappings": { "/var/www/html": "\${workspaceFolder}${sub()}" }</code>.`,
           `<i>Run and Debug › create a launch.json file › PHP</i>. VS Code n'a pas de menu pour l'association des chemins : dans <i>Listen for Xdebug</i>, ajoutez <code>"pathMappings": { "/var/www/html": "\${workspaceFolder}${sub()}" }</code>.`)),
       ui && cov && !inside && T(`<i>Settings › Extensions › Coverage Gutters › Remote Path Resolve</i>: <code>["/var/www/html", "${ctx.dir}"]</code>.`, `<i>Settings › Extensions › Coverage Gutters › Remote Path Resolve</i> : <code>["/var/www/html", "${ctx.dir}"]</code>.`),
-      fw, start,
-      x && T('<i>Run and Debug › Listen for Xdebug</i> (F5).', '<i>Run and Debug › Listen for Xdebug</i> (F5).'), x && trig,
-      cov && (inside
-        ? T('Coverage, in the terminal of VS Code: <code>PHP_EXTENSION_' + (cov.tool === 'PCOV' ? 'PCOV=1' : 'XDEBUG=1 XDEBUG_MODE=coverage') + ' vendor/bin/phpunit --coverage-clover coverage.xml</code>, then <i>Coverage Gutters: Display Coverage</i>.',
-          'Couverture, dans le terminal de VS Code : <code>PHP_EXTENSION_' + (cov.tool === 'PCOV' ? 'PCOV=1' : 'XDEBUG=1 XDEBUG_MODE=coverage') + ' vendor/bin/phpunit --coverage-clover coverage.xml</code>, puis <i>Coverage Gutters: Display Coverage</i>.')
-        : T(`Coverage: <code>docker compose run --rm ${covFlags(cov)} app vendor/bin/phpunit --coverage-clover coverage.xml</code>, then <i>Coverage Gutters: Display Coverage</i>.`,
-          `Couverture : <code>docker compose run --rm ${covFlags(cov)} app vendor/bin/phpunit --coverage-clover coverage.xml</code>, puis <i>Coverage Gutters: Display Coverage</i>.`))]));
+      fw]));
   } else if (x) {
     steps.push(howBox(T('In your IDE', 'Dans votre IDE'), [
       T(`Listen for Xdebug on port <code>9003</code>, and map <code>${esc(hostDir())}</code> to <code>/var/www/html</code>.`, `Écoutez Xdebug sur le port <code>9003</code>, et associez <code>${esc(hostDir())}</code> à <code>/var/www/html</code>.`),
-      fw, start, trig]));
+      fw]));
   }
-  $('ide-files').innerHTML = files.join('') + steps.join('') ||
-    `<p class="hint">${L(T('No step debugging nor coverage in development: nothing to configure in the IDE.', "Ni pas à pas ni couverture en développement : rien à configurer dans l'IDE."))}</p>`;
+  $('ide-files').innerHTML = files.join('') + steps.join('');
 }
 
 // ---------------------------------------------------------------- 5. Your AI agent
@@ -773,12 +698,9 @@ const PROMPTS = {
   traces: T('Find the slowest SQL query of /checkout in the traces.', 'Trouve la requête SQL la plus lente de /checkout dans les traces.'),
 };
 function renderAgent() {
-  $('agent-chips').innerHTML = chips('agent');
   const out = [];
-  if (!plans.dev.length) out.push(`<p class="hint">${L(T('No tool in development: nothing to give to an agent.', 'Aucun outil en développement : rien à donner à un agent.'))}</p>`);
-  else if (ctx.agent === 'none') out.push(`<p class="hint">${L(T('Without an agent, nothing to add. With one, the same tools serve it: it reads the text profiles and the coverage, and drives the debugger through the IDE.',
-    "Sans agent, rien à ajouter. Avec un agent, les mêmes outils lui servent : il lit les profils texte et la couverture, et pilote le débogueur à travers l'IDE."))}</p>`);
-  else {
+  if (ctx.agent !== 'none' && !plans.dev.length) out.push(`<p class="hint">${L(T('No tool in development: nothing to give to the agent.', "Aucun outil en développement : rien à donner à l'agent."))}</p>`);
+  else if (ctx.agent !== 'none') {
     const x = toolFor('dev', 'step'), mcp = x && ctx.ide === 'phpstorm';
     if (ctx.agent === 'claude') out.push(block('.claude/skills/php-debugging/SKILL.md', T('skill of Claude Code', 'skill de Claude Code'), esc(agentText(true))));
     if (ctx.agent === 'codex') out.push(block('.agents/skills/php-debugging/SKILL.md', T('skill of Codex', 'skill de Codex'), esc(agentText(true))));
@@ -830,9 +752,7 @@ function devCompose() {
   let y = 'services:\n  app:\n    image: ' + IMAGE(ctx.variant) + '\n';
   if (cov) y += '    ' + c(T(`Coverage, in a throwaway container: docker compose run --rm ${covFlags(cov)} app vendor/bin/phpunit --coverage-text`, `Couverture, dans un conteneur jetable : docker compose run --rm ${covFlags(cov)} app vendor/bin/phpunit --coverage-text`)) + '\n';
   if (web()) y += '    ports:\n      - "80:80"\n';
-  const root = c(T('Web root, when it is a subfolder: public/ for Symfony or Laravel', 'Racine web, quand c\'est un sous-dossier : public/ pour Symfony ou Laravel'));
-  if (env.length) y += '    environment:\n' + (web() ? ['      ' + root, '      ' + c('APACHE_DOCUMENT_ROOT: public/', '# ')] : []).concat(env.map(l => '      ' + l)).join('\n') + '\n';
-  else if (web()) y += '    ' + root + '\n    ' + c('environment:', '# ') + '\n    ' + c('  APACHE_DOCUMENT_ROOT: public/', '# ') + '\n';
+  if (env.length) y += '    environment:\n' + env.map(l => '      ' + l).join('\n') + '\n';
   y += '    volumes:\n' + vol.join('\n') + '\n';
   if (extra.length) y += '\n' + extra.join('\n') + '\n';
   return y;
@@ -955,7 +875,6 @@ function ciFile() {
 function prodDockerfile() {
   const p = plans.live;
   let y = 'FROM ' + IMAGE(ctx.variant === 'cli' ? 'apache' : ctx.variant) + '\n\n';
-  if (web()) y += c(T('Web root, when it is a subfolder (Symfony, Laravel)', 'Racine web, quand c\'est un sous-dossier (Symfony, Laravel)')) + '\n' + c(T('ENV APACHE_DOCUMENT_ROOT=public/', 'ENV APACHE_DOCUMENT_ROOT=public/'), '# ') + '\n\n';
   if (!p.length) y += c(T('No debugging or profiling tool: nothing loaded, nothing slowed down', 'Aucun outil de débogage ni de profilage : rien de chargé, rien de ralenti')) + '\n';
   const prof = profilerOf('live');
   const second = p.filter(o => o !== prof && (o.covers.includes('time') || o.covers.includes('mem')))[0];
@@ -1023,10 +942,12 @@ function renderUsage() {
     }[prof.tool];
     readHow = howBox(T(`Read the profiles of ${prof.tool}`, `Lire les profils de ${prof.tool}`), [read], 'ul');
   }
-  const groups = [];
   const ex = 'docker compose exec';
   const dev = [];
-  if (toolFor('dev', 'step')) {
+  const x = toolFor('dev', 'step'), cov = toolFor('dev', 'cov'), inside = ctx.ide === 'devcontainer';
+  if (x && x.level === 's') dev.push([T('Start with Xdebug', 'Démarrer avec Xdebug'), inside
+    ? L(T('# in .env, then Dev Containers: Rebuild Container', '# dans .env, puis Dev Containers: Rebuild Container')) + '\nXDEBUG=1' : 'XDEBUG=1 docker compose up -d']);
+  if (x) {
     if (web()) dev.push([T('Debug a page', 'Déboguer une page'), 'curl --cookie XDEBUG_TRIGGER=1 http://localhost/checkout']);
     dev.push([T('Debug a command', 'Déboguer une commande'), `${ex} -e XDEBUG_TRIGGER=1 app php bin/console app:import`]);
   }
@@ -1041,10 +962,8 @@ function renderUsage() {
     if (web()) dev.push([T('Profile a page', 'Profiler une page'), `${ex} app blackfire curl http://localhost/checkout`]);
     dev.push([T('Profile a command', 'Profiler une commande'), `${ex} app blackfire run php bin/console app:import`]);
   }
-  const cov = toolFor('dev', 'cov');
   if (cov) dev.push([T('Measure the coverage', 'Mesurer la couverture'), `docker compose run --rm ${cov.tool === 'PCOV' ? '-e PHP_EXTENSION_PCOV=1' : '-e PHP_EXTENSION_XDEBUG=1 -e XDEBUG_MODE=coverage'} app vendor/bin/phpunit --coverage-text`]);
   if (toolFor('dev', 'traces')) dev.push([T('See the traces', 'Voir les traces'), 'http://localhost:16686']);
-  if (dev.length) groups.push([ENVS[0].name, dev]);
   const live = [];
   const lp = profilerOf('live');
   if (lp && lp.tool !== 'Blackfire') {
@@ -1053,11 +972,34 @@ function renderUsage() {
   }
   if (lp && lp.tool === 'Blackfire') live.push([T('Profile one request', 'Profiler une requête'), 'blackfire curl https://example.com/checkout']);
   if (toolFor('live', 'traces')) live.push([T('See the traces', 'Voir les traces'), L(T('In your observability stack (Grafana, Jaeger, Datadog…)', "Dans votre outil d'observabilité (Grafana, Jaeger, Datadog…)"))]);
-  if (live.length) groups.push([ENVS[2].name, live]);
-  $('usage').innerHTML = groups.map(([name, items]) => `<h3 class="env-title">${esc(L(name))}</h3><div class="usage">` +
-    items.map(([t, cmd]) => `<div class="use"><h3>${esc(L(t))}</h3><pre>${esc(cmd)}</pre></div>`).join('') + '</div>').join('') ||
-    `<p class="hint">${L(T('No tool: nothing to run.', 'Aucun outil : rien à lancer.'))}</p>`;
-  $('usage').innerHTML += readHow;
+  const cards = (items) => items.length ? `<h3 class="env-title">${L(T('Day to day', 'Au quotidien'))}</h3><div class="usage">` +
+    items.map(([t, cmd]) => `<div class="use"><h3>${esc(L(t))}</h3><pre>${esc(cmd)}</pre></div>`).join('') + '</div>' : '';
+  $('dev-usage').innerHTML = cards(dev) + ideDaily(x, cov) + readHow;
+  $('live-usage').innerHTML = cards(live);
+}
+
+// What you do in the IDE each time, once it is set up
+function ideDaily(x, cov) {
+  const trig = x && web() && T('From the browser: the <a href="https://xdebug.org/docs/step_debug#browser-extensions">Xdebug helper</a> extension (Debug).',
+    'Depuis le navigateur : l\'extension <a href="https://xdebug.org/docs/step_debug#browser-extensions">Xdebug helper</a> (Debug).');
+  let name, items;
+  if (ctx.ide === 'phpstorm') {
+    name = 'PhpStorm';
+    items = [x && T('<i>Start Listening for PHP Debug Connections</i> in the toolbar.', '<i>Start Listening for PHP Debug Connections</i> dans la barre d\'outils.'), trig,
+      cov && T('<i>Run › Tests</i> with coverage: the covered lines show in the editor.', '<i>Run › Tests</i> avec couverture : les lignes couvertes s\'affichent dans l\'éditeur.')];
+  } else if (ctx.ide === 'vscode' || ctx.ide === 'devcontainer') {
+    name = 'VS Code';
+    const run = ctx.ide === 'devcontainer'
+      ? 'PHP_EXTENSION_' + (cov && cov.tool === 'PCOV' ? 'PCOV=1' : 'XDEBUG=1 XDEBUG_MODE=coverage') + ' vendor/bin/phpunit --coverage-clover coverage.xml'
+      : cov && `docker compose run --rm ${covFlags(cov)} app vendor/bin/phpunit --coverage-clover coverage.xml`;
+    items = [x && T('<i>Run and Debug › Listen for Xdebug</i> (F5).', '<i>Run and Debug › Listen for Xdebug</i> (F5).'), trig,
+      cov && T(`<code>${run}</code>, then <i>Coverage Gutters: Display Coverage</i>.`, `<code>${run}</code>, puis <i>Coverage Gutters: Display Coverage</i>.`)];
+  } else {
+    name = L(T('your IDE', 'votre IDE'));
+    items = [x && T('Listen for Xdebug on port 9003.', 'Écoutez Xdebug sur le port 9003.'), trig];
+  }
+  items = items.filter(Boolean);
+  return items.length ? howBox(T(`In ${name}`, `Dans ${name}`), items, 'ul') : '';
 }
 
 // ---------------------------------------------------------------- 10. Reference
@@ -1080,13 +1022,18 @@ const REF = [
   ['PHP_EXTENSION_OPENTELEMETRY', '0', 'OpenTelemetry', T('Loads the OpenTelemetry extension', "Charge l'extension OpenTelemetry")],
   ['OTEL_*', '', 'OpenTelemetry', T('Standard variables of the OpenTelemetry SDK: service name, exporter, endpoint', 'Variables standard du SDK OpenTelemetry : nom du service, exportateur, adresse')],
 ];
+let refAll = false;
 function renderRef() {
   const u = used();
+  const mine = (tools) => tools.split(' ').some(x => u.has(x));
+  const all = refAll || !REF.some(([, , tools]) => mine(tools));
+  $('ref-all').checked = all;
+  $('ref-all').parentElement.hidden = !REF.some(([, , tools]) => mine(tools));
   $('ref').innerHTML = `<tr><th>${L(T('Variable', 'Variable'))}</th><th>${L(T('Default', 'Défaut'))}</th><th>${L(T('Tool', 'Outil'))}</th><th>${L(T('Effect', 'Effet'))}</th></tr>` +
-    REF.map(([v, d, tools, t]) => `<tr class="${tools.split(' ').some(x => u.has(x)) ? 'sel' : 'dim'}"><td><code>${v}</code></td><td>${L(d) ? `<code>${esc(L(d))}</code>` : ''}</td><td>${esc(tools.split(' ').join(', '))}</td><td>${esc(L(t))}</td></tr>`).join('');
+    REF.filter(([, , tools]) => all || mine(tools)).map(([v, d, tools, t]) => `<tr class="${mine(tools) ? 'sel' : 'dim'}"><td><code>${v}</code></td><td>${L(d) ? `<code>${esc(L(d))}</code>` : ''}</td><td>${esc(tools.split(' ').join(', '))}</td><td>${esc(L(t))}</td></tr>`).join('');
 }
 
-// ---------------------------------------------------------------- 11. The tools in detail
+// ---------------------------------------------------------------- What the tools look like
 // Rows of a flame graph or a timeline: [label, left %, width %, colour index]
 const bars = (rows, cls = 'flame') => `<div class="${cls}">${rows.map(r => `<div class="row">${r.map(([t, l, w, k]) =>
   `<span class="k${k || 0}" style="left:${l}%;width:${w}%" title="${esc(t)}">${esc(t)}</span>`).join('')}</div>`).join('')}</div>`;
@@ -1149,39 +1096,20 @@ https://blackfire.io/profiles/…/graph</pre>` +
 const shot = (tool) => `<div class="shot">${SHOTS[tool]()}</div>`;
 
 const INFO = {
-  Xdebug: { what: T('Step debugger: stops on a breakpoint and shows the variables and the call stack in the IDE. Also measures the coverage of the branches.', "Débogueur pas à pas : s'arrête sur un point d'arrêt et montre les variables et la pile d'appels dans l'IDE. Mesure aussi la couverture des branches."),
-    speed: T('Slows every request as soon as it is loaded, even without a session: load it only while you debug.', "Ralentit chaque requête dès qu'il est chargé, même sans session : ne le chargez que le temps de déboguer.") },
-  PCOV: { what: T('Coverage of the lines run by the tests, for PHPUnit reports.', 'Couverture des lignes exécutées par les tests, pour les rapports PHPUnit.'),
-    speed: T('Light: the tests run several times faster than with Xdebug coverage.', 'Léger : les tests tournent plusieurs fois plus vite qu\'avec la couverture de Xdebug.') },
-  Excimer: { what: T('Sampling profiler: looks at the stack every millisecond, which gives where the time goes.', 'Profileur par échantillonnage : regarde la pile toutes les millisecondes, ce qui donne où part le temps.'),
-    speed: T('Barely measurable: can stay on in production.', 'À peine mesurable : peut rester actif en production.') },
-  XHProf: { what: T('Records every function call: exact call counts, time and memory.', "Enregistre chaque appel de fonction : nombre d'appels, temps et mémoire exacts."),
-    speed: T('Clearly slower while it records, nothing otherwise: profile on a trigger.', "Nettement plus lent pendant l'enregistrement, rien sinon : profilez sur déclencheur.") },
-  SPX: { what: T('Records every function call and shows it in its own web UI, with a timeline.', "Enregistre chaque appel de fonction et l'affiche dans sa propre interface web, avec une timeline."),
-    speed: T('Clearly slower while it records, nothing otherwise.', "Nettement plus lent pendant l'enregistrement, rien sinon.") },
-  Blackfire: { what: T('Hosted profiling service: call graph, comparison of two profiles, performance assertions in the CI, monitoring.', "Service de profilage hébergé : graphe d'appels, comparaison de deux profils, assertions de performance en CI, monitoring."),
-    speed: T('Low while it records, nothing otherwise.', "Faible pendant l'enregistrement, rien sinon."), proprietary: true },
-  OpenTelemetry: { what: T('Traces the requests across your services: duration, SQL queries, HTTP calls. No detail per PHP function.', 'Trace les requêtes à travers vos services : durée, requêtes SQL, appels HTTP. Aucun détail par fonction PHP.'),
-    speed: T('Low: made to stay on in production.', 'Faible : fait pour rester actif en production.') },
+  Xdebug: { what: T('Step debugger: stops on a breakpoint and shows the variables and the call stack in the IDE. Also measures the coverage of the branches.', "Débogueur pas à pas : s'arrête sur un point d'arrêt et montre les variables et la pile d'appels dans l'IDE. Mesure aussi la couverture des branches."), },
+  PCOV: { what: T('Coverage of the lines run by the tests, for PHPUnit reports.', 'Couverture des lignes exécutées par les tests, pour les rapports PHPUnit.'), },
+  Excimer: { what: T('Sampling profiler: looks at the stack every millisecond, which gives where the time goes.', 'Profileur par échantillonnage : regarde la pile toutes les millisecondes, ce qui donne où part le temps.'), },
+  XHProf: { what: T('Records every function call: exact call counts, time and memory.', "Enregistre chaque appel de fonction : nombre d'appels, temps et mémoire exacts."), },
+  SPX: { what: T('Records every function call and shows it in its own web UI, with a timeline.', "Enregistre chaque appel de fonction et l'affiche dans sa propre interface web, avec une timeline."), },
+  Blackfire: { what: T('Hosted profiling service: call graph, comparison of two profiles, performance assertions in the CI, monitoring.', "Service de profilage hébergé : graphe d'appels, comparaison de deux profils, assertions de performance en CI, monitoring."), proprietary: true },
+  OpenTelemetry: { what: T('Traces the requests across your services: duration, SQL queries, HTTP calls. No detail per PHP function.', 'Trace les requêtes à travers vos services : durée, requêtes SQL, appels HTTP. Aucun détail par fonction PHP.'), },
 };
-let peek = null;
-function renderGallery() {
-  const u = used();
-  if (!peek) peek = Object.keys(CAN).find(x => u.has(x)) || 'Xdebug';
-  const i = INFO[peek];
-  const where = CAN[peek].envs.map(e => L(ENVS.find(x => x.id === e).name)).join(', ');
-  $('gallery-chips').innerHTML = '<div class="chips">' + Object.keys(CAN).map(x =>
-    `<button data-peek-tool="${x}" class="${x === peek ? 'on' : ''}">${esc(x)}</button>`).join('') + '</div>';
-  const row = (k, v) => `<dt>${L(k)}</dt><dd>${v}</dd>`;
-  $('gallery').innerHTML = `<dl class="facts">` +
-    row(T('What it does', 'Ce qu\'il fait'), esc(L(i.what))) +
-    row(T('Strengths', 'Atouts'), esc(L(PROS[peek][0]))) +
-    row(T('Limits', 'Limites'), esc(L(PROS[peek][1]))) +
-    row(T('Effect on the speed of the application', "Effet sur la vitesse de l'application"), esc(L(i.speed))) +
-    row(T('Where', 'Où'), esc(where)) +
-    (i.proprietary ? row(T('Licence', 'Licence'), `<b class="prop">${L(T('Proprietary, paid', 'Propriétaire, payant'))}</b>`) : '') +
-    (u.has(peek) ? row(T('In your plan', 'Dans votre plan'), esc(ENVS.filter(e => plans[e.id].some(o => o.tool === peek)).map(e => L(e.name)).join(', '))) : '') +
-    `</dl>${shot(peek)}`;
+// Inside a tool card: what it does, its strengths and limits, how an agent uses it, and an example screen
+function details(o, env) {
+  const i = INFO[o.tool];
+  return `<p>${esc(L(i.what))}</p><p class="pc"><span class="pro">+ ${esc(L(PROS[o.tool][0]))}</span><br><span class="con">− ${esc(L(PROS[o.tool][1]))}</span></p>` +
+    (i.proprietary ? `<p class="prop">${L(T('Proprietary, paid', 'Propriétaire, payant'))}</p>` : '') +
+    (env === 'dev' ? `<p class="ai"><b>${L(T('AI agent', 'Agent IA'))}</b>${esc(aiLine(o))}</p>` : '') + shot(o.tool);
 }
 
 // ---------------------------------------------------------------- State in the URL
@@ -1234,7 +1162,6 @@ function render() {
   renderLive();
   renderUsage();
   renderRef();
-  renderGallery();
   writeHash();
 }
 
@@ -1277,7 +1204,6 @@ document.addEventListener('click', (e) => {
     keepPlace(g, () => document.querySelector(`[data-ctx="${g.dataset.ctx}"]`));
     return;
   }
-  if (e.target.dataset.peekTool) { peek = e.target.dataset.peekTool; renderGallery(); return; }
   if (e.target.classList.contains('copy')) {
     navigator.clipboard.writeText(e.target.closest('.file').querySelector('pre').textContent).then(() => {
       e.target.textContent = L(T('Copied', 'Copié'));
@@ -1285,6 +1211,7 @@ document.addEventListener('click', (e) => {
     });
   }
 });
+$('ref-all').onchange = (e) => { refAll = e.target.checked; renderRef(); };
 document.addEventListener('change', (e) => { if (e.target.dataset.ctxIn === 'dir') { ctx.dir = cleanDir(e.target.value); keepPlace(e.target, () => document.querySelector('[data-ctx-in=dir]')); } });
 window.addEventListener('hashchange', () => { readHash(); render(); });
 readHash();
