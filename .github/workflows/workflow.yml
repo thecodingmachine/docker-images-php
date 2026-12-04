@@ -73,6 +73,8 @@ jobs:
           # The layers of the targets built from another target are only found in the registry cache from BuildKit 0.35
           driver-opts: image=moby/buildkit:v0.35.0-rc1
       - name: Build
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           PHP_VERSION="${{ matrix.php_version }}"
           PACKAGE_VERSIONS=$(.github/package-versions.sh "php${PHP_VERSION//.}" "${{ matrix.builder.arch }}")
