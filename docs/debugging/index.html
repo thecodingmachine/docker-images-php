@@ -547,7 +547,7 @@ const chips = (k) => `<div class="chips" data-ctx="${k}">` +
   values(k).map(([v, l]) => `<button data-v="${v}" class="${ctx[k] === v ? 'on' : ''}">${esc(L(l))}</button>`).join('') + '</div>';
 const cleanDir = (v) => String(v || '').trim().replace(/^\.\/+/, '').replace(/\/+$/, '').replace(/[^\w./-]/g, '') || '.';
 
-const IMAGE = (variant) => 'thecodingmachine/php:8.4-v5-' + variant;
+const IMAGE = (variant) => 'thecodingmachine/php:8.6-v5-' + variant;
 const web = () => ctx.variant !== 'cli';
 const sub = () => (ctx.dir === '.' ? '' : '/' + ctx.dir);
 const hostDir = () => (ctx.dir === '.' ? '.' : './' + ctx.dir);

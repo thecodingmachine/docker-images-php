@@ -11,7 +11,7 @@ Voir les [variantes](variants.md) pour choisir entre *cli*, *apache* et *fpm*, e
 [versions maintenues](https://github.com/thecodingmachine/docker-images-php#supported-versions) (en anglais).
 
 
-<div id="tag-picker" data-php="8.6 8.5 8.4 8.3 8.2 8.1" data-legacy="8.1" data-node="22 24 26" data-legacy-node="20 22 24 26" data-other-node="16 18 20" data-default-php="8.4" data-default-node="24"></div>
+<div id="tag-picker" data-php="8.6 8.5 8.4 8.3 8.2 8.1" data-legacy="8.1" data-node="22 24 26" data-legacy-node="20 22 24 26" data-other-node="16 18 20" data-default-php="8.6" data-default-node="24"></div>
 ## Production : l'image slim {#production-the-slim-image}
 
 En production, préférez l'image **slim** : elle ne contient que les extensions que vous listez, elle est donc plus
@@ -27,7 +27,7 @@ Les ARG écrits **avant** le `FROM` sont lus par l'image slim pendant le build :
 ```Dockerfile
 ARG PHP_EXTENSIONS="apcu intl pdo_mysql"
 ARG NODE_VERSION=24
-FROM thecodingmachine/php:8.4-v5-slim-apache
+FROM thecodingmachine/php:8.6-v5-slim-apache
 
 ENV TEMPLATE_PHP_INI=production
 
@@ -43,7 +43,7 @@ Les extensions s'activent avec `PHP_EXTENSION_<nom>=1` (voir [Extensions](extens
 tags `-node`.
 
 ```Dockerfile
-FROM thecodingmachine/php:8.4-v5-apache-node24
+FROM thecodingmachine/php:8.6-v5-apache-node24
 
 ENV TEMPLATE_PHP_INI=production \
     PHP_EXTENSION_INTL=1
@@ -59,7 +59,7 @@ l'image fat sans NodeJS et installez-le depuis NodeSource ; à partir de NodeJS 
 `sudo npm install -g corepack` avant `corepack enable` :
 
 ```Dockerfile
-FROM thecodingmachine/php:8.4-v5-apache
+FROM thecodingmachine/php:8.6-v5-apache
 
 RUN sudo apt-get update \
  && sudo apt-get install -y --no-install-recommends gnupg \
@@ -79,7 +79,7 @@ En développement, avec l'image fat et votre projet monté :
 ```yml
 services:
   app:
-    image: thecodingmachine/php:8.4-v5-apache
+    image: thecodingmachine/php:8.6-v5-apache
     ports:
       - "80:80"
     volumes:
@@ -126,8 +126,8 @@ voir [la variante fpm](fpm.md).
 
 ## Versions de patch {#patch-releases}
 
-Chaque version de patch de PHP a aussi son tag, par ex. `8.4.1-v5-cli`. Préférez le tag
-`8.4-v5-cli` : il reçoit chaque version de patch (qui ne contient que des correctifs) et chaque
+Chaque version de patch de PHP a aussi son tag, par ex. `8.6.1-v5-cli`. Préférez le tag
+`8.6-v5-cli` : il reçoit chaque version de patch (qui ne contient que des correctifs) et chaque
 reconstruction des images. Le tag d'une version de patch n'est plus reconstruit une fois la suivante sortie : il ne
 reçoit plus aucun correctif de sécurité. Gardez-le pour un besoin précis, par ex. une régression dans la dernière
 version de patch, et voir [Sécurité](security.md).

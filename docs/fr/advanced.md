@@ -34,14 +34,14 @@ les changer par une faille de sécurité, il peut exécuter n'importe quel code 
 
 ## NodeJS {#nodejs}
 
-Les images fat ont des variantes NodeJS (par ex. `thecodingmachine/php:8.4-v5-apache-node24`), voir la
+Les images fat ont des variantes NodeJS (par ex. `thecodingmachine/php:8.6-v5-apache-node24`), voir la
 [liste des images](../../README.md#images).
 
 Avec une image slim, l'ARG `NODE_VERSION` installe NodeJS (avec npm et yarn) pendant le build :
 
 ```Dockerfile
 ARG NODE_VERSION=24
-FROM thecodingmachine/php:8.4-v5-slim-apache
+FROM thecodingmachine/php:8.6-v5-slim-apache
 ```
 
 L'instruction `ARG NODE_VERSION` doit être écrite avant le `FROM`. Ce n'est pas une faute de frappe.
@@ -63,7 +63,7 @@ plutôt pendant le build, avec un ARG avant le `FROM` :
 
 ```Dockerfile
 ARG COMPOSER_VERSION=2.4.4
-FROM thecodingmachine/php:8.4-v5-slim-apache
+FROM thecodingmachine/php:8.6-v5-slim-apache
 ```
 
 ## Locales {#locales}
@@ -82,7 +82,7 @@ ARG avant le `FROM` :
 
 ```Dockerfile
 ARG INSTALL_LOCALES=1
-FROM thecodingmachine/php:8.4-v5-slim-apache
+FROM thecodingmachine/php:8.6-v5-slim-apache
 ```
 
 ## Clés privées SSH {#ssh-private-keys}
@@ -95,7 +95,7 @@ Si votre projet dépend d'un [paquet stocké dans un dépôt Git privé](https:/
 ```yml
 services:
   my_app:
-    image: thecodingmachine/php:8.4-v5-apache
+    image: thecodingmachine/php:8.6-v5-apache
     volumes:
       - ~/.ssh:/home/docker/.ssh
 ```
@@ -103,7 +103,7 @@ services:
 **Dans un Dockerfile**, passez la clé et la signature du serveur (`ssh-keyscan myserver.com`) en arguments de build :
 
 ```Dockerfile
-FROM thecodingmachine/php:8.4-v5-apache
+FROM thecodingmachine/php:8.6-v5-apache
 
 ARG SSH_PRIVATE_KEY
 ARG SSH_KNOWN_HOSTS
@@ -138,7 +138,7 @@ kind: Pod
 spec:
   containers:
   - name: foobar
-    image: thecodingmachine/php:8.4-v5-apache
+    image: thecodingmachine/php:8.6-v5-apache
     securityContext:
       allowPrivilegeEscalation: true # n'utilisez jamais "false" ici
 ```

@@ -11,7 +11,7 @@ See the [variants](variants.md) to choose between *cli*, *apache* and *fpm*, and
 [supported versions](https://github.com/thecodingmachine/docker-images-php#supported-versions).
 
 
-<div id="tag-picker" data-php="8.6 8.5 8.4 8.3 8.2 8.1" data-legacy="8.1" data-node="22 24 26" data-legacy-node="20 22 24 26" data-other-node="16 18 20" data-default-php="8.4" data-default-node="24"></div>
+<div id="tag-picker" data-php="8.6 8.5 8.4 8.3 8.2 8.1" data-legacy="8.1" data-node="22 24 26" data-legacy-node="20 22 24 26" data-other-node="16 18 20" data-default-php="8.6" data-default-node="24"></div>
 ## Production: the slim image
 
 In production, prefer the **slim** image: it contains only the extensions you list, so it is smaller and exposes
@@ -26,7 +26,7 @@ extensions to install, `NODE_VERSION` installs NodeJS (with npm and yarn), in an
 ```Dockerfile
 ARG PHP_EXTENSIONS="apcu intl pdo_mysql"
 ARG NODE_VERSION=24
-FROM thecodingmachine/php:8.4-v5-slim-apache
+FROM thecodingmachine/php:8.6-v5-slim-apache
 
 ENV TEMPLATE_PHP_INI=production
 
@@ -42,7 +42,7 @@ The extensions are enabled with `PHP_EXTENSION_<name>=1` (see [Extensions](exten
 the `-node` tags.
 
 ```Dockerfile
-FROM thecodingmachine/php:8.4-v5-apache-node24
+FROM thecodingmachine/php:8.6-v5-apache-node24
 
 ENV TEMPLATE_PHP_INI=production \
     PHP_EXTENSION_INTL=1
@@ -58,7 +58,7 @@ from the fat image without NodeJS and install it from NodeSource; from NodeJS 25
 `sudo npm install -g corepack` before `corepack enable`:
 
 ```Dockerfile
-FROM thecodingmachine/php:8.4-v5-apache
+FROM thecodingmachine/php:8.6-v5-apache
 
 RUN sudo apt-get update \
  && sudo apt-get install -y --no-install-recommends gnupg \
@@ -78,7 +78,7 @@ In development, with the fat image and your project mounted:
 ```yml
 services:
   app:
-    image: thecodingmachine/php:8.4-v5-apache
+    image: thecodingmachine/php:8.6-v5-apache
     ports:
       - "80:80"
     volumes:
@@ -125,8 +125,8 @@ With a Dockerfile, replace `image:` with `build: .`. These examples use the *apa
 
 ## Patch releases
 
-Each patch release of PHP also has its tag, e.g. `8.4.1-v5-cli`. Prefer the
-`8.4-v5-cli` tag: it gets every patch release (which only contains bug fixes) and every rebuild of
+Each patch release of PHP also has its tag, e.g. `8.6.1-v5-cli`. Prefer the
+`8.6-v5-cli` tag: it gets every patch release (which only contains bug fixes) and every rebuild of
 the images. The tag of a patch release is no longer rebuilt once the next one is out: it gets no more security fixes.
 Keep it for a specific need, e.g. a regression in the latest patch release, and see [Security](security.md).
 

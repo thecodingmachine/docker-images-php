@@ -16,7 +16,7 @@ Les images *cli* attendent une commande : remplacez la *command* Docker, jamais 
 l'utilisateur, les tâches cron… voir [Processus](processes.md)).
 
 ```Dockerfile
-FROM thecodingmachine/php:8.4-v5-cli
+FROM thecodingmachine/php:8.6-v5-cli
 
 CMD ["php", "myprogram.php", "some_param"]
 ```
@@ -24,7 +24,7 @@ CMD ["php", "myprogram.php", "some_param"]
 ```yml
 services:
   my_app:
-    image: thecodingmachine/php:8.4-v5-cli
+    image: thecodingmachine/php:8.6-v5-cli
     command: php myprogram.php some_param
 ```
 
@@ -66,7 +66,7 @@ Utilisez les variables d'environnement `APACHE_EXTENSION_<nom du module>` :
 ```yml
 services:
   my_app:
-    image: thecodingmachine/php:8.4-v5-apache
+    image: thecodingmachine/php:8.6-v5-apache
     environment:
       APACHE_EXTENSION_DAV: 1
       APACHE_EXTENSION_SSL: 1
@@ -99,7 +99,7 @@ et `php8.x` (`mod_php` n'est pas disponible).
 `socache_dbm` `socache_memcache` `socache_redis` `socache_shmcb` `speling` `ssl` `status` `substitute` `suexec`
 `unique_id` `userdir` `usertrack` `vhost_alias` `xml2enc`
 
-Cette liste peut être obsolète, vous pouvez la vérifier avec : `docker run --rm thecodingmachine/php:8.4-v5-slim-apache a2enmod`
+Cette liste peut être obsolète, vous pouvez la vérifier avec : `docker run --rm thecodingmachine/php:8.6-v5-slim-apache a2enmod`
 
 ### Connexions et processus {#connections-and-processes}
 
@@ -128,7 +128,7 @@ lui-même l'adresse de chaque intermédiaire : un header `X-Forwarded-For` ou `C
 ```yml
 services:
   app:
-    image: thecodingmachine/php:8.4-v5-fpm
+    image: thecodingmachine/php:8.6-v5-fpm
     environment:
       PHP_FPM_WEB_SERVER: apache
       # Le nom du service Traefik
@@ -156,7 +156,7 @@ répertoire du serveur ou un volume sur `/var/log/apache2` : sans cela, les logs
 ```yml
 services:
   app:
-    image: thecodingmachine/php:8.4-v5-apache
+    image: thecodingmachine/php:8.6-v5-apache
     environment:
       APACHE_LOG_FORMAT: json
       APACHE_LOG_OUTPUT: file
@@ -172,7 +172,7 @@ Apache tourne sous l'utilisateur `docker`, qui a les droits du propriétaire de 
 [Permissions](advanced.md#permissions)). En production, faites-le plutôt tourner sous `www-data` :
 
 ```Dockerfile
-FROM thecodingmachine/php:8.4-v5-apache
+FROM thecodingmachine/php:8.6-v5-apache
 
 ENV APACHE_RUN_USER=www-data \
     APACHE_RUN_GROUP=www-data
@@ -184,7 +184,7 @@ PHP-FPM écoute sur le port 9000 et parle FastCGI, pas HTTP : placez un serveur 
 dans un autre conteneur, et faites-le pointer vers `fpm-container:9000`.
 
 ```bash
-$ docker run -p 9000:9000 --rm -v "$PWD":/var/www/html thecodingmachine/php:8.4-v5-fpm
+$ docker run -p 9000:9000 --rm -v "$PWD":/var/www/html thecodingmachine/php:8.6-v5-fpm
 ```
 
 Un `docker stop` arrête PHP-FPM proprement (`SIGQUIT`), avec ou sans l'Apache intégré : les requêtes en cours se
@@ -199,7 +199,7 @@ conteneur, avec les fonctionnalités Apache de la variante *apache* (`.htaccess`
 (`300` secondes par défaut).
 
 ```bash
-$ docker run -p 80:80 --rm -e PHP_FPM_WEB_SERVER=apache -v "$PWD":/var/www/html thecodingmachine/php:8.4-v5-fpm
+$ docker run -p 80:80 --rm -e PHP_FPM_WEB_SERVER=apache -v "$PWD":/var/www/html thecodingmachine/php:8.6-v5-fpm
 ```
 
 [Exécuter une application avec la variante fpm](fpm.md) détaille ses avantages, les contraintes de PHP-FPM (nombre de
@@ -227,7 +227,7 @@ comme healthcheck Docker ou comme sonde Kubernetes :
 ```yml
 services:
   my_app:
-    image: thecodingmachine/php:8.4-v5-fpm
+    image: thecodingmachine/php:8.6-v5-fpm
     healthcheck:
       test: ["CMD", "php-fpm-healthcheck"]
 ```
