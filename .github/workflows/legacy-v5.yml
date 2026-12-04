@@ -53,6 +53,8 @@ jobs:
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
       - name: Build
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           PACKAGE_VERSIONS=$(.github/package-versions.sh "${BAKE_GROUP//.}" "${{ matrix.builder.arch }}")
           mapfile -t PACKAGE_VERSIONS <<< "${PACKAGE_VERSIONS}"
