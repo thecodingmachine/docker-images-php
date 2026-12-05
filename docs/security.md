@@ -15,7 +15,7 @@ Outside of the security releases, each PHP version is also rebuilt within a day 
 
 The tags of the images:
 
-- `X.Y-v5-*` (e.g. `8.4-v5-apache`) is updated at each build: use it to get the fixes.
+- `X.Y-v5-*` (e.g. `8.6-v5-apache`) is updated at each build: use it to get the fixes.
 - `X.Y.Z-v5-*` (e.g. `8.4.28-v5-apache`) is the last build of PHP X.Y.Z: it is published once amd64 and arm64 have
   the same PHP version, then updated by each build until the next PHP version. Use the digest of an image to pin it.
 - PHP 7.4, 8.0 and 8.1 are not maintained: they are rebuilt when sury publishes a fix for them, which keeps the PHP

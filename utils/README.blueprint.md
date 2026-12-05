@@ -2,10 +2,14 @@
 
 # General purpose PHP images for Docker
 
-> **The fpm variant has a built-in Apache** (`PHP_FPM_WEB_SERVER=apache`): the same features as the `apache` variant,
-> with 63% more traffic served with HTTPS and up to 29% more during a traffic peak
-> ([benchmark](benchmarks/capacity/README.md)). It is the recommended variant to serve a web application: see
-> [Serving with the fpm variant](docs/fpm.md) and the [tuning simulator](https://thecodingmachine.github.io/docker-images-php/tuning/).
+> **What's new**
+>
+> - **PHP 8.6**: images for PHP 8.6, with all the extensions of the other versions except swoole.
+> - **Debugging, profiling, coverage**: an [interactive guide](https://thecodingmachine.github.io/docker-images-php/debugging/) picks the tools for your needs
+>   (Xdebug, PCOV, Excimer, XHProf, SPX…) and gives the setup of your IDE and your AI agent. `PHP_PROFILER` profiles
+>   requests and commands on a trigger.
+> - **Documentation site**: [thecodingmachine.github.io/docker-images-php](https://thecodingmachine.github.io/docker-images-php/), in English and in French,
+>   with the tuning simulator and the reverse proxy guide.
 
 This repository contains a set of developer-friendly, general purpose PHP images for Docker.
 
@@ -24,29 +28,21 @@ See the [documentation](#documentation) for all the features.
 {{ $image := .Orbit.Images }}
 ## Images
 
-{{ $versions := list "8.6" "8.5" "8.4" "8.3" "8.2" "8.1" }}
-{{ $nodeVersions := list "22" "24" "26" }}{{ $legacyVersions := list "8.1" }}{{ $legacyNodeVersions := list "20" "22" "24" "26" }}
+The main images, for PHP {{ $image.php_version }}:
 
-| Name                                                                    | PHP version                                                                                                                                        | type                                       |variant | NodeJS version  | Size 
-|-------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------|--------|-----------------|------
-{{range $phpV := $versions}}{{ $nodes := $nodeVersions }}{{ if has $phpV $legacyVersions }}{{ $nodes = $legacyNodeVersions }}{{ end }}| [thecodingmachine/php:{{ $phpV }}-v5-apache](Dockerfile.apache)                      | `{{ $phpV }}.x` | fat  | apache   | *N/A*                                                | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:{{ $phpV }}-v5-apache.svg)](https://microbadger.com/images/thecodingmachine/php:{{ $phpV }}-v5-apache)
-{{range $nodeV := $nodes}}| [thecodingmachine/php:{{ $phpV }}-v5-apache-node{{ $nodeV }}](Dockerfile.apache.node) | `{{ $phpV }}.x` | fat  | apache   | `{{ $nodeV }}.x`  | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:{{ $phpV }}-v5-apache-node{{ $nodeV }}.svg)](https://microbadger.com/images/thecodingmachine/php:{{ $phpV }}-v5-apache-node{{ $nodeV }})
-{{ end }}| [thecodingmachine/php:{{ $phpV }}-v5-fpm](Dockerfile.fpm)                            | `{{ $phpV }}.x` | fat  | fpm      | *N/A*                                                | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:{{ $phpV }}-v5-fpm.svg)](https://microbadger.com/images/thecodingmachine/php:{{ $phpV }}-v5-fpm)
-{{range $nodeV := $nodes}}| [thecodingmachine/php:{{ $phpV }}-v5-fpm-node{{ $nodeV }}](Dockerfile.fpm.node)      | `{{ $phpV }}.x` | fat  | fpm      | `{{ $nodeV }}.x`  | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:{{ $phpV }}-v5-fpm-node{{ $nodeV }}.svg)](https://microbadger.com/images/thecodingmachine/php:{{ $phpV }}-v5-fpm-node{{ $nodeV }})
-{{ end }}| [thecodingmachine/php:{{ $phpV }}-v5-cli](Dockerfile.cli)                            | `{{ $phpV }}.x` | fat  | cli      | *N/A*                                                | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:{{ $phpV }}-v5-cli.svg)](https://microbadger.com/images/thecodingmachine/php:{{ $phpV }}-v5-cli)
-{{range $nodeV := $nodes}}| [thecodingmachine/php:{{ $phpV }}-v5-cli-node{{ $nodeV }}](Dockerfile.cli.node)      | `{{ $phpV }}.x` | fat  | cli      | `{{ $nodeV }}.x`  | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:{{ $phpV }}-v5-cli-node{{ $nodeV }}.svg)](https://microbadger.com/images/thecodingmachine/php:{{ $phpV }}-v5-cli-node{{ $nodeV }})
-{{ end }}| [thecodingmachine/php:{{ $phpV }}-v5-slim-apache](Dockerfile.slim.apache)            | `{{ $phpV }}.x` | slim | apache   | *N/A*                                                | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:{{ $phpV }}-v5-slim-apache.svg)](https://microbadger.com/images/thecodingmachine/php:{{ $phpV }}-v5-slim-apache)
-| [thecodingmachine/php:{{ $phpV }}-v5-slim-fpm](Dockerfile.slim.fpm)                                                                | `{{ $phpV }}.x`                                                                                                    | slim                                       | fpm      | *N/A*                                                | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:{{ $phpV }}-v5-slim-fpm.svg)](https://microbadger.com/images/thecodingmachine/php:{{ $phpV }}-v5-slim-fpm)
-| [thecodingmachine/php:{{ $phpV }}-v5-slim-cli](Dockerfile.slim.cli)                                                                | `{{ $phpV }}.x`                                                                                                    | slim                                       | cli      | *N/A*                                                | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:{{ $phpV }}-v5-slim-cli.svg)](https://microbadger.com/images/thecodingmachine/php:{{ $phpV }}-v5-slim-cli)
-{{end}}
- 
+| Use                                                          | Image                                                          |
+|--------------------------------------------------------------|----------------------------------------------------------------|
+| Web application: Apache + `mod_php`                          | `thecodingmachine/php:{{ $image.php_version }}-v5-apache`                         |
+| Web application: PHP-FPM (see [the fpm variant](docs/fpm.md)) | `thecodingmachine/php:{{ $image.php_version }}-v5-fpm`                            |
+| CLI: scripts, workers, CI                                    | `thecodingmachine/php:{{ $image.php_version }}-v5-cli`                            |
+| With NodeJS {{ $image.node_version }}, to build your assets                           | `thecodingmachine/php:{{ $image.php_version }}-v5-apache-node{{ $image.node_version }}`                     |
+| Production (*slim*): only the extensions listed at build time | `thecodingmachine/php:{{ $image.php_version }}-v5-slim-apache`                       |
 
-Note: we also tag patch releases of PHP versions. So you can specify a specific patch release using thecodingmachine/php:**{{ $image.php_version }}.1**-v5-cli for instance.
-However, unless you have a **very specific need** (for instance if the latest patch release of PHP introduced regressions), believe you have no valid reason to ask explicitly for {{ $image.php_version }}.1 for instance.
-When {{ $image.php_version }}.2 is out, you certainly want to upgrade automatically to this patch release since patch releases contain only bugfixes.
-Also, we automatically rebuild X.Y images every week, but only the latest X.Y.Z patch release gets a rebuild. The other patch releases are frozen in time and will contain bugs and security issues. So use those with great care.
-
-[Major].[minor] images are automatically updated when a new patch version of PHP is released, so the PHP {{ $image.php_version }} image will always contain the most up-to-date version of the PHP {{ $image.php_version }}.x branch.
+A tag reads `<PHP version>-v5-[slim-]<variant>[-node<NodeJS version>]`, for PHP 8.6 to 8.1 and NodeJS 22, 24 and 26.
+In production, prefer the **slim** image: it contains only the extensions you list, so it is smaller and exposes less;
+the **fat** image is handy in development.
+The [Images page](https://thecodingmachine.github.io/docker-images-php/images.html) builds the tag, the Dockerfile and
+the `compose.yml` for your use, and lists all the tags (also [on GitHub](docs/images.md)).
 
 ## Supported versions
 
@@ -117,6 +113,8 @@ RUN npm run build
 ```
 
 ## Documentation
+
+The documentation is also on the [documentation site](https://thecodingmachine.github.io/docker-images-php/), in English and in French.
 
 Most features are configured with environment variables:
 

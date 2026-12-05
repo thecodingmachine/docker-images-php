@@ -3,10 +3,14 @@
 
 # General purpose PHP images for Docker
 
-> **The fpm variant has a built-in Apache** (`PHP_FPM_WEB_SERVER=apache`): the same features as the `apache` variant,
-> with 63% more traffic served with HTTPS and up to 29% more during a traffic peak
-> ([benchmark](benchmarks/capacity/README.md)). It is the recommended variant to serve a web application: see
-> [Serving with the fpm variant](docs/fpm.md) and the [tuning simulator](https://thecodingmachine.github.io/docker-images-php/tuning/).
+> **What's new**
+>
+> - **PHP 8.6**: images for PHP 8.6, with all the extensions of the other versions except swoole.
+> - **Debugging, profiling, coverage**: an [interactive guide](https://thecodingmachine.github.io/docker-images-php/debugging/) picks the tools for your needs
+>   (Xdebug, PCOV, Excimer, XHProf, SPX…) and gives the setup of your IDE and your AI agent. `PHP_PROFILER` profiles
+>   requests and commands on a trigger.
+> - **Documentation site**: [thecodingmachine.github.io/docker-images-php](https://thecodingmachine.github.io/docker-images-php/), in English and in French,
+>   with the tuning simulator and the reverse proxy guide.
 
 This repository contains a set of developer-friendly, general purpose PHP images for Docker.
 
@@ -25,113 +29,21 @@ See the [documentation](#documentation) for all the features.
 
 ## Images
 
+The main images, for PHP 8.6:
 
+| Use                                                          | Image                                                          |
+|--------------------------------------------------------------|----------------------------------------------------------------|
+| Web application: Apache + `mod_php`                          | `thecodingmachine/php:8.6-v5-apache`                         |
+| Web application: PHP-FPM (see [the fpm variant](docs/fpm.md)) | `thecodingmachine/php:8.6-v5-fpm`                            |
+| CLI: scripts, workers, CI                                    | `thecodingmachine/php:8.6-v5-cli`                            |
+| With NodeJS 24, to build your assets                           | `thecodingmachine/php:8.6-v5-apache-node24`                     |
+| Production (*slim*): only the extensions listed at build time | `thecodingmachine/php:8.6-v5-slim-apache`                       |
 
-
-| Name                                                                    | PHP version                                                                                                                                        | type                                       |variant | NodeJS version  | Size 
-|-------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------|--------|-----------------|------
-| [thecodingmachine/php:8.6-v5-apache](Dockerfile.apache)                      | `8.6.x` | fat  | apache   | *N/A*                                                | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.6-v5-apache.svg)](https://microbadger.com/images/thecodingmachine/php:8.6-v5-apache)
-| [thecodingmachine/php:8.6-v5-apache-node22](Dockerfile.apache.node) | `8.6.x` | fat  | apache   | `22.x`  | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.6-v5-apache-node22.svg)](https://microbadger.com/images/thecodingmachine/php:8.6-v5-apache-node22)
-| [thecodingmachine/php:8.6-v5-apache-node24](Dockerfile.apache.node) | `8.6.x` | fat  | apache   | `24.x`  | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.6-v5-apache-node24.svg)](https://microbadger.com/images/thecodingmachine/php:8.6-v5-apache-node24)
-| [thecodingmachine/php:8.6-v5-apache-node26](Dockerfile.apache.node) | `8.6.x` | fat  | apache   | `26.x`  | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.6-v5-apache-node26.svg)](https://microbadger.com/images/thecodingmachine/php:8.6-v5-apache-node26)
-| [thecodingmachine/php:8.6-v5-fpm](Dockerfile.fpm)                            | `8.6.x` | fat  | fpm      | *N/A*                                                | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.6-v5-fpm.svg)](https://microbadger.com/images/thecodingmachine/php:8.6-v5-fpm)
-| [thecodingmachine/php:8.6-v5-fpm-node22](Dockerfile.fpm.node)      | `8.6.x` | fat  | fpm      | `22.x`  | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.6-v5-fpm-node22.svg)](https://microbadger.com/images/thecodingmachine/php:8.6-v5-fpm-node22)
-| [thecodingmachine/php:8.6-v5-fpm-node24](Dockerfile.fpm.node)      | `8.6.x` | fat  | fpm      | `24.x`  | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.6-v5-fpm-node24.svg)](https://microbadger.com/images/thecodingmachine/php:8.6-v5-fpm-node24)
-| [thecodingmachine/php:8.6-v5-fpm-node26](Dockerfile.fpm.node)      | `8.6.x` | fat  | fpm      | `26.x`  | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.6-v5-fpm-node26.svg)](https://microbadger.com/images/thecodingmachine/php:8.6-v5-fpm-node26)
-| [thecodingmachine/php:8.6-v5-cli](Dockerfile.cli)                            | `8.6.x` | fat  | cli      | *N/A*                                                | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.6-v5-cli.svg)](https://microbadger.com/images/thecodingmachine/php:8.6-v5-cli)
-| [thecodingmachine/php:8.6-v5-cli-node22](Dockerfile.cli.node)      | `8.6.x` | fat  | cli      | `22.x`  | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.6-v5-cli-node22.svg)](https://microbadger.com/images/thecodingmachine/php:8.6-v5-cli-node22)
-| [thecodingmachine/php:8.6-v5-cli-node24](Dockerfile.cli.node)      | `8.6.x` | fat  | cli      | `24.x`  | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.6-v5-cli-node24.svg)](https://microbadger.com/images/thecodingmachine/php:8.6-v5-cli-node24)
-| [thecodingmachine/php:8.6-v5-cli-node26](Dockerfile.cli.node)      | `8.6.x` | fat  | cli      | `26.x`  | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.6-v5-cli-node26.svg)](https://microbadger.com/images/thecodingmachine/php:8.6-v5-cli-node26)
-| [thecodingmachine/php:8.6-v5-slim-apache](Dockerfile.slim.apache)            | `8.6.x` | slim | apache   | *N/A*                                                | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.6-v5-slim-apache.svg)](https://microbadger.com/images/thecodingmachine/php:8.6-v5-slim-apache)
-| [thecodingmachine/php:8.6-v5-slim-fpm](Dockerfile.slim.fpm)                                                                | `8.6.x`                                                                                                    | slim                                       | fpm      | *N/A*                                                | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.6-v5-slim-fpm.svg)](https://microbadger.com/images/thecodingmachine/php:8.6-v5-slim-fpm)
-| [thecodingmachine/php:8.6-v5-slim-cli](Dockerfile.slim.cli)                                                                | `8.6.x`                                                                                                    | slim                                       | cli      | *N/A*                                                | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.6-v5-slim-cli.svg)](https://microbadger.com/images/thecodingmachine/php:8.6-v5-slim-cli)
-| [thecodingmachine/php:8.5-v5-apache](Dockerfile.apache)                      | `8.5.x` | fat  | apache   | *N/A*                                                | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.5-v5-apache.svg)](https://microbadger.com/images/thecodingmachine/php:8.5-v5-apache)
-| [thecodingmachine/php:8.5-v5-apache-node22](Dockerfile.apache.node) | `8.5.x` | fat  | apache   | `22.x`  | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.5-v5-apache-node22.svg)](https://microbadger.com/images/thecodingmachine/php:8.5-v5-apache-node22)
-| [thecodingmachine/php:8.5-v5-apache-node24](Dockerfile.apache.node) | `8.5.x` | fat  | apache   | `24.x`  | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.5-v5-apache-node24.svg)](https://microbadger.com/images/thecodingmachine/php:8.5-v5-apache-node24)
-| [thecodingmachine/php:8.5-v5-apache-node26](Dockerfile.apache.node) | `8.5.x` | fat  | apache   | `26.x`  | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.5-v5-apache-node26.svg)](https://microbadger.com/images/thecodingmachine/php:8.5-v5-apache-node26)
-| [thecodingmachine/php:8.5-v5-fpm](Dockerfile.fpm)                            | `8.5.x` | fat  | fpm      | *N/A*                                                | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.5-v5-fpm.svg)](https://microbadger.com/images/thecodingmachine/php:8.5-v5-fpm)
-| [thecodingmachine/php:8.5-v5-fpm-node22](Dockerfile.fpm.node)      | `8.5.x` | fat  | fpm      | `22.x`  | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.5-v5-fpm-node22.svg)](https://microbadger.com/images/thecodingmachine/php:8.5-v5-fpm-node22)
-| [thecodingmachine/php:8.5-v5-fpm-node24](Dockerfile.fpm.node)      | `8.5.x` | fat  | fpm      | `24.x`  | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.5-v5-fpm-node24.svg)](https://microbadger.com/images/thecodingmachine/php:8.5-v5-fpm-node24)
-| [thecodingmachine/php:8.5-v5-fpm-node26](Dockerfile.fpm.node)      | `8.5.x` | fat  | fpm      | `26.x`  | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.5-v5-fpm-node26.svg)](https://microbadger.com/images/thecodingmachine/php:8.5-v5-fpm-node26)
-| [thecodingmachine/php:8.5-v5-cli](Dockerfile.cli)                            | `8.5.x` | fat  | cli      | *N/A*                                                | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.5-v5-cli.svg)](https://microbadger.com/images/thecodingmachine/php:8.5-v5-cli)
-| [thecodingmachine/php:8.5-v5-cli-node22](Dockerfile.cli.node)      | `8.5.x` | fat  | cli      | `22.x`  | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.5-v5-cli-node22.svg)](https://microbadger.com/images/thecodingmachine/php:8.5-v5-cli-node22)
-| [thecodingmachine/php:8.5-v5-cli-node24](Dockerfile.cli.node)      | `8.5.x` | fat  | cli      | `24.x`  | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.5-v5-cli-node24.svg)](https://microbadger.com/images/thecodingmachine/php:8.5-v5-cli-node24)
-| [thecodingmachine/php:8.5-v5-cli-node26](Dockerfile.cli.node)      | `8.5.x` | fat  | cli      | `26.x`  | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.5-v5-cli-node26.svg)](https://microbadger.com/images/thecodingmachine/php:8.5-v5-cli-node26)
-| [thecodingmachine/php:8.5-v5-slim-apache](Dockerfile.slim.apache)            | `8.5.x` | slim | apache   | *N/A*                                                | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.5-v5-slim-apache.svg)](https://microbadger.com/images/thecodingmachine/php:8.5-v5-slim-apache)
-| [thecodingmachine/php:8.5-v5-slim-fpm](Dockerfile.slim.fpm)                                                                | `8.5.x`                                                                                                    | slim                                       | fpm      | *N/A*                                                | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.5-v5-slim-fpm.svg)](https://microbadger.com/images/thecodingmachine/php:8.5-v5-slim-fpm)
-| [thecodingmachine/php:8.5-v5-slim-cli](Dockerfile.slim.cli)                                                                | `8.5.x`                                                                                                    | slim                                       | cli      | *N/A*                                                | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.5-v5-slim-cli.svg)](https://microbadger.com/images/thecodingmachine/php:8.5-v5-slim-cli)
-| [thecodingmachine/php:8.4-v5-apache](Dockerfile.apache)                      | `8.4.x` | fat  | apache   | *N/A*                                                | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.4-v5-apache.svg)](https://microbadger.com/images/thecodingmachine/php:8.4-v5-apache)
-| [thecodingmachine/php:8.4-v5-apache-node22](Dockerfile.apache.node) | `8.4.x` | fat  | apache   | `22.x`  | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.4-v5-apache-node22.svg)](https://microbadger.com/images/thecodingmachine/php:8.4-v5-apache-node22)
-| [thecodingmachine/php:8.4-v5-apache-node24](Dockerfile.apache.node) | `8.4.x` | fat  | apache   | `24.x`  | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.4-v5-apache-node24.svg)](https://microbadger.com/images/thecodingmachine/php:8.4-v5-apache-node24)
-| [thecodingmachine/php:8.4-v5-apache-node26](Dockerfile.apache.node) | `8.4.x` | fat  | apache   | `26.x`  | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.4-v5-apache-node26.svg)](https://microbadger.com/images/thecodingmachine/php:8.4-v5-apache-node26)
-| [thecodingmachine/php:8.4-v5-fpm](Dockerfile.fpm)                            | `8.4.x` | fat  | fpm      | *N/A*                                                | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.4-v5-fpm.svg)](https://microbadger.com/images/thecodingmachine/php:8.4-v5-fpm)
-| [thecodingmachine/php:8.4-v5-fpm-node22](Dockerfile.fpm.node)      | `8.4.x` | fat  | fpm      | `22.x`  | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.4-v5-fpm-node22.svg)](https://microbadger.com/images/thecodingmachine/php:8.4-v5-fpm-node22)
-| [thecodingmachine/php:8.4-v5-fpm-node24](Dockerfile.fpm.node)      | `8.4.x` | fat  | fpm      | `24.x`  | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.4-v5-fpm-node24.svg)](https://microbadger.com/images/thecodingmachine/php:8.4-v5-fpm-node24)
-| [thecodingmachine/php:8.4-v5-fpm-node26](Dockerfile.fpm.node)      | `8.4.x` | fat  | fpm      | `26.x`  | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.4-v5-fpm-node26.svg)](https://microbadger.com/images/thecodingmachine/php:8.4-v5-fpm-node26)
-| [thecodingmachine/php:8.4-v5-cli](Dockerfile.cli)                            | `8.4.x` | fat  | cli      | *N/A*                                                | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.4-v5-cli.svg)](https://microbadger.com/images/thecodingmachine/php:8.4-v5-cli)
-| [thecodingmachine/php:8.4-v5-cli-node22](Dockerfile.cli.node)      | `8.4.x` | fat  | cli      | `22.x`  | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.4-v5-cli-node22.svg)](https://microbadger.com/images/thecodingmachine/php:8.4-v5-cli-node22)
-| [thecodingmachine/php:8.4-v5-cli-node24](Dockerfile.cli.node)      | `8.4.x` | fat  | cli      | `24.x`  | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.4-v5-cli-node24.svg)](https://microbadger.com/images/thecodingmachine/php:8.4-v5-cli-node24)
-| [thecodingmachine/php:8.4-v5-cli-node26](Dockerfile.cli.node)      | `8.4.x` | fat  | cli      | `26.x`  | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.4-v5-cli-node26.svg)](https://microbadger.com/images/thecodingmachine/php:8.4-v5-cli-node26)
-| [thecodingmachine/php:8.4-v5-slim-apache](Dockerfile.slim.apache)            | `8.4.x` | slim | apache   | *N/A*                                                | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.4-v5-slim-apache.svg)](https://microbadger.com/images/thecodingmachine/php:8.4-v5-slim-apache)
-| [thecodingmachine/php:8.4-v5-slim-fpm](Dockerfile.slim.fpm)                                                                | `8.4.x`                                                                                                    | slim                                       | fpm      | *N/A*                                                | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.4-v5-slim-fpm.svg)](https://microbadger.com/images/thecodingmachine/php:8.4-v5-slim-fpm)
-| [thecodingmachine/php:8.4-v5-slim-cli](Dockerfile.slim.cli)                                                                | `8.4.x`                                                                                                    | slim                                       | cli      | *N/A*                                                | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.4-v5-slim-cli.svg)](https://microbadger.com/images/thecodingmachine/php:8.4-v5-slim-cli)
-| [thecodingmachine/php:8.3-v5-apache](Dockerfile.apache)                      | `8.3.x` | fat  | apache   | *N/A*                                                | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.3-v5-apache.svg)](https://microbadger.com/images/thecodingmachine/php:8.3-v5-apache)
-| [thecodingmachine/php:8.3-v5-apache-node22](Dockerfile.apache.node) | `8.3.x` | fat  | apache   | `22.x`  | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.3-v5-apache-node22.svg)](https://microbadger.com/images/thecodingmachine/php:8.3-v5-apache-node22)
-| [thecodingmachine/php:8.3-v5-apache-node24](Dockerfile.apache.node) | `8.3.x` | fat  | apache   | `24.x`  | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.3-v5-apache-node24.svg)](https://microbadger.com/images/thecodingmachine/php:8.3-v5-apache-node24)
-| [thecodingmachine/php:8.3-v5-apache-node26](Dockerfile.apache.node) | `8.3.x` | fat  | apache   | `26.x`  | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.3-v5-apache-node26.svg)](https://microbadger.com/images/thecodingmachine/php:8.3-v5-apache-node26)
-| [thecodingmachine/php:8.3-v5-fpm](Dockerfile.fpm)                            | `8.3.x` | fat  | fpm      | *N/A*                                                | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.3-v5-fpm.svg)](https://microbadger.com/images/thecodingmachine/php:8.3-v5-fpm)
-| [thecodingmachine/php:8.3-v5-fpm-node22](Dockerfile.fpm.node)      | `8.3.x` | fat  | fpm      | `22.x`  | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.3-v5-fpm-node22.svg)](https://microbadger.com/images/thecodingmachine/php:8.3-v5-fpm-node22)
-| [thecodingmachine/php:8.3-v5-fpm-node24](Dockerfile.fpm.node)      | `8.3.x` | fat  | fpm      | `24.x`  | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.3-v5-fpm-node24.svg)](https://microbadger.com/images/thecodingmachine/php:8.3-v5-fpm-node24)
-| [thecodingmachine/php:8.3-v5-fpm-node26](Dockerfile.fpm.node)      | `8.3.x` | fat  | fpm      | `26.x`  | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.3-v5-fpm-node26.svg)](https://microbadger.com/images/thecodingmachine/php:8.3-v5-fpm-node26)
-| [thecodingmachine/php:8.3-v5-cli](Dockerfile.cli)                            | `8.3.x` | fat  | cli      | *N/A*                                                | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.3-v5-cli.svg)](https://microbadger.com/images/thecodingmachine/php:8.3-v5-cli)
-| [thecodingmachine/php:8.3-v5-cli-node22](Dockerfile.cli.node)      | `8.3.x` | fat  | cli      | `22.x`  | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.3-v5-cli-node22.svg)](https://microbadger.com/images/thecodingmachine/php:8.3-v5-cli-node22)
-| [thecodingmachine/php:8.3-v5-cli-node24](Dockerfile.cli.node)      | `8.3.x` | fat  | cli      | `24.x`  | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.3-v5-cli-node24.svg)](https://microbadger.com/images/thecodingmachine/php:8.3-v5-cli-node24)
-| [thecodingmachine/php:8.3-v5-cli-node26](Dockerfile.cli.node)      | `8.3.x` | fat  | cli      | `26.x`  | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.3-v5-cli-node26.svg)](https://microbadger.com/images/thecodingmachine/php:8.3-v5-cli-node26)
-| [thecodingmachine/php:8.3-v5-slim-apache](Dockerfile.slim.apache)            | `8.3.x` | slim | apache   | *N/A*                                                | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.3-v5-slim-apache.svg)](https://microbadger.com/images/thecodingmachine/php:8.3-v5-slim-apache)
-| [thecodingmachine/php:8.3-v5-slim-fpm](Dockerfile.slim.fpm)                                                                | `8.3.x`                                                                                                    | slim                                       | fpm      | *N/A*                                                | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.3-v5-slim-fpm.svg)](https://microbadger.com/images/thecodingmachine/php:8.3-v5-slim-fpm)
-| [thecodingmachine/php:8.3-v5-slim-cli](Dockerfile.slim.cli)                                                                | `8.3.x`                                                                                                    | slim                                       | cli      | *N/A*                                                | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.3-v5-slim-cli.svg)](https://microbadger.com/images/thecodingmachine/php:8.3-v5-slim-cli)
-| [thecodingmachine/php:8.2-v5-apache](Dockerfile.apache)                      | `8.2.x` | fat  | apache   | *N/A*                                                | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.2-v5-apache.svg)](https://microbadger.com/images/thecodingmachine/php:8.2-v5-apache)
-| [thecodingmachine/php:8.2-v5-apache-node22](Dockerfile.apache.node) | `8.2.x` | fat  | apache   | `22.x`  | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.2-v5-apache-node22.svg)](https://microbadger.com/images/thecodingmachine/php:8.2-v5-apache-node22)
-| [thecodingmachine/php:8.2-v5-apache-node24](Dockerfile.apache.node) | `8.2.x` | fat  | apache   | `24.x`  | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.2-v5-apache-node24.svg)](https://microbadger.com/images/thecodingmachine/php:8.2-v5-apache-node24)
-| [thecodingmachine/php:8.2-v5-apache-node26](Dockerfile.apache.node) | `8.2.x` | fat  | apache   | `26.x`  | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.2-v5-apache-node26.svg)](https://microbadger.com/images/thecodingmachine/php:8.2-v5-apache-node26)
-| [thecodingmachine/php:8.2-v5-fpm](Dockerfile.fpm)                            | `8.2.x` | fat  | fpm      | *N/A*                                                | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.2-v5-fpm.svg)](https://microbadger.com/images/thecodingmachine/php:8.2-v5-fpm)
-| [thecodingmachine/php:8.2-v5-fpm-node22](Dockerfile.fpm.node)      | `8.2.x` | fat  | fpm      | `22.x`  | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.2-v5-fpm-node22.svg)](https://microbadger.com/images/thecodingmachine/php:8.2-v5-fpm-node22)
-| [thecodingmachine/php:8.2-v5-fpm-node24](Dockerfile.fpm.node)      | `8.2.x` | fat  | fpm      | `24.x`  | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.2-v5-fpm-node24.svg)](https://microbadger.com/images/thecodingmachine/php:8.2-v5-fpm-node24)
-| [thecodingmachine/php:8.2-v5-fpm-node26](Dockerfile.fpm.node)      | `8.2.x` | fat  | fpm      | `26.x`  | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.2-v5-fpm-node26.svg)](https://microbadger.com/images/thecodingmachine/php:8.2-v5-fpm-node26)
-| [thecodingmachine/php:8.2-v5-cli](Dockerfile.cli)                            | `8.2.x` | fat  | cli      | *N/A*                                                | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.2-v5-cli.svg)](https://microbadger.com/images/thecodingmachine/php:8.2-v5-cli)
-| [thecodingmachine/php:8.2-v5-cli-node22](Dockerfile.cli.node)      | `8.2.x` | fat  | cli      | `22.x`  | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.2-v5-cli-node22.svg)](https://microbadger.com/images/thecodingmachine/php:8.2-v5-cli-node22)
-| [thecodingmachine/php:8.2-v5-cli-node24](Dockerfile.cli.node)      | `8.2.x` | fat  | cli      | `24.x`  | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.2-v5-cli-node24.svg)](https://microbadger.com/images/thecodingmachine/php:8.2-v5-cli-node24)
-| [thecodingmachine/php:8.2-v5-cli-node26](Dockerfile.cli.node)      | `8.2.x` | fat  | cli      | `26.x`  | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.2-v5-cli-node26.svg)](https://microbadger.com/images/thecodingmachine/php:8.2-v5-cli-node26)
-| [thecodingmachine/php:8.2-v5-slim-apache](Dockerfile.slim.apache)            | `8.2.x` | slim | apache   | *N/A*                                                | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.2-v5-slim-apache.svg)](https://microbadger.com/images/thecodingmachine/php:8.2-v5-slim-apache)
-| [thecodingmachine/php:8.2-v5-slim-fpm](Dockerfile.slim.fpm)                                                                | `8.2.x`                                                                                                    | slim                                       | fpm      | *N/A*                                                | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.2-v5-slim-fpm.svg)](https://microbadger.com/images/thecodingmachine/php:8.2-v5-slim-fpm)
-| [thecodingmachine/php:8.2-v5-slim-cli](Dockerfile.slim.cli)                                                                | `8.2.x`                                                                                                    | slim                                       | cli      | *N/A*                                                | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.2-v5-slim-cli.svg)](https://microbadger.com/images/thecodingmachine/php:8.2-v5-slim-cli)
-| [thecodingmachine/php:8.1-v5-apache](Dockerfile.apache)                      | `8.1.x` | fat  | apache   | *N/A*                                                | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.1-v5-apache.svg)](https://microbadger.com/images/thecodingmachine/php:8.1-v5-apache)
-| [thecodingmachine/php:8.1-v5-apache-node20](Dockerfile.apache.node) | `8.1.x` | fat  | apache   | `20.x`  | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.1-v5-apache-node20.svg)](https://microbadger.com/images/thecodingmachine/php:8.1-v5-apache-node20)
-| [thecodingmachine/php:8.1-v5-apache-node22](Dockerfile.apache.node) | `8.1.x` | fat  | apache   | `22.x`  | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.1-v5-apache-node22.svg)](https://microbadger.com/images/thecodingmachine/php:8.1-v5-apache-node22)
-| [thecodingmachine/php:8.1-v5-apache-node24](Dockerfile.apache.node) | `8.1.x` | fat  | apache   | `24.x`  | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.1-v5-apache-node24.svg)](https://microbadger.com/images/thecodingmachine/php:8.1-v5-apache-node24)
-| [thecodingmachine/php:8.1-v5-apache-node26](Dockerfile.apache.node) | `8.1.x` | fat  | apache   | `26.x`  | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.1-v5-apache-node26.svg)](https://microbadger.com/images/thecodingmachine/php:8.1-v5-apache-node26)
-| [thecodingmachine/php:8.1-v5-fpm](Dockerfile.fpm)                            | `8.1.x` | fat  | fpm      | *N/A*                                                | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.1-v5-fpm.svg)](https://microbadger.com/images/thecodingmachine/php:8.1-v5-fpm)
-| [thecodingmachine/php:8.1-v5-fpm-node20](Dockerfile.fpm.node)      | `8.1.x` | fat  | fpm      | `20.x`  | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.1-v5-fpm-node20.svg)](https://microbadger.com/images/thecodingmachine/php:8.1-v5-fpm-node20)
-| [thecodingmachine/php:8.1-v5-fpm-node22](Dockerfile.fpm.node)      | `8.1.x` | fat  | fpm      | `22.x`  | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.1-v5-fpm-node22.svg)](https://microbadger.com/images/thecodingmachine/php:8.1-v5-fpm-node22)
-| [thecodingmachine/php:8.1-v5-fpm-node24](Dockerfile.fpm.node)      | `8.1.x` | fat  | fpm      | `24.x`  | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.1-v5-fpm-node24.svg)](https://microbadger.com/images/thecodingmachine/php:8.1-v5-fpm-node24)
-| [thecodingmachine/php:8.1-v5-fpm-node26](Dockerfile.fpm.node)      | `8.1.x` | fat  | fpm      | `26.x`  | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.1-v5-fpm-node26.svg)](https://microbadger.com/images/thecodingmachine/php:8.1-v5-fpm-node26)
-| [thecodingmachine/php:8.1-v5-cli](Dockerfile.cli)                            | `8.1.x` | fat  | cli      | *N/A*                                                | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.1-v5-cli.svg)](https://microbadger.com/images/thecodingmachine/php:8.1-v5-cli)
-| [thecodingmachine/php:8.1-v5-cli-node20](Dockerfile.cli.node)      | `8.1.x` | fat  | cli      | `20.x`  | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.1-v5-cli-node20.svg)](https://microbadger.com/images/thecodingmachine/php:8.1-v5-cli-node20)
-| [thecodingmachine/php:8.1-v5-cli-node22](Dockerfile.cli.node)      | `8.1.x` | fat  | cli      | `22.x`  | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.1-v5-cli-node22.svg)](https://microbadger.com/images/thecodingmachine/php:8.1-v5-cli-node22)
-| [thecodingmachine/php:8.1-v5-cli-node24](Dockerfile.cli.node)      | `8.1.x` | fat  | cli      | `24.x`  | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.1-v5-cli-node24.svg)](https://microbadger.com/images/thecodingmachine/php:8.1-v5-cli-node24)
-| [thecodingmachine/php:8.1-v5-cli-node26](Dockerfile.cli.node)      | `8.1.x` | fat  | cli      | `26.x`  | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.1-v5-cli-node26.svg)](https://microbadger.com/images/thecodingmachine/php:8.1-v5-cli-node26)
-| [thecodingmachine/php:8.1-v5-slim-apache](Dockerfile.slim.apache)            | `8.1.x` | slim | apache   | *N/A*                                                | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.1-v5-slim-apache.svg)](https://microbadger.com/images/thecodingmachine/php:8.1-v5-slim-apache)
-| [thecodingmachine/php:8.1-v5-slim-fpm](Dockerfile.slim.fpm)                                                                | `8.1.x`                                                                                                    | slim                                       | fpm      | *N/A*                                                | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.1-v5-slim-fpm.svg)](https://microbadger.com/images/thecodingmachine/php:8.1-v5-slim-fpm)
-| [thecodingmachine/php:8.1-v5-slim-cli](Dockerfile.slim.cli)                                                                | `8.1.x`                                                                                                    | slim                                       | cli      | *N/A*                                                | [![](https://images.microbadger.com/badges/image/thecodingmachine/php:8.1-v5-slim-cli.svg)](https://microbadger.com/images/thecodingmachine/php:8.1-v5-slim-cli)
-
- 
-
-Note: we also tag patch releases of PHP versions. So you can specify a specific patch release using thecodingmachine/php:**8.4.1**-v5-cli for instance.
-However, unless you have a **very specific need** (for instance if the latest patch release of PHP introduced regressions), believe you have no valid reason to ask explicitly for 8.4.1 for instance.
-When 8.4.2 is out, you certainly want to upgrade automatically to this patch release since patch releases contain only bugfixes.
-Also, we automatically rebuild X.Y images every week, but only the latest X.Y.Z patch release gets a rebuild. The other patch releases are frozen in time and will contain bugs and security issues. So use those with great care.
-
-[Major].[minor] images are automatically updated when a new patch version of PHP is released, so the PHP 8.4 image will always contain the most up-to-date version of the PHP 8.4.x branch.
+A tag reads `<PHP version>-v5-[slim-]<variant>[-node<NodeJS version>]`, for PHP 8.6 to 8.1 and NodeJS 22, 24 and 26.
+In production, prefer the **slim** image: it contains only the extensions you list, so it is smaller and exposes less;
+the **fat** image is handy in development.
+The [Images page](https://thecodingmachine.github.io/docker-images-php/images.html) builds the tag, the Dockerfile and
+the `compose.yml` for your use, and lists all the tags (also [on GitHub](docs/images.md)).
 
 ## Supported versions
 
@@ -168,32 +80,32 @@ The images are based on Ubuntu 24.04, with PHP from the [Ondřej Surý's PHP rep
 Example with CLI:
 
 ```bash
-$ docker run -it --rm --name my-running-script -v "$PWD":/usr/src/app thecodingmachine/php:8.4-v5-cli php your-script.php
+$ docker run -it --rm --name my-running-script -v "$PWD":/usr/src/app thecodingmachine/php:8.6-v5-cli php your-script.php
 ```
 
 Example with PHP-FPM and its built-in Apache (in the same container), recommended to serve a web application:
 
 ```bash
-$ docker run -p 80:80 --rm --name my-apache-fpm-app -e PHP_FPM_WEB_SERVER=apache -v "$PWD":/var/www/html thecodingmachine/php:8.4-v5-fpm
+$ docker run -p 80:80 --rm --name my-apache-fpm-app -e PHP_FPM_WEB_SERVER=apache -v "$PWD":/var/www/html thecodingmachine/php:8.6-v5-fpm
 ```
 
 Example with PHP-FPM alone, behind your own web server:
 
 ```bash
-$ docker run -p 9000:9000 --rm --name my-php-fpm -v "$PWD":/var/www/html thecodingmachine/php:8.4-v5-fpm
+$ docker run -p 9000:9000 --rm --name my-php-fpm -v "$PWD":/var/www/html thecodingmachine/php:8.6-v5-fpm
 ```
 
 Example with Apache and `mod_php`:
 
 ```bash
-$ docker run -p 80:80 --rm --name my-apache-php-app -v "$PWD":/var/www/html thecodingmachine/php:8.4-v5-apache
+$ docker run -p 80:80 --rm --name my-apache-php-app -v "$PWD":/var/www/html thecodingmachine/php:8.6-v5-apache
 ```
 
 Example with Apache + Node 24.x in a Dockerfile:
 
 **Dockerfile**
 ```Dockerfile
-FROM thecodingmachine/php:8.4-v5-apache-node24
+FROM thecodingmachine/php:8.6-v5-apache-node24
 
 COPY src/ /var/www/html/
 RUN composer install
@@ -202,6 +114,8 @@ RUN npm run build
 ```
 
 ## Documentation
+
+The documentation is also on the [documentation site](https://thecodingmachine.github.io/docker-images-php/), in English and in French.
 
 Most features are configured with environment variables:
 

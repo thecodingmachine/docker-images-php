@@ -15,6 +15,8 @@ ID of this owner. The commands, Apache and PHP-FPM then run as `docker`:
 - your PHP application can edit any file of your project;
 - you can edit any file created by the container.
 
+<figure><img src="assets/img/permissions.svg" alt="The docker user takes the UID of the owner of the mounted project" width="760"></figure>
+
 If this ID is already used by a system account of the image (e.g. `998`, used by `systemd-network` in the image and
 often by the `gitlab-runner` user on CI hosts), this system account is moved to another ID: the commands are still run
 by the `docker` user.
@@ -31,14 +33,14 @@ them through a security hole, they can run any PHP code. Run Apache as `www-data
 
 ## NodeJS
 
-The fat images have NodeJS variants (e.g. `thecodingmachine/php:8.4-v5-apache-node24`), see the
+The fat images have NodeJS variants (e.g. `thecodingmachine/php:8.6-v5-apache-node24`), see the
 [list of images](../README.md#images).
 
 With a slim image, the `NODE_VERSION` ARG installs NodeJS (with npm and yarn) during the build:
 
 ```Dockerfile
 ARG NODE_VERSION=24
-FROM thecodingmachine/php:8.4-v5-slim-apache
+FROM thecodingmachine/php:8.6-v5-slim-apache
 ```
 
 The `ARG NODE_VERSION` instruction must be written before the `FROM`. This is not a typo.
@@ -60,7 +62,7 @@ during the build instead, with an ARG before the `FROM`:
 
 ```Dockerfile
 ARG COMPOSER_VERSION=2.4.4
-FROM thecodingmachine/php:8.4-v5-slim-apache
+FROM thecodingmachine/php:8.6-v5-slim-apache
 ```
 
 ## Locales
@@ -79,7 +81,7 @@ the `FROM`:
 
 ```Dockerfile
 ARG INSTALL_LOCALES=1
-FROM thecodingmachine/php:8.4-v5-slim-apache
+FROM thecodingmachine/php:8.6-v5-slim-apache
 ```
 
 ## SSH private keys
@@ -92,7 +94,7 @@ If your project depends on a [package stored in a private Git repository](https:
 ```yml
 services:
   my_app:
-    image: thecodingmachine/php:8.4-v5-apache
+    image: thecodingmachine/php:8.6-v5-apache
     volumes:
       - ~/.ssh:/home/docker/.ssh
 ```
@@ -100,7 +102,7 @@ services:
 **In a Dockerfile**, pass the key and the signature of the server (`ssh-keyscan myserver.com`) as build arguments:
 
 ```Dockerfile
-FROM thecodingmachine/php:8.4-v5-apache
+FROM thecodingmachine/php:8.6-v5-apache
 
 ARG SSH_PRIVATE_KEY
 ARG SSH_KNOWN_HOSTS
@@ -134,7 +136,7 @@ kind: Pod
 spec:
   containers:
   - name: foobar
-    image: thecodingmachine/php:8.4-v5-apache
+    image: thecodingmachine/php:8.6-v5-apache
     securityContext:
       allowPrivilegeEscalation: true # never use "false" here
 ```

@@ -1,13 +1,16 @@
 ---
 layout: default
 title: Debugging, profiling, coverage
+title_fr: Debugging, profiling, coverage
+bilingual: true
 wide: true
 description: Start from your needs in development, CI and production, get the fewest tools that cover them, and a ready-to-use configuration for your IDE, your CI and your AI agent.
+description_fr: Partez de vos besoins en développement, en CI et en production, obtenez le moins d'outils qui les couvrent, et une configuration prête à l'emploi pour votre IDE, votre CI et votre agent IA.
 ---
 <style>
 .lead { color: var(--muted); margin: 0; max-width: 860px; }
 .draft { border-left: 4px solid var(--warn); background: var(--soft); border-radius: 0 8px 8px 0; padding: 8px 14px; font-size: 14px; margin: 14px 0 0; max-width: 860px; }
-.step { display: inline-flex; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 13px; font-weight: 700; align-items: center; justify-content: center; margin-right: 8px; vertical-align: 2px; }
+.step { display: inline-flex; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-size: 13px; font-weight: 700; align-items: center; justify-content: center; margin-right: 8px; vertical-align: 2px; }
 section.panel, details.panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; margin: 16px 0; }
 section.panel h2, details.panel h2 { font-size: 18px; margin: 0 0 14px; }
 section.panel > h3 { font-size: 15px; margin: 18px 0 6px; }
@@ -18,7 +21,7 @@ section.panel > h3 { font-size: 15px; margin: 18px 0 6px; }
 .box.off { opacity: 0.45; pointer-events: none; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .chips button { font: inherit; font-size: 13px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
-.chips button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.chips button.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
 .check { display: flex; gap: 10px; align-items: flex-start; background: var(--soft); border-radius: var(--radius); padding: 10px 14px; font-size: 14px; cursor: pointer; }
 .check input { margin-top: 4px; accent-color: var(--accent); }
@@ -50,8 +53,6 @@ section.panel > h3 { font-size: 15px; margin: 18px 0 6px; }
 .use { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; font-size: 14px; min-width: 0; }
 .use h3 { margin: 0 0 4px; font-size: 15px; }
 .use pre { font-size: 12px; margin: 6px 0; white-space: pre-wrap; word-break: break-all; }
-body[data-lang=fr] [data-l=en], body:not([data-lang=fr]) [data-l=fr] { display: none !important; }
-.lang { float: right; margin-top: 4px; }
 .needs { display: table; width: 100%; min-width: 900px; font-size: 14px; }
 .needs th.env { text-align: center; }
 .needs th.env small { display: block; font-weight: 400; font-size: 11.5px; }
@@ -62,8 +63,8 @@ body[data-lang=fr] [data-l=en], body:not([data-lang=fr]) [data-l=fr] { display: 
 .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
 .seg button { font: inherit; font-size: 12.5px; border: 0; background: var(--panel); color: var(--ink); padding: 3px 10px; cursor: pointer; }
 .seg button + button { border-left: 1px solid var(--line); }
-.seg button.on[data-f=s] { background: color-mix(in srgb, var(--accent) 55%, var(--panel)); color: #fff; }
-.seg button.on[data-f=a] { background: var(--accent); color: #fff; }
+.seg button.on[data-f=s] { background: color-mix(in srgb, var(--accent) 55%, var(--panel)); color: var(--ink); }
+.seg button.on[data-f=a] { background: var(--accent); color: var(--on-accent); }
 .seg button.on[data-f=n] { background: var(--soft); color: var(--muted); font-weight: 600; }
 .seg button[aria-disabled] { color: var(--line); cursor: not-allowed; }
 .needs label.sub { display: inline-flex; gap: 6px; align-items: center; font-size: 12.5px; color: var(--ink); margin-top: 4px; cursor: pointer; }
@@ -181,8 +182,7 @@ details.fold[open] > summary { margin-bottom: 10px; }
 #ide-desc:empty { display: none; }
 </style>
 
-<div class="lang chips" id="lang"><button data-v="en">English</button><button data-v="fr">Français</button></div>
-<h1><span data-l="en">Debugging, profiling, coverage</span><span data-l="fr">Débogage, profilage, couverture</span></h1>
+<h1><span data-l="en">Debugging, profiling, coverage</span><span data-l="fr">Debugging, profiling, coverage</span></h1>
 <p class="lead" data-l="en">Tell your needs: the page picks the fewest tools of the fat images, then gives the
   configuration of your IDE, your AI agent and each environment.</p>
 <p class="lead" data-l="fr">Indiquez vos besoins : la page choisit le moins d'outils possible parmi ceux des images fat,
@@ -252,9 +252,9 @@ const FREQ = [['n', T('Never', 'Jamais')], ['s', T('Sometimes', 'Parfois')], ['a
 const NEEDS = [
   { id: 'step', short: T('step debugging', 'pas à pas'),
     text: T('Step through the code', 'Exécuter le code pas à pas'),
-    hint: T('Breakpoints, variable inspection, call stack.', "Points d'arrêt, inspection des variables, pile d'appels."),
+    hint: T('Breakpoints, variable inspection, call stack.', 'Breakpoints, inspection des variables, call stack.'),
     dev: { def: 's' },
-    na: { ci: T('Nobody drives a debugger in a pipeline', 'Personne ne pilote un débogueur dans un pipeline'),
+    na: { ci: T('Nobody drives a debugger in a pipeline', 'Personne ne pilote un debugger dans un pipeline'),
       live: T('No IDE connects to a live server', 'Aucun IDE ne se connecte à un serveur live') } },
   { id: 'time', short: T('time per function', 'temps par fonction'),
     text: T('Profile the execution time per function', "Profiler le temps d'exécution par fonction"),
@@ -271,8 +271,8 @@ const NEEDS = [
     hint: T('Across the services, request by request.', 'À travers les services, requête par requête.'),
     dev: { def: 'n' }, live: { def: 'n' },
     na: { ci: T('No real traffic to observe', 'Pas de trafic réel à observer') } },
-  { id: 'cov', short: T('coverage', 'couverture'),
-    text: T('Measure the code coverage of the tests', 'Mesurer la couverture de code des tests'),
+  { id: 'cov', short: T('coverage', 'coverage'),
+    text: T('Measure the code coverage of the tests', 'Mesurer le code coverage des tests'),
     hint: T('Lines run by the tests.', 'Lignes exécutées par les tests.'),
     dev: { def: 's' }, ci: { def: 'a' },
     na: { live: T('Tests do not run on live environments', 'Les tests ne tournent pas en live') } },
@@ -308,10 +308,10 @@ function renderNeeds() {
 // Situations: preset answers; the other cells are Never
 const PRESETS = [
   { id: 'standard', name: T('Standard', 'Standard'),
-    desc: T('Usual development, the CI measures the coverage, production runs without tool.', 'Développement classique, la CI mesure la couverture, la production tourne sans outil.'),
+    desc: T('Usual development, the CI measures the coverage, production runs without tool.', 'Développement classique, la CI mesure le coverage, la production tourne sans outil.'),
     freq: { 'step.dev': 's', 'cov.dev': 's', 'cov.ci': 'a' } },
   { id: 'power', name: T('Power user', 'Power user'), branch: true,
-    desc: T('A custom CI tracks the coverage and the memory between branches; traces in production.', 'Une CI sur mesure suit la couverture et la mémoire entre les branches ; traces en production.'),
+    desc: T('A custom CI tracks the coverage and the memory between branches; traces in production.', 'Une CI sur mesure suit le coverage et la mémoire entre les branches ; traces en production.'),
     freq: { 'step.dev': 's', 'time.dev': 's', 'mem.dev': 's', 'cov.dev': 's', 'cov.ci': 'a', 'mem.ci': 'a', 'traces.live': 'a' } },
   { id: 'panic', name: T('Panic room', 'Panic room'),
     desc: T('Production has problems: observe them live, reproduce them locally.', 'La production a des problèmes : on les observe en live, on les reproduit en local.'),
@@ -342,9 +342,9 @@ const CAN = {
   OpenTelemetry: { traces: 3, envs: ['dev', 'live'] },
 };
 const PROS = {
-  Xdebug: [T('The only step debugger; also coverage of the branches', 'Le seul débogueur pas à pas ; couvre aussi les branches'),
+  Xdebug: [T('The only step debugger; also coverage of the branches', 'Le seul debugger pas à pas ; mesure aussi le coverage des branches'),
     T('Slows every request while loaded; distorted profiles', 'Ralentit chaque requête tant qu\'il est chargé ; profils faussés')],
-  PCOV: [T('Coverage several times faster', 'Couverture plusieurs fois plus rapide'), T('Lines only, no branches', 'Lignes seulement, pas les branches')],
+  PCOV: [T('Coverage several times faster', 'Coverage plusieurs fois plus rapide'), T('Lines only, no branches', 'Lignes seulement, pas les branches')],
   Excimer: [T('Negligible overhead, usable in production', 'Surcoût négligeable, utilisable en production'), T('Sampling: approximate, no memory', 'Échantillonnage : approximatif, sans la mémoire')],
   XHProf: [T('Exact call counts and memory, text summary', "Nombre d'appels et mémoire exacts, résumé texte"), T('Slows the recorded requests', 'Ralentit les requêtes enregistrées')],
   SPX: [T('Web UI: flame graph, timeline, metrics', 'Interface web : flame graph, timeline, métriques'), T('Development only: its UI must not be exposed', "Développement seulement : son interface ne doit pas être exposée")],
@@ -353,7 +353,7 @@ const PROS = {
 };
 // How an AI agent uses a tool for a need, in development
 const AI_USE = {
-  step: T('drives the debugging sessions through the MCP server of the IDE', "pilote les sessions de débogage via le serveur MCP de l'IDE"),
+  step: T('drives the debugging sessions through the MCP server of the IDE', "pilote les sessions de debugging via le serveur MCP de l'IDE"),
   cov: T('runs phpunit --coverage-text and reads the result', 'lance phpunit --coverage-text et lit le résultat'),
   prof: T('runs php-profile, then reads var/profiles/*.summary.txt', 'lance php-profile, puis lit var/profiles/*.summary.txt'),
   SPX: T('reads the flat profile printed by php-profile', 'lit le profil à plat affiché par php-profile'),
@@ -417,18 +417,18 @@ function why(o, env) {
   const c = o.covers;
   if (o.tool === 'Xdebug') {
     if (c.includes('step')) return o.level === 'a' && f('step', env) === 'a'
-      ? T('Always loaded; a session starts on a trigger.', 'Toujours chargé ; une session démarre sur déclencheur.')
+      ? T('Always loaded; a session starts on a trigger.', 'Toujours chargé ; une session démarre sur trigger.')
       : T('Off by default: start the container with XDEBUG=1 when you need it.', 'Désactivé par défaut : démarrez le conteneur avec XDEBUG=1 quand vous en avez besoin.');
     return T('Loaded for one run, in the mode of the need (coverage, profile).', "Chargé le temps d'une exécution, dans le mode du besoin (coverage, profile).");
   }
   if (o.tool === 'PCOV') return env === 'ci' ? T('Enabled in the job of the tests.', 'Activé dans le job des tests.') : T('Enabled for one PHPUnit run.', "Activé le temps d'une exécution de PHPUnit.");
   if (o.tool === 'Excimer') return o.level === 'a' && env === 'live'
-    ? T('Continuous profiling: samples a small share of the requests.', 'Profilage continu : échantillonne une petite part des requêtes.')
-    : T('Idle until a request or a command carries the profiling trigger.', "Inactif tant qu'une requête ou une commande ne porte pas le déclencheur de profilage.");
+    ? T('Continuous profiling: samples a small share of the requests.', 'Profiling continu : échantillonne une petite part des requêtes.')
+    : T('Idle until a request or a command carries the profiling trigger.', "Inactif tant qu'une requête ou une commande ne porte pas le trigger de profiling.");
   if (o.tool === 'XHProf') return env === 'ci' ? T('Profiles a benchmark command and compares it with the main branch.', 'Profile une commande de benchmark et la compare avec la branche principale.')
-    : env === 'live' ? T('Idle until a request carries the secret trigger.', "Inactif tant qu'une requête ne porte pas le déclencheur secret.")
-    : T('Idle until a request or a command carries the profiling trigger.', "Inactif tant qu'une requête ou une commande ne porte pas le déclencheur de profilage.");
-  if (o.tool === 'SPX') return T('Profiles from its web UI, or on a trigger.', 'Profile depuis son interface web, ou sur déclencheur.');
+    : env === 'live' ? T('Idle until a request carries the secret trigger.', "Inactif tant qu'une requête ne porte pas le trigger secret.")
+    : T('Idle until a request or a command carries the profiling trigger.', "Inactif tant qu'une requête ou une commande ne porte pas le trigger de profiling.");
+  if (o.tool === 'SPX') return T('Profiles from its web UI, or on a trigger.', 'Profile depuis son interface web, ou sur trigger.');
   if (o.tool === 'Blackfire') return T('Probe in the container, agent next to it.', 'Sonde dans le conteneur, agent à côté.');
   return env === 'live' ? T('Sends the traces to your observability stack.', "Envoie les traces à votre outil d'observabilité.") : T('Sends the traces to a local Jaeger.', 'Envoie les traces à un Jaeger local.');
 }
@@ -441,7 +441,7 @@ function warn(o, env, all) {
       : T(`Distorts the profiles of ${prof.tool}: answer Sometimes for step debugging.`, `Fausse les profils de ${prof.tool} : répondez Parfois pour le pas à pas.`)];
   }
   if (o.tool === 'Xdebug' && (o.covers.includes('time') || o.covers.includes('mem')))
-    return ['warn', T('Its profiles are the least accurate: prefer a profiler below.', 'Ses profils sont les moins fidèles : préférez un profileur ci-dessous.')];
+    return ['warn', T('Its profiles are the least accurate: prefer a profiler below.', 'Ses profils sont les moins fidèles : préférez un profiler ci-dessous.')];
   return null;
 }
 
@@ -547,7 +547,7 @@ const chips = (k) => `<div class="chips" data-ctx="${k}">` +
   values(k).map(([v, l]) => `<button data-v="${v}" class="${ctx[k] === v ? 'on' : ''}">${esc(L(l))}</button>`).join('') + '</div>';
 const cleanDir = (v) => String(v || '').trim().replace(/^\.\/+/, '').replace(/\/+$/, '').replace(/[^\w./-]/g, '') || '.';
 
-const IMAGE = (variant) => 'thecodingmachine/php:8.4-v5-' + variant;
+const IMAGE = (variant) => 'thecodingmachine/php:8.6-v5-' + variant;
 const web = () => ctx.variant !== 'cli';
 const sub = () => (ctx.dir === '.' ? '' : '/' + ctx.dir);
 const hostDir = () => (ctx.dir === '.' ? '.' : './' + ctx.dir);
@@ -573,17 +573,17 @@ function renderMachine() {
       `<input class="textin" data-ctx-in="dir" value="${esc(ctx.dir)}" placeholder="., app, src/api…" spellcheck="false">`) +
     box(T('IDE', 'IDE'), chips('ide'), null, true) +
     box(T('AI agent', 'Agent IA'), chips('agent'), null, true);
-  const d = hostDir(), rows = [[d, '⇄', '/var/www/html', T('the same mapping in the IDE, for the breakpoints', "la même association dans l'IDE, pour les points d'arrêt")]];
+  const d = hostDir(), rows = [[d, '⇄', '/var/www/html', T('the same mapping in the IDE, for the breakpoints', "le même mapping dans l'IDE, pour les breakpoints")]];
   const w = Math.max(...rows.map(r => r[0].length)) + 2;
   $('machine-notes').innerHTML = `<div class="mapping">${rows.map(([l, s, r, t]) => esc(l.padEnd(w)) + s + '  ' + esc(r.padEnd(24)) + c(t, '')).join('\n')}</div>`;
 }
 
 // ---------------------------------------------------------------- 4. Your IDE
 const IDE_DESC = {
-  phpstorm: T('The settings are stored in <code>.idea/</code>: commit it to share them.', 'Les réglages sont rangés dans <code>.idea/</code> : versionnez-le pour les partager.'),
+  phpstorm: T('The settings are stored in <code>.idea/</code>: commit it to share them.', 'Les paramètres sont rangés dans <code>.idea/</code> : versionnez-le pour les partager.'),
   vscode: T('With the <i>PHP Debug</i> extension.', "Avec l'extension <i>PHP Debug</i>."),
   devcontainer: T('VS Code reopens the project inside the <code>app</code> container: no path mapping, Xdebug connects to <code>127.0.0.1</code>.',
-    "VS Code rouvre le projet dans le conteneur <code>app</code> : pas d'association de chemins, Xdebug se connecte à <code>127.0.0.1</code>."),
+    "VS Code rouvre le projet dans le conteneur <code>app</code> : pas de path mapping, Xdebug se connecte à <code>127.0.0.1</code>."),
   other: T('Any IDE that speaks DBGp.', 'Tout IDE qui parle DBGp.'),
 };
 const PS_SERVER_ID = '3c5e2f0a-6b1d-4e8a-9f27-0d4b8a1c7e55', PS_INTERP_ID = '9a7d4c1e-2f3b-4a5c-8d6e-1b0f3e2a4c77';
@@ -598,7 +598,7 @@ function phpstormFiles() {
     `      <server host="localhost" id="${PS_SERVER_ID}" name="app" use_path_mappings="true">`, '        <path_mappings>',
     `          <mapping local-root="$PROJECT_DIR$${sub()}" remote-root="/var/www/html" />`, '        </path_mappings>', '      </server>', '    </servers>', '  </component>');
   if (cov) l.push('  ' + cx(T('Tests and coverage: PHP of the running app service; DOCKER_ACCOUNT_NAME is the name of your Docker connection in Settings › Build, Execution, Deployment › Docker',
-    "Tests et couverture : le PHP du service app démarré ; DOCKER_ACCOUNT_NAME est le nom de votre connexion Docker dans Settings › Build, Execution, Deployment › Docker")),
+    "Tests et coverage : le PHP du service app démarré ; DOCKER_ACCOUNT_NAME est le nom de votre connexion Docker dans Settings › Build, Execution, Deployment › Docker")),
     '  <component name="PhpInterpreters">', '    <interpreters>',
     `      <interpreter id="${PS_INTERP_ID}" name="app" home="docker-compose://DATA" debugger_id="php.debugger.XDebug">`,
     '        <remote_data INTERPRETER_PATH="php" HELPERS_PATH="/opt/.phpstorm_helpers" VALID="true" RUN_AS_ROOT_VIA_SUDO="false" DOCKER_ACCOUNT_NAME="Docker" DOCKER_COMPOSE_SERVICE_NAME="app" DOCKER_REMOTE_PROJECT_PATH="/opt/project">',
@@ -609,7 +609,7 @@ function phpstormFiles() {
   if (!x && !cov) return out;
   l.push('</project>');
   out.push(block('.idea/php.xml', T('add these components', 'ajoutez ces composants'), code(l)));
-  if (cov) out.push(block('.run/Tests.run.xml', T('Run › Tests, with coverage', 'Run › Tests, avec couverture'), code([
+  if (cov) out.push(block('.run/Tests.run.xml', T('Run › Tests, with coverage', 'Run › Tests, avec coverage'), code([
     '<component name="ProjectRunConfigurationManager">',
     '  <configuration default="false" name="Tests" type="PHPUnitRunConfigurationType" factoryName="PHPUnit">',
     '    <CommandLine>', '      <envs>',
@@ -634,8 +634,8 @@ function vscodeFiles(inside) {
     ...(inside ? [] : ['    ' + c(T('Where your code is in the container', 'Où est votre code dans le conteneur'), '// '),
       `    "pathMappings": { "/var/www/html": "\${workspaceFolder}${sub()}" }`]),
     '  }]', '}'])));
-  if (!inside && cov) out.push(block('.vscode/settings.json', T('coverage in the editor', "couverture dans l'éditeur"), code([
-    '{', '  ' + c(T('The coverage report names the files as the container sees them', 'Le rapport de couverture nomme les fichiers comme le conteneur les voit'), '// '),
+  if (!inside && cov) out.push(block('.vscode/settings.json', T('coverage in the editor', "coverage dans l'éditeur"), code([
+    '{', '  ' + c(T('The coverage report names the files as the container sees them', 'Le rapport de coverage nomme les fichiers comme le conteneur les voit'), '// '),
     `  "coverage-gutters.remotePathResolve": ["/var/www/html", "${ctx.dir === '.' ? '.' : ctx.dir}"]`, '}'])));
   return out;
 }
@@ -655,7 +655,7 @@ function renderIde() {
       !ui && T('PhpStorm closed, add the components above to <code>.idea/php.xml</code>: create the file if it is missing, otherwise replace the components of the same name. Copy <code>.run/Tests.run.xml</code> as is.',
         'PhpStorm fermé, ajoutez les composants ci-dessus à <code>.idea/php.xml</code> : créez le fichier s\'il manque, sinon remplacez les composants de même nom. Copiez <code>.run/Tests.run.xml</code> tel quel.'),
       ui && x && T(`<i>Settings › PHP › Servers</i>, <i>+</i>: name <code>app</code> (the <code>serverName</code> of <code>PHP_IDE_CONFIG</code>), host <code>localhost</code>, port <code>80</code>, debugger Xdebug. Check <i>Use path mappings</i> and, in front of <code>${d}</code>, type <code>/var/www/html</code>.`,
-        `<i>Settings › PHP › Servers</i>, <i>+</i> : nom <code>app</code> (le <code>serverName</code> de <code>PHP_IDE_CONFIG</code>), hôte <code>localhost</code>, port <code>80</code>, débogueur Xdebug. Cochez <i>Use path mappings</i> et, en face de <code>${d}</code>, saisissez <code>/var/www/html</code>.`),
+        `<i>Settings › PHP › Servers</i>, <i>+</i> : nom <code>app</code> (le <code>serverName</code> de <code>PHP_IDE_CONFIG</code>), hôte <code>localhost</code>, port <code>80</code>, debugger Xdebug. Cochez <i>Use path mappings</i> et, en face de <code>${d}</code>, saisissez <code>/var/www/html</code>.`),
       ui && cov && T('<i>Settings › PHP</i>, <i>CLI Interpreter › …</i>, <i>+ › From Docker, Vagrant, VM, WSL, Remote…</i>: <i>Docker Compose</i>, file <code>compose.yaml</code>, service <code>app</code>. Then <i>Lifecycle</i>: <i>Connect to existing container</i>. Name it <code>app</code>.',
         '<i>Settings › PHP</i>, <i>CLI Interpreter › …</i>, <i>+ › From Docker, Vagrant, VM, WSL, Remote…</i> : <i>Docker Compose</i>, fichier <code>compose.yaml</code>, service <code>app</code>. Puis <i>Lifecycle</i> : <i>Connect to existing container</i>. Nommez-le <code>app</code>.'),
       ui && cov && T('<i>Settings › PHP › Test Frameworks</i>, <i>+ › PHPUnit by Remote Interpreter</i>: <code>app</code>, autoloader <code>/var/www/html/vendor/autoload.php</code>.',
@@ -664,7 +664,7 @@ function renderIde() {
         `<i>Run › Edit Configurations</i>, <i>+ › PHPUnit</i>, nommée <code>Tests</code> : <i>Defined in the configuration file</i>, et dans les variables d'environnement <code>${covEnv(cov).map(([k, v]) => k + '=' + v).join(';')}</code>.`),
       fw,
       cov && !ui && T('<i>Settings › PHP</i>: choose the CLI interpreter <code>app</code> (a setting of each developer).',
-        '<i>Settings › PHP</i> : choisissez l\'interpréteur CLI <code>app</code> (un réglage propre à chaque développeur).')]));
+        '<i>Settings › PHP</i> : choisissez l\'interpréteur CLI <code>app</code> (un paramètre propre à chaque développeur).')]));
   } else if (ctx.ide === 'vscode' || ctx.ide === 'devcontainer') {
     const inside = ctx.ide === 'devcontainer';
     if (!ui) files.push(...vscodeFiles(inside));
@@ -678,7 +678,7 @@ function renderIde() {
         `Vue Extensions : installez ${[x && '<i>PHP Debug</i> (Xdebug)', cov && '<i>Coverage Gutters</i>'].filter(Boolean).join(' et ')}${inside ? ', puis clic droit › <i>Add to devcontainer.json</i>' : ''}.`),
       ui && x && (inside ? T('<i>Run and Debug › create a launch.json file › PHP</i>: keep <i>Listen for Xdebug</i>.', '<i>Run and Debug › create a launch.json file › PHP</i> : gardez <i>Listen for Xdebug</i>.')
         : T(`<i>Run and Debug › create a launch.json file › PHP</i>. VS Code has no menu for the path mappings: in <i>Listen for Xdebug</i>, add <code>"pathMappings": { "/var/www/html": "\${workspaceFolder}${sub()}" }</code>.`,
-          `<i>Run and Debug › create a launch.json file › PHP</i>. VS Code n'a pas de menu pour l'association des chemins : dans <i>Listen for Xdebug</i>, ajoutez <code>"pathMappings": { "/var/www/html": "\${workspaceFolder}${sub()}" }</code>.`)),
+          `<i>Run and Debug › create a launch.json file › PHP</i>. VS Code n'a pas de menu pour le path mapping : dans <i>Listen for Xdebug</i>, ajoutez <code>"pathMappings": { "/var/www/html": "\${workspaceFolder}${sub()}" }</code>.`)),
       ui && cov && !inside && T(`<i>Settings › Extensions › Coverage Gutters › Remote Path Resolve</i>: <code>["/var/www/html", "${ctx.dir}"]</code>.`, `<i>Settings › Extensions › Coverage Gutters › Remote Path Resolve</i> : <code>["/var/www/html", "${ctx.dir}"]</code>.`),
       fw]));
   } else if (x) {
@@ -694,7 +694,7 @@ const PROMPTS = {
   step: T('Set a breakpoint in CartController::add, load /cart/add and tell me the value of $cart.', 'Pose un point d\'arrêt dans CartController::add, charge /cart/add et donne-moi la valeur de $cart.'),
   time: T('/checkout is slow: profile it and give me the three most expensive functions, with a lead for each.', '/checkout est lente : profile-la et donne-moi les trois fonctions les plus coûteuses, avec une piste pour chacune.'),
   mem: T('Compare the memory and the call counts of app:import before and after your change.', 'Compare la mémoire et le nombre d\'appels de app:import avant et après ta modification.'),
-  cov: T('Measure the coverage of src/Cart and write the tests of the lines that are not covered.', 'Mesure la couverture de src/Cart et écris les tests des lignes non couvertes.'),
+  cov: T('Measure the coverage of src/Cart and write the tests of the lines that are not covered.', 'Mesure le coverage de src/Cart et écris les tests des lignes non couvertes.'),
   traces: T('Find the slowest SQL query of /checkout in the traces.', 'Trouve la requête SQL la plus lente de /checkout dans les traces.'),
 };
 function renderAgent() {
@@ -707,7 +707,7 @@ function renderAgent() {
     if (ctx.agent === 'other') out.push(block('AGENTS.md', T('section to add', 'section à ajouter'), esc(agentText(false))));
     out.push(howBox(T(`Set up ${AGENT_NAME()}`, `Préparer ${AGENT_NAME()}`), [
       ctx.agent === 'other' ? T('Add this section to <code>AGENTS.md</code> at the root of the repository: most agents read it (Cursor, Copilot, Gemini…).', 'Ajoutez cette section à <code>AGENTS.md</code> à la racine du dépôt : la plupart des agents le lisent (Cursor, Copilot, Gemini…).')
-        : T(`Copy the skill to the path above: ${AGENT_NAME()} loads it when you ask to debug, profile or measure the coverage.`, `Copiez le skill au chemin ci-dessus : ${AGENT_NAME()} le charge quand vous demandez de déboguer, profiler ou mesurer la couverture.`),
+        : T(`Copy the skill to the path above: ${AGENT_NAME()} loads it when you ask to debug, profile or measure the coverage.`, `Copiez le skill au chemin ci-dessus : ${AGENT_NAME()} le charge quand vous demandez de debugger, profiler ou mesurer le coverage.`),
       mcp && (ctx.agent === 'claude'
         ? T('Step debugging: in PhpStorm, <i>Settings › Tools › MCP Server</i>, enable it, then <i>Auto-Configure</i> for Claude Code. The agent then sets breakpoints and reads the variables.', 'Pas à pas : dans PhpStorm, <i>Settings › Tools › MCP Server</i>, activez-le, puis <i>Auto-Configure</i> pour Claude Code. L\'agent pose alors des points d\'arrêt et lit les variables.')
         : T('Step debugging: in PhpStorm, <i>Settings › Tools › MCP Server</i>, enable it and copy its configuration into your agent. The agent then sets breakpoints and reads the variables.', 'Pas à pas : dans PhpStorm, <i>Settings › Tools › MCP Server</i>, activez-le et copiez sa configuration dans votre agent. L\'agent pose alors des points d\'arrêt et lit les variables.')),
@@ -723,7 +723,7 @@ function devCompose() {
   const env = [], vol = [`      - ${hostDir()}:/var/www/html`], extra = [];
   const x = toolFor('dev', 'step');
   if (x) {
-    if (x.level === 's') env.push(c(T('Step debugging: XDEBUG=1 docker compose up -d to debug, docker compose up -d to stop', 'Pas à pas : XDEBUG=1 docker compose up -d pour déboguer, docker compose up -d pour arrêter')), 'PHP_EXTENSION_XDEBUG: ${XDEBUG:-0}');
+    if (x.level === 's') env.push(c(T('Step debugging: XDEBUG=1 docker compose up -d to debug, docker compose up -d to stop', 'Pas à pas : XDEBUG=1 docker compose up -d pour debugger, docker compose up -d pour arrêter')), 'PHP_EXTENSION_XDEBUG: ${XDEBUG:-0}');
     else env.push(c(T('Step debugging, always loaded: set 0 before measuring performance', 'Pas à pas, toujours chargé : mettez 0 avant de mesurer les performances')), 'PHP_EXTENSION_XDEBUG: 1');
     if (ctx.ide === 'phpstorm') env.push(c(T('PhpStorm: the server app of Settings › PHP › Servers', 'PhpStorm : le serveur app de Settings › PHP › Servers')), 'PHP_IDE_CONFIG: serverName=app');
     if (ctx.ide === 'devcontainer') env.push(c(T('The IDE runs in the container', "L'IDE tourne dans le conteneur")), 'XDEBUG_CLIENT_HOST: 127.0.0.1');
@@ -731,11 +731,11 @@ function devCompose() {
   const p = profilerOf('dev');
   if (p) {
     if (p.tool === 'Blackfire') {
-      if (p.level === 's') env.push(c(T('Profiling: BLACKFIRE=1 docker compose up -d, never with XDEBUG=1', 'Profilage : BLACKFIRE=1 docker compose up -d, jamais avec XDEBUG=1')), 'PHP_EXTENSION_BLACKFIRE: ${BLACKFIRE:-0}');
-      else env.push(c(T('Profiling with Blackfire', 'Profilage avec Blackfire')), 'PHP_EXTENSION_BLACKFIRE: 1');
+      if (p.level === 's') env.push(c(T('Profiling: BLACKFIRE=1 docker compose up -d, never with XDEBUG=1', 'Profiling : BLACKFIRE=1 docker compose up -d, jamais avec XDEBUG=1')), 'PHP_EXTENSION_BLACKFIRE: ${BLACKFIRE:-0}');
+      else env.push(c(T('Profiling with Blackfire', 'Profiling avec Blackfire')), 'PHP_EXTENSION_BLACKFIRE: 1');
       extra.push('  blackfire:', '    image: blackfire/blackfire:2', '    environment:', '      ' + c(T('From the environment of your machine', 'Depuis l\'environnement de votre machine')), '      - BLACKFIRE_SERVER_ID', '      - BLACKFIRE_SERVER_TOKEN');
     } else {
-      env.push(c(T(`Profiling with ${p.tool}: only the requests and commands carrying the trigger`, `Profilage avec ${p.tool} : seulement les requêtes et commandes qui portent le déclencheur`)), `PHP_PROFILER: ${p.tool.toLowerCase()}`);
+      env.push(c(T(`Profiling with ${p.tool}: only the requests and commands carrying the trigger`, `Profiling avec ${p.tool} : seulement les requêtes et commandes qui portent le trigger`)), `PHP_PROFILER: ${p.tool.toLowerCase()}`);
       if (p.level === 'a' && p.tool !== 'SPX') env.push(c(T('Profile everything: remove to profile on demand only', 'Tout profiler : supprimez pour profiler à la demande seulement')), 'PHP_PROFILER_TRIGGER: always');
       if (p.tool === 'SPX') env.push(c(T('Key of the web UI: http://localhost/?SPX_KEY=dev&SPX_UI_URI=/', "Clé de l'interface web : http://localhost/?SPX_KEY=dev&SPX_UI_URI=/")), 'PHP_PROFILER_SPX_KEY: dev');
       if (p.tool !== 'SPX') vol.push('      ' + c(T('Profiles readable from your machine and your agent', 'Profils lisibles depuis votre machine et votre agent')), `      - ${hostDir()}/var/profiles:/tmp/php-profiles`);
@@ -750,7 +750,7 @@ function devCompose() {
   }
   const cov = toolFor('dev', 'cov');
   let y = 'services:\n  app:\n    image: ' + IMAGE(ctx.variant) + '\n';
-  if (cov) y += '    ' + c(T(`Coverage, in a throwaway container: docker compose run --rm ${covFlags(cov)} app vendor/bin/phpunit --coverage-text`, `Couverture, dans un conteneur jetable : docker compose run --rm ${covFlags(cov)} app vendor/bin/phpunit --coverage-text`)) + '\n';
+  if (cov) y += '    ' + c(T(`Coverage, in a throwaway container: docker compose run --rm ${covFlags(cov)} app vendor/bin/phpunit --coverage-text`, `Coverage, dans un conteneur jetable : docker compose run --rm ${covFlags(cov)} app vendor/bin/phpunit --coverage-text`)) + '\n';
   if (web()) y += '    ports:\n      - "80:80"\n';
   if (env.length) y += '    environment:\n' + env.map(l => '      ' + l).join('\n') + '\n';
   y += '    volumes:\n' + vol.join('\n') + '\n';
@@ -844,7 +844,7 @@ function ciFile() {
     if (cov) {
       y += '  tests:\n    runs-on: ubuntu-latest\n' + wd + '    container:\n      image: ' + img + '\n      env:\n' + covEnv.map(l => '        ' + l).join('\n') +
         '\n    steps:\n      - uses: actions/checkout@v4\n      - run: composer install\n      - run: ' + covCmd + '\n' +
-        '      ' + c(T('Track the coverage between branches: send coverage.xml to Codecov or Coveralls', 'Suivre la couverture entre les branches : envoyez coverage.xml à Codecov ou Coveralls')) + '\n' +
+        '      ' + c(T('Track the coverage between branches: send coverage.xml to Codecov or Coveralls', 'Suivre le coverage entre les branches : envoyez coverage.xml à Codecov ou Coveralls')) + '\n' +
         '      - uses: actions/upload-artifact@v4\n        with:\n          name: coverage\n          path: ' + P + 'coverage.xml\n';
     }
     if (mem) {
@@ -860,7 +860,7 @@ function ciFile() {
     if (cov) {
       y += 'tests:\n  image: ' + img + '\n  variables:\n' + covEnv.map(l => '    ' + l).join('\n') +
         '\n  script:\n' + (P ? '    - cd ' + ctx.dir + '\n' : '') + '    - composer install\n    - ' + covCmd.replace('--coverage-clover coverage.xml', '--coverage-text --colors=never --coverage-cobertura coverage.xml') + '\n' +
-        '  ' + c(T('Shows the coverage in the merge requests, and its evolution between branches', "Affiche la couverture dans les merge requests, et son évolution entre les branches")) + '\n' +
+        '  ' + c(T('Shows the coverage in the merge requests, and its evolution between branches', "Affiche le coverage dans les merge requests, et son évolution entre les branches")) + '\n' +
         "  coverage: '/^\\s*Lines:\\s*\\d+.\\d+\\%/'\n  artifacts:\n    reports:\n      coverage_report:\n        coverage_format: cobertura\n        path: " + P + "coverage.xml\n";
     }
     if (mem) {
@@ -875,22 +875,22 @@ function ciFile() {
 function prodDockerfile() {
   const p = plans.live;
   let y = 'FROM ' + IMAGE(ctx.variant === 'cli' ? 'apache' : ctx.variant) + '\n\n';
-  if (!p.length) y += c(T('No debugging or profiling tool: nothing loaded, nothing slowed down', 'Aucun outil de débogage ni de profilage : rien de chargé, rien de ralenti')) + '\n';
+  if (!p.length) y += c(T('No debugging or profiling tool: nothing loaded, nothing slowed down', 'Aucun outil de debugging ni de profiling : rien de chargé, rien de ralenti')) + '\n';
   const prof = profilerOf('live');
   const second = p.filter(o => o !== prof && (o.covers.includes('time') || o.covers.includes('mem')))[0];
   if (prof && prof.tool === 'Blackfire') {
     y += c(T('Blackfire probe; the agent runs next to the application', "Sonde Blackfire ; l'agent tourne à côté de l'application")) + '\nENV PHP_EXTENSION_BLACKFIRE=1\n';
     y += c(T('BLACKFIRE_AGENT: host name of the agent, at runtime', "BLACKFIRE_AGENT : nom d'hôte de l'agent, à l'exécution")) + '\n\n';
   } else if (prof) {
-    y += c(T(`Profiling with ${prof.tool}`, `Profilage avec ${prof.tool}`)) + `\nENV PHP_PROFILER=${prof.tool.toLowerCase()}\n`;
+    y += c(T(`Profiling with ${prof.tool}`, `Profiling avec ${prof.tool}`)) + `\nENV PHP_PROFILER=${prof.tool.toLowerCase()}\n`;
     if (prof.level === 'a') {
-      y += c(T('Continuous profiling: 1% of the requests; raise it during an investigation', "Profilage continu : 1 % des requêtes ; augmentez-le le temps d'une enquête")) + '\nENV PHP_PROFILER_TRIGGER=sample\nENV PHP_PROFILER_SAMPLE_RATE=0.01\n';
+      y += c(T('Continuous profiling: 1% of the requests; raise it during an investigation', "Profiling continu : 1 % des requêtes ; augmentez-le le temps d'une enquête")) + '\nENV PHP_PROFILER_TRIGGER=sample\nENV PHP_PROFILER_SAMPLE_RATE=0.01\n';
     } else {
-      y += c(T('Only the requests carrying the secret trigger; the secret is set at runtime, never in the image', "Seulement les requêtes qui portent le déclencheur secret ; le secret est fourni à l'exécution, jamais dans l'image")) + '\n' +
+      y += c(T('Only the requests carrying the secret trigger; the secret is set at runtime, never in the image', "Seulement les requêtes qui portent le trigger secret ; le secret est fourni à l'exécution, jamais dans l'image")) + '\n' +
         c(T('PHP_PROFILER_TRIGGER_VALUE=<secret>', 'PHP_PROFILER_TRIGGER_VALUE=<secret>')) + '\n';
     }
     if (second) y += c(T(`Memory and calls: during an investigation, redeploy with PHP_PROFILER=${second.tool.toLowerCase()}`, `Mémoire et appels : le temps d'une enquête, redéployez avec PHP_PROFILER=${second.tool.toLowerCase()}`)) + '\n';
-    y += c(T('Where the profiles go: mount a volume on /tmp/php-profiles, or set PHP_PROFILER_OUTPUT_DIR', 'Où vont les profils : montez un volume sur /tmp/php-profiles, ou réglez PHP_PROFILER_OUTPUT_DIR')) + '\n\n';
+    y += c(T('Where the profiles go: mount a volume on /tmp/php-profiles, or set PHP_PROFILER_OUTPUT_DIR', 'Où vont les profils : montez un volume sur /tmp/php-profiles, ou définissez PHP_PROFILER_OUTPUT_DIR')) + '\n\n';
   }
   const o = toolFor('live', 'traces');
   if (o) {
@@ -905,11 +905,11 @@ function prodDockerfile() {
 function agentText(skill) {
   const l = [];
   if (skill) l.push('---', 'name: php-debugging', 'description: ' + L(T('Debug, profile or measure the test coverage of this PHP application, which runs in the app service of compose.yaml. Use it when a page or a command is slow, memory grows, a bug needs step debugging, or the coverage is asked.',
-    "Déboguer, profiler ou mesurer la couverture des tests de cette application PHP, qui tourne dans le service app de compose.yaml. À utiliser quand une page ou une commande est lente, que la mémoire grossit, qu'un bug demande du pas à pas, ou que la couverture est demandée.")), '---', '');
-  l.push(skill ? '# ' + L(T('Debugging and profiling', 'Débogage et profilage')) : '## ' + L(T('Debugging and profiling', 'Débogage et profilage')), '');
+    "Debugger, profiler ou mesurer le coverage des tests de cette application PHP, qui tourne dans le service app de compose.yaml. À utiliser quand une page ou une commande est lente, que la mémoire grossit, qu'un bug demande du pas à pas, ou que le coverage est demandé.")), '---', '');
+  l.push(skill ? '# ' + L(T('Debugging and profiling', 'Debugging et profiling')) : '## ' + L(T('Debugging and profiling', 'Debugging et profiling')), '');
   const p = profilerOf('dev');
   if (p && ['Excimer', 'XHProf', 'Xdebug'].includes(p.tool)) {
-    l.push(L(T(`Profiler: ${p.tool}.`, `Profileur : ${p.tool}.`)),
+    l.push(L(T(`Profiler: ${p.tool}.`, `Profiler : ${p.tool}.`)),
       '- ' + L(T('Profile a page: `curl -H "X-PHP-Profile: 1" http://localhost/<path>`', 'Profiler une page : `curl -H "X-PHP-Profile: 1" http://localhost/<chemin>`')),
       '- ' + L(T('Profile a command: `docker compose exec app php-profile <command>`', 'Profiler une commande : `docker compose exec app php-profile <commande>`')),
       '- ' + L(T('Read `' + prefix() + 'var/profiles/<profile>.summary.txt` first; grep the `.collapsed` file of the same profile for the full call stacks.', 'Lire d\'abord `' + prefix() + 'var/profiles/<profil>.summary.txt` ; chercher dans le fichier `.collapsed` du même profil pour les piles d\'appels complètes.')), '');
@@ -917,12 +917,12 @@ function agentText(skill) {
   if (p && p.tool === 'SPX') l.push('- ' + L(T('Profile a command: `docker compose exec app php-profile <command>` prints the flat profile of SPX.', 'Profiler une commande : `docker compose exec app php-profile <commande>` affiche le profil à plat de SPX.')), '');
   if (p && p.tool === 'Blackfire') l.push('- ' + L(T('Profile a command: `docker compose exec app blackfire run php <command>`', 'Profiler une commande : `docker compose exec app blackfire run php <commande>`')), '');
   const cov = toolFor('dev', 'cov');
-  if (cov) l.push('- ' + L(T('Coverage', 'Couverture')) + ': `docker compose run --rm ' + (cov.tool === 'PCOV' ? '-e PHP_EXTENSION_PCOV=1' : '-e PHP_EXTENSION_XDEBUG=1 -e XDEBUG_MODE=coverage') + ' app vendor/bin/phpunit --coverage-text`');
+  if (cov) l.push('- ' + L(T('Coverage', 'Coverage')) + ': `docker compose run --rm ' + (cov.tool === 'PCOV' ? '-e PHP_EXTENSION_PCOV=1' : '-e PHP_EXTENSION_XDEBUG=1 -e XDEBUG_MODE=coverage') + ' app vendor/bin/phpunit --coverage-text`');
   if (toolFor('dev', 'traces')) l.push('- ' + L(T('Traces: `curl "http://localhost:16686/api/traces?service=app&limit=20"`', 'Traces : `curl "http://localhost:16686/api/traces?service=app&limit=20"`')));
   if (toolFor('dev', 'step')) l.push('- ' + L(ctx.ide === 'phpstorm'
     ? T('Step debugging: use the Xdebug tools of the PhpStorm MCP server; a session starts with `XDEBUG_TRIGGER=1` (cookie, or `-e XDEBUG_TRIGGER=1` on `docker compose exec`). Ask the user to start listening in PhpStorm first.',
       "Pas à pas : utiliser les outils Xdebug du serveur MCP de PhpStorm ; une session démarre avec `XDEBUG_TRIGGER=1` (cookie, ou `-e XDEBUG_TRIGGER=1` sur `docker compose exec`). Demander d'abord à l'utilisateur de lancer l'écoute dans PhpStorm.")
-    : T('Step debugging: ask the user to start listening in the IDE, then trigger the session with `XDEBUG_TRIGGER=1`.', "Pas à pas : demander à l'utilisateur de lancer l'écoute dans l'IDE, puis déclencher la session avec `XDEBUG_TRIGGER=1`.")));
+    : T('Step debugging: ask the user to start listening in the IDE, then trigger the session with `XDEBUG_TRIGGER=1`.', "Pas à pas : demander à l'utilisateur de lancer l'écoute dans l'IDE, puis lancer la session avec `XDEBUG_TRIGGER=1`.")));
   return l.join('\n') + '\n';
 }
 
@@ -948,8 +948,8 @@ function renderUsage() {
   if (x && x.level === 's') dev.push([T('Start with Xdebug', 'Démarrer avec Xdebug'), inside
     ? L(T('# in .env, then Dev Containers: Rebuild Container', '# dans .env, puis Dev Containers: Rebuild Container')) + '\nXDEBUG=1' : 'XDEBUG=1 docker compose up -d']);
   if (x) {
-    if (web()) dev.push([T('Debug a page', 'Déboguer une page'), 'curl --cookie XDEBUG_TRIGGER=1 http://localhost/checkout']);
-    dev.push([T('Debug a command', 'Déboguer une commande'), `${ex} -e XDEBUG_TRIGGER=1 app php bin/console app:import`]);
+    if (web()) dev.push([T('Debug a page', 'Debugger une page'), 'curl --cookie XDEBUG_TRIGGER=1 http://localhost/checkout']);
+    dev.push([T('Debug a command', 'Debugger une commande'), `${ex} -e XDEBUG_TRIGGER=1 app php bin/console app:import`]);
   }
   const p = profilerOf('dev');
   if (p && p.tool !== 'Blackfire') {
@@ -962,7 +962,7 @@ function renderUsage() {
     if (web()) dev.push([T('Profile a page', 'Profiler une page'), `${ex} app blackfire curl http://localhost/checkout`]);
     dev.push([T('Profile a command', 'Profiler une commande'), `${ex} app blackfire run php bin/console app:import`]);
   }
-  if (cov) dev.push([T('Measure the coverage', 'Mesurer la couverture'), `docker compose run --rm ${cov.tool === 'PCOV' ? '-e PHP_EXTENSION_PCOV=1' : '-e PHP_EXTENSION_XDEBUG=1 -e XDEBUG_MODE=coverage'} app vendor/bin/phpunit --coverage-text`]);
+  if (cov) dev.push([T('Measure the coverage', 'Mesurer le coverage'), `docker compose run --rm ${cov.tool === 'PCOV' ? '-e PHP_EXTENSION_PCOV=1' : '-e PHP_EXTENSION_XDEBUG=1 -e XDEBUG_MODE=coverage'} app vendor/bin/phpunit --coverage-text`]);
   if (toolFor('dev', 'traces')) dev.push([T('See the traces', 'Voir les traces'), 'http://localhost:16686']);
   const live = [];
   const lp = profilerOf('live');
@@ -986,7 +986,7 @@ function ideDaily(x, cov) {
   if (ctx.ide === 'phpstorm') {
     name = 'PhpStorm';
     items = [x && T('<i>Start Listening for PHP Debug Connections</i> in the toolbar.', '<i>Start Listening for PHP Debug Connections</i> dans la barre d\'outils.'), trig,
-      cov && T('<i>Run › Tests</i> with coverage: the covered lines show in the editor.', '<i>Run › Tests</i> avec couverture : les lignes couvertes s\'affichent dans l\'éditeur.')];
+      cov && T('<i>Run › Tests</i> with coverage: the covered lines show in the editor.', '<i>Run › Tests</i> avec coverage : les lignes couvertes s\'affichent dans l\'éditeur.')];
   } else if (ctx.ide === 'vscode' || ctx.ide === 'devcontainer') {
     name = 'VS Code';
     const run = ctx.ide === 'devcontainer'
@@ -1010,9 +1010,9 @@ const REF = [
   ['PHP_IDE_CONFIG', '', 'Xdebug', T('serverName=<name>: server of PhpStorm holding the path mappings', 'serverName=<nom> : serveur PhpStorm qui porte la correspondance des chemins')],
   ['PHP_EXTENSION_PCOV', '0', 'PCOV', T('Loads PCOV', 'Charge PCOV')],
   ['PHP_INI_PCOV__DIRECTORY', 'src, lib, app', 'PCOV', T('Directory measured by PCOV', 'Répertoire mesuré par PCOV')],
-  ['PHP_PROFILER', '', 'Excimer XHProf SPX Xdebug', T('excimer, xhprof, spx or xdebug: loads the profiler; php-profile <command> profiles a command', "excimer, xhprof, spx ou xdebug : charge le profileur ; php-profile <commande> profile une commande")],
-  ['PHP_PROFILER_TRIGGER', 'request', 'Excimer XHProf Xdebug', T('request: on a trigger (X-PHP-Profile header, PHP_PROFILE cookie or GET parameter, PHP_PROFILE variable of a command; XDEBUG_TRIGGER with Xdebug); always: everything; sample: a share of the requests (Excimer, XHProf)', 'request : sur déclencheur (en-tête X-PHP-Profile, cookie ou paramètre GET PHP_PROFILE, variable PHP_PROFILE d\'une commande ; XDEBUG_TRIGGER avec Xdebug) ; always : tout ; sample : une part des requêtes (Excimer, XHProf)')],
-  ['PHP_PROFILER_TRIGGER_VALUE', '', 'Excimer XHProf Xdebug', T('Secret value expected in the trigger', 'Valeur secrète attendue dans le déclencheur')],
+  ['PHP_PROFILER', '', 'Excimer XHProf SPX Xdebug', T('excimer, xhprof, spx or xdebug: loads the profiler; php-profile <command> profiles a command', "excimer, xhprof, spx ou xdebug : charge le profiler ; php-profile <commande> profile une commande")],
+  ['PHP_PROFILER_TRIGGER', 'request', 'Excimer XHProf Xdebug', T('request: on a trigger (X-PHP-Profile header, PHP_PROFILE cookie or GET parameter, PHP_PROFILE variable of a command; XDEBUG_TRIGGER with Xdebug); always: everything; sample: a share of the requests (Excimer, XHProf)', 'request : sur trigger (header X-PHP-Profile, cookie ou paramètre GET PHP_PROFILE, variable PHP_PROFILE d\'une commande ; XDEBUG_TRIGGER avec Xdebug) ; always : tout ; sample : une part des requêtes (Excimer, XHProf)')],
+  ['PHP_PROFILER_TRIGGER_VALUE', '', 'Excimer XHProf Xdebug', T('Secret value expected in the trigger', 'Valeur secrète attendue dans le trigger')],
   ['PHP_PROFILER_SAMPLE_RATE', '0.01', 'Excimer XHProf', T('Share of the requests profiled with sample', 'Part des requêtes profilées avec sample')],
   ['PHP_PROFILER_OUTPUT_DIR', '/tmp/php-profiles', 'Excimer XHProf Xdebug', T('Where the profiles are written', 'Où les profils sont écrits')],
   ['PHP_PROFILER_EXCIMER_PERIOD', '0.001', 'Excimer', T('Sampling interval of Excimer, in seconds', "Intervalle d'échantillonnage d'Excimer, en secondes")],
@@ -1020,7 +1020,7 @@ const REF = [
   ['PHP_EXTENSION_BLACKFIRE', '0', 'Blackfire', T('Loads the Blackfire probe', 'Charge la sonde Blackfire')],
   ['BLACKFIRE_AGENT', 'blackfire', 'Blackfire', T('Host name of the Blackfire agent', "Nom d'hôte de l'agent Blackfire")],
   ['PHP_EXTENSION_OPENTELEMETRY', '0', 'OpenTelemetry', T('Loads the OpenTelemetry extension', "Charge l'extension OpenTelemetry")],
-  ['OTEL_*', '', 'OpenTelemetry', T('Standard variables of the OpenTelemetry SDK: service name, exporter, endpoint', 'Variables standard du SDK OpenTelemetry : nom du service, exportateur, adresse')],
+  ['OTEL_*', '', 'OpenTelemetry', T('Standard variables of the OpenTelemetry SDK: service name, exporter, endpoint', 'Variables standard du SDK OpenTelemetry : nom du service, exporter, endpoint')],
 ];
 let refAll = false;
 function renderRef() {
@@ -1045,7 +1045,7 @@ const SHOTS = {
     `<pre class="vars"><b>${L(T('Variables', 'Variables'))}</b>
 $request = Request {method: "POST", …}
 $this-&gt;carts = CartRepository {…}
-<b>${L(T('Call stack', "Pile d'appels"))}</b>
+<b>${L(T('Call stack', 'Call stack'))}</b>
 CartController-&gt;add()  CartController.php:43
 HttpKernel-&gt;handle()   HttpKernel.php:181</pre></div>`,
   PCOV: () => `<pre class="term">$ vendor/bin/phpunit --coverage-text
@@ -1096,12 +1096,12 @@ https://blackfire.io/profiles/…/graph</pre>` +
 const shot = (tool) => `<div class="shot">${SHOTS[tool]()}</div>`;
 
 const INFO = {
-  Xdebug: { what: T('Step debugger: stops on a breakpoint and shows the variables and the call stack in the IDE. Also measures the coverage of the branches.', "Débogueur pas à pas : s'arrête sur un point d'arrêt et montre les variables et la pile d'appels dans l'IDE. Mesure aussi la couverture des branches."), },
-  PCOV: { what: T('Coverage of the lines run by the tests, for PHPUnit reports.', 'Couverture des lignes exécutées par les tests, pour les rapports PHPUnit.'), },
-  Excimer: { what: T('Sampling profiler: looks at the stack every millisecond, which gives where the time goes.', 'Profileur par échantillonnage : regarde la pile toutes les millisecondes, ce qui donne où part le temps.'), },
+  Xdebug: { what: T('Step debugger: stops on a breakpoint and shows the variables and the call stack in the IDE. Also measures the coverage of the branches.', "Debugger pas à pas : s'arrête sur un breakpoint et montre les variables et la call stack dans l'IDE. Mesure aussi le coverage des branches."), },
+  PCOV: { what: T('Coverage of the lines run by the tests, for PHPUnit reports.', 'Coverage des lignes exécutées par les tests, pour les rapports PHPUnit.'), },
+  Excimer: { what: T('Sampling profiler: looks at the stack every millisecond, which gives where the time goes.', 'Profiler par échantillonnage : regarde la stack toutes les millisecondes, ce qui donne où part le temps.'), },
   XHProf: { what: T('Records every function call: exact call counts, time and memory.', "Enregistre chaque appel de fonction : nombre d'appels, temps et mémoire exacts."), },
   SPX: { what: T('Records every function call and shows it in its own web UI, with a timeline.', "Enregistre chaque appel de fonction et l'affiche dans sa propre interface web, avec une timeline."), },
-  Blackfire: { what: T('Hosted profiling service: call graph, comparison of two profiles, performance assertions in the CI, monitoring.', "Service de profilage hébergé : graphe d'appels, comparaison de deux profils, assertions de performance en CI, monitoring."), proprietary: true },
+  Blackfire: { what: T('Hosted profiling service: call graph, comparison of two profiles, performance assertions in the CI, monitoring.', "Service de profiling hébergé : call graph, comparaison de deux profils, assertions de performance en CI, monitoring."), proprietary: true },
   OpenTelemetry: { what: T('Traces the requests across your services: duration, SQL queries, HTTP calls. No detail per PHP function.', 'Trace les requêtes à travers vos services : durée, requêtes SQL, appels HTTP. Aucun détail par fonction PHP.'), },
 };
 // Inside a tool card: what it does, its strengths and limits, how an agent uses it, and an example screen
@@ -1115,8 +1115,7 @@ function details(o, env) {
 // ---------------------------------------------------------------- State in the URL
 function readHash() {
   const h = new URLSearchParams(location.hash.slice(1));
-  lang = h.get('lang') || ((navigator.language || '').startsWith('fr') ? 'fr' : 'en');
-  if (!['en', 'fr'].includes(lang)) lang = 'en';
+  lang = h.get('lang') === 'fr' ? 'fr' : 'en';
   Object.assign(ctx, DEFAULTS);
   for (const k of Object.keys(CHOICES)) {
     const v = h.get(k);
@@ -1142,7 +1141,6 @@ function writeHash() {
 function render() {
   document.body.dataset.lang = lang;
   document.documentElement.lang = lang;
-  document.querySelectorAll('#lang button').forEach(b => b.classList.toggle('on', b.dataset.v === lang));
   // The plans of the CI and the live environments first: development reuses their tools when it can
   reuse = new Set();
   const ci = plan('ci'), live = plan('live');
@@ -1172,7 +1170,6 @@ function keepPlace(el, find) {
   const n = top === null ? null : find();
   if (n) window.scrollBy(0, n.getBoundingClientRect().top - top);
 }
-$('lang').onclick = (e) => { const v = e.target.dataset.v; if (v) { lang = v; render(); } };
 $('needs').onclick = (e) => {
   const v = e.target.dataset.f, seg = e.target.closest('.seg');
   if (v && seg && !e.target.getAttribute('aria-disabled')) { freq[seg.dataset.k] = v; keepPlace(seg, () => document.querySelector(`.seg[data-k="${seg.dataset.k}"]`)); }

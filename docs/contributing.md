@@ -18,7 +18,9 @@ or `utils/README.blueprint.md`, then run:
 $ make blueprint
 ```
 
-The pages of the `docs` directory are not generated: edit them directly.
+The pages of the `docs` directory are not generated, except `images.md` (`utils/images.blueprint.md`): edit them directly. Each English page has its French
+translation in `docs/fr/` (same file name), to update with it; the interactive pages (`tuning/`, `reverse-proxy/`,
+`debugging/`) hold both languages in the same file.
 
 The images of a PHP version share their first layers (see `utils/docker-bake.blueprint.hcl`):
 
@@ -34,7 +36,7 @@ The tests use [bash_unit](https://github.com/pgrange/bash_unit) (see the [test s
 Build and test a PHP version (*cli*, *apache* and *fpm* variants):
 
 ```bash
-$ make test-8.4
+$ make test-8.6
 ```
 
 `make test-quick` builds and tests the *cli* variant of the maintained PHP versions, without NodeJS.
@@ -42,14 +44,14 @@ $ make test-8.4
 To test images already built, run the test suite directly:
 
 ```bash
-$ PHP_VERSION=8.4 BRANCH=v5 VARIANT=apache ./tests-suite/bash_unit -f tap ./tests-suite/*.sh
+$ PHP_VERSION=8.6 BRANCH=v5 VARIANT=apache ./tests-suite/bash_unit -f tap ./tests-suite/*.sh
 ```
 
 To run the test files of several variants in parallel, as the CI does (`TEST_JOBS` test files at the same time, 2 by
 default, with one log per test file):
 
 ```bash
-$ PHP_VERSION=8.4 BRANCH=v5 VARIANTS="apache cli fpm" NODE_VERSIONS="22 24 26" ./tests-suite/run_tests.sh
+$ PHP_VERSION=8.6 BRANCH=v5 VARIANTS="apache cli fpm" NODE_VERSIONS="22 24 26" ./tests-suite/run_tests.sh
 ```
 
 The variables of [`tests-suite/config`](../tests-suite/config) select the images to test, e.g. `TAG_PREFIX` (images
@@ -64,7 +66,7 @@ groups of the maintained PHP versions) are built and tested by the `legacy-v5.ym
 
 ## Adding a PHP or NodeJS version
 
-- `utils/README.blueprint.md`: the version lists of the "Images" section
+- `utils/README.blueprint.md` and `utils/images.blueprint.md`: the lists of versions
 - `utils/docker-bake.blueprint.hcl`: the build targets
 - `.github/workflows/workflow.yml` (maintained versions) or `.github/workflows/legacy-v5.yml` (non-maintained
   versions): the CI matrix

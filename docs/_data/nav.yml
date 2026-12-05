@@ -1,32 +1,55 @@
+# title_fr: the French title; bilingual: one page in both languages, French with #lang=fr, instead of a page under /fr/
 - title: Start
+  title_fr: Démarrer
   items:
     - title: Overview
+      title_fr: Vue d'ensemble
       url: /
     - title: Variants
+      title_fr: Variantes
       url: /variants.html
-- title: Serve and size
+    - title: Images
+      title_fr: Images
+      url: /images.html
+- title: Web server and tuning
+  title_fr: Serveur web et tuning
   items:
     - title: Serving with the fpm variant
+      title_fr: La variante fpm
       url: /fpm.html
     - title: Tuning simulator
+      title_fr: Simulateur de tuning
       url: /tuning/
+      bilingual: true
     - title: Behind a reverse proxy
+      title_fr: Derrière un reverse proxy
       url: /reverse-proxy/
+      bilingual: true
 - title: Configure
+  title_fr: Configurer
   items:
     - title: PHP extensions
+      title_fr: Extensions PHP
       url: /extensions.html
     - title: PHP configuration
+      title_fr: Configuration de PHP
       url: /php-configuration.html
     - title: Processes, cron, daemons
+      title_fr: Processus, cron, daemons
       url: /processes.html
     - title: Debugging, profiling, coverage
+      title_fr: Debugging, profiling, coverage
       url: /debugging/
+      bilingual: true
     - title: Advanced features
+      title_fr: Fonctions avancées
       url: /advanced.html
 - title: Project
+  title_fr: Projet
   items:
     - title: Security
+      title_fr: Sécurité
       url: /security.html
     - title: Contributing
+      title_fr: Contribuer
       url: /contributing.html

@@ -14,7 +14,7 @@ These extensions are enabled by default in the slim images: `calendar` `ctype` `
 `Reflection` `session` `shmop` `SimpleXML` `sockets` `sodium` `SPL` `sysvmsg` `sysvsem` `sysvshm` `tokenizer` `xml`
 `xmlreader` `xmlwriter` `xsl` `zip`
 
-This list can be outdated, you can verify it with: `docker run --rm thecodingmachine/php:8.4-v5-slim-cli php -m`
+This list can be outdated, you can verify it with: `docker run --rm thecodingmachine/php:8.6-v5-slim-cli php -m`
 
 ## Extensions of the fat images
 
@@ -27,7 +27,7 @@ This list can be outdated, you can verify it with: `docker run --rm thecodingmac
 `pdo_odbc` `pdo_pgsql` `pdo_sqlite` `pgsql` `pspell` `rdkafka` `shmop` `snmp` `sockets` `spx` `sqlite3` `swoole` `tidy`
 `uploadprogress` `uuid` `xdebug` `xhprof` `xmlrpc` `xsl` `yaml` `zstd`
 
-This list can be outdated, you can verify it with: `docker run --rm thecodingmachine/php:8.4-v5-cli php -m`
+This list can be outdated, you can verify it with: `docker run --rm thecodingmachine/php:8.6-v5-cli php -m`
 
 **Notes:**
 
@@ -49,7 +49,7 @@ Use the `PHP_EXTENSION_<extension name>` environment variables:
 ```yml
 services:
   my_app:
-    image: thecodingmachine/php:8.4-v5-apache
+    image: thecodingmachine/php:8.6-v5-apache
     environment:
       # Enable the PostgreSQL extension
       PHP_EXTENSION_PGSQL: 1
@@ -69,7 +69,7 @@ With a slim image, the `PHP_EXTENSIONS` ARG lists the extensions to install duri
 
 ```Dockerfile
 ARG PHP_EXTENSIONS="apcu mysqli pdo_mysql redis soap"
-FROM thecodingmachine/php:8.4-v5-slim-apache
+FROM thecodingmachine/php:8.6-v5-slim-apache
 # The build automatically downloads and compiles the extensions
 # (thanks to an ONBUILD hook in the slim image)
 ```
@@ -85,7 +85,7 @@ Beware:
 # The PHP_EXTENSIONS ARG applies to the slim image
 ARG PHP_EXTENSIONS="apcu mysqli pdo_mysql soap"
 
-FROM thecodingmachine/php:8.4-v5-apache-node24 AS builder
+FROM thecodingmachine/php:8.6-v5-apache-node24 AS builder
 
 COPY --chown=docker:docker sources/web .
 RUN composer install &&\
@@ -93,7 +93,7 @@ RUN composer install &&\
     yarn build
 
 # The slim image builds the extensions listed at the very top of the file
-FROM thecodingmachine/php:8.4-v5-slim-apache
+FROM thecodingmachine/php:8.6-v5-slim-apache
 
 ENV APP_ENV=prod \
     APACHE_DOCUMENT_ROOT=public/
