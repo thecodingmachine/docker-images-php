@@ -32,6 +32,8 @@ Cette liste peut être obsolète, vous pouvez la vérifier avec : `docker run --
 **Remarques :**
 
 - *ev* n'est pas disponible en PHP 8.1+
+- *swoole* n'est pas disponible en PHP 8.6 : swoole ne le prend pas encore en charge
+- *spx* n'est pas disponible en PHP 8.6 : SPX ne le prend pas encore en charge
 - *mcrypt* est obsolète et son usage est déconseillé : elle n'est fournie que pour les applications anciennes
 - *imagick* prend en charge les images SVG, WMF, DjVu et OpenEXR en plus des formats courants. Si vous traitez des
   images non fiables, vous pouvez restreindre les formats autorisés dans la politique d'ImageMagick
