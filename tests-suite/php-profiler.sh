@@ -9,6 +9,7 @@ SCRIPT='function f(int $n): int { return $n < 2 ? $n : f($n - 1) + f($n - 2); } 
 ############################################################
 test_profileCommand() {
   for PROFILER in excimer xhprof; do
+    has_extension ${PROFILER} || continue
     RESULT=$(docker run ${RUN_OPTIONS} --rm -e PHP_PROFILER=${PROFILER} "${IMAGE}" bash -c "echo '<?php ${SCRIPT}' > /tmp/f.php && php-profile /tmp/f.php 2>&1")
     assert_matches "Profile: /tmp/php-profiles/.*-cli-f\.summary\.txt" "${RESULT}" "${PROFILER}: no summary"
     assert_matches $'\n'".* f"$'\n' "${RESULT}" "${PROFILER}: the summary does not name the function"
@@ -16,8 +17,7 @@ test_profileCommand() {
 }
 
 test_profileCommandWithSpx() {
-  # SPX does not support PHP 8.6 yet: not in the 8.6 images
-  if [[ "${PHP_VERSION}" == "8.6" ]]; then return; fi
+  has_extension spx || return 0
   RESULT=$(docker run ${RUN_OPTIONS} --rm -e PHP_PROFILER=spx "${IMAGE}" bash -c "echo '<?php ${SCRIPT}' > /tmp/f.php && php-profile /tmp/f.php 2>&1")
   assert_matches "SPX Report" "${RESULT}" "SPX did not print its report"
 }
@@ -28,18 +28,21 @@ test_profileCommandWithXdebug() {
 }
 
 test_onlyOnTrigger() {
+  has_extension excimer || return 0
   RESULT=$(docker run ${RUN_OPTIONS} --rm -e PHP_PROFILER=excimer "${IMAGE}" bash -c \
     "echo '<?php echo 1;' > /tmp/one.php && php /tmp/one.php > /dev/null && ls /tmp/php-profiles | wc -l && PHP_PROFILE=1 php /tmp/one.php > /dev/null && ls /tmp/php-profiles | grep -c summary")
   assert_equals $'0\n1' "${RESULT}" "Profiles written without the trigger, or not with it"
 }
 
 test_triggerValue() {
+  has_extension xhprof || return 0
   RESULT=$(docker run ${RUN_OPTIONS} --rm -e PHP_PROFILER=xhprof -e PHP_PROFILER_TRIGGER_VALUE=s3cr3t "${IMAGE}" bash -c \
     "echo '<?php echo 1;' > /tmp/one.php && PHP_PROFILE=1 php /tmp/one.php > /dev/null && ls /tmp/php-profiles | wc -l && PHP_PROFILE=s3cr3t php /tmp/one.php > /dev/null && ls /tmp/php-profiles | grep -c summary")
   assert_equals $'0\n1' "${RESULT}" "The secret trigger is not checked"
 }
 
 test_alwaysWithoutTheScriptsOfTheImage() {
+  has_extension excimer || return 0
   RESULT=$(docker run ${RUN_OPTIONS} --rm -e PHP_PROFILER=excimer -e PHP_PROFILER_TRIGGER=always "${IMAGE}" bash -c \
     "echo '<?php echo 1;' > /tmp/one.php && php /tmp/one.php > /dev/null && ls /tmp/php-profiles | grep -c summary")
   assert_equals "1" "${RESULT}" "The startup scripts of the image are profiled, or the command is not"
@@ -72,6 +75,7 @@ test_profileRequest() {
   if [[ "${VARIANT}" != apache* ]]; then
     return
   fi
+  has_extension xhprof || return 0
   CONTAINER=$(docker run ${RUN_OPTIONS} --rm -d -e PHP_PROFILER=xhprof -e PHP_PROFILER_TRIGGER_VALUE=s3cr3t "${IMAGE}")
   docker exec "${CONTAINER}" bash -c "echo '<?php ${SCRIPT}' > /var/www/html/index.php"
   docker exec "${CONTAINER}" bash -c 'for i in $(seq 30); do curl -sf localhost > /dev/null && break; sleep 1; done
@@ -86,6 +90,7 @@ test_profileRequest() {
 ## Conflicts
 ############################################################
 test_conflicts() {
+  has_extension excimer || return 0
   RESULT=$(docker run ${RUN_OPTIONS} --rm -e PHP_PROFILER=excimer -e PHP_EXTENSION_XDEBUG=1 -e PHP_EXTENSION_PCOV=1 "${IMAGE}" php -v 2>&1)
   assert_matches "Xdebug is enabled while PHP_PROFILER=excimer profiles" "${RESULT}" "No warning for Xdebug and a profiler"
   assert_matches "PCOV and Xdebug are enabled" "${RESULT}" "No warning for PCOV and Xdebug"
