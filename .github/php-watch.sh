@@ -7,11 +7,12 @@
 #   GITHUB_REPOSITORY, GITHUB_REPOSITORY_OWNER, GITHUB_REF_NAME, GH_TOKEN  set by GitHub Actions
 #   PHP_VERSIONS  PHP versions to watch (default: all)
 #   FIXED         versions fixing a security release, e.g. "8.4=8.4.28 8.1=8.1.34-13": the table says fixed or vulnerable
-#   ISSUE         issue with the table of the images in its description, and a digest comment every 30 minutes
-#                 at most when the table changes
+#   ISSUE         issue with the table of the images in its description, updated at each pass, and a short comment when
+#                 the PHP version of images changes, every 30 minutes at most
 #   SURY_URL      sury repository (default: https://packages.sury.org/php)
 #   DRY_RUN=1     prints the builds instead of launching them
-# Exit code: 0 when all the images have the packages of sury (and are fixed when FIXED is set), 3 otherwise.
+# Exit code: 0 when all the images have the packages of sury (and are fixed when FIXED is set) and the issue says so,
+#            3 otherwise.
 set -euo pipefail
 
 SURY_URL="${SURY_URL:-https://packages.sury.org/php}"
@@ -134,27 +135,33 @@ if [ -n "${ISSUE:-}" ] && [ "${DRY_RUN:-0}" != 1 ]; then
   LAST_KEY=$(jq -r '.key // ""' <<< "${STATE}")
   LAST_DIGEST=$(jq -r '.digest_at // 0' <<< "${STATE}")
   TABLE=$(cat "${TMP}/table")
-  # The start of a build is not notified
-  KEY=$(sed 's/🔄 rebuilding//' <<< "${TABLE}")
+  # PHP version of the images of each row: the state of the builds is only in the table
+  KEY=$(awk -F' *[|] *' '$2 ~ /^[0-9]/ {print "- PHP " $2 " (" $3 "): amd64 " $4 ", arm64 " $5}' <<< "${TABLE}")
 
-  # Digest: a new comment notifies the subscribers, the previous digests are hidden
-  if [ "${KEY}" != "${LAST_KEY}" ] && { [ $((NOW - LAST_DIGEST)) -ge "${DIGEST_INTERVAL}" ] || [ "${DONE}" = 1 ]; }; then
-    CHANGED=$({ diff <(echo "${LAST_KEY}") <(echo "${KEY}") || true; } | awk -F'|' '/^> \| [0-9]/ {gsub(/ /, "", $2); print $2}' | sort -uVr | paste -sd, - | sed 's/,/, /g')
-    for ID in $(gh api "repos/${GITHUB_REPOSITORY}/issues/${ISSUE}/comments" --paginate \
-        --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | contains("<!-- php-watch:digest -->"))) | .node_id'); do
-      gh api graphql -f query='mutation($id: ID!) { minimizeComment(input: {subjectId: $id, classifier: OUTDATED}) { clientMutationId } }' \
-        -f id="${ID}" > /dev/null
-    done
-    {
-      echo "<!-- php-watch:digest -->"
-      if [ "${DONE}" = 1 ]; then echo "**$(date -u '+%Y-%m-%d %H:%M') UTC: all the images are up to date**"
-      elif [ -z "${LAST_KEY}" ]; then echo "**$(date -u '+%Y-%m-%d %H:%M') UTC: start of the watch**"
-      else echo "**$(date -u '+%Y-%m-%d %H:%M') UTC: PHP ${CHANGED:-?} changed**"; fi
-      echo
-      echo "${TABLE}"
-    } > "${TMP}/digest"
-    gh issue comment "${ISSUE}" --repo "${GITHUB_REPOSITORY}" --body-file "${TMP}/digest" > /dev/null
-    LAST_KEY="${KEY}" LAST_DIGEST="${NOW}"
+  if [ -z "${LAST_KEY}" ]; then
+    LAST_KEY="${KEY}"
+  elif [ "${KEY}" != "${LAST_KEY}" ]; then
+    if [ $((NOW - LAST_DIGEST)) -ge "${DIGEST_INTERVAL}" ]; then
+      # A new comment notifies the subscribers, the previous ones are hidden
+      for ID in $(gh api "repos/${GITHUB_REPOSITORY}/issues/${ISSUE}/comments" --paginate \
+          --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | contains("<!-- php-watch:digest -->"))) | .node_id'); do
+        gh api graphql -f query='mutation($id: ID!) { minimizeComment(input: {subjectId: $id, classifier: OUTDATED}) { clientMutationId } }' \
+          -f id="${ID}" > /dev/null
+      done
+      {
+        echo "<!-- php-watch:digest -->"
+        if [ "${DONE}" = 1 ]; then
+          echo "All the images are up to date."
+        else
+          grep -vxF -f <(echo "${LAST_KEY}") <<< "${KEY}" || echo "The table of the images changed."
+        fi
+      } > "${TMP}/digest"
+      gh issue comment "${ISSUE}" --repo "${GITHUB_REPOSITORY}" --body-file "${TMP}/digest" > /dev/null
+      LAST_KEY="${KEY}" LAST_DIGEST="${NOW}"
+    else
+      # The watch goes on until the comment is posted
+      DONE=0
+    fi
   fi
 
   # Table in the description of the issue, updated at each pass (no notification)
@@ -165,7 +172,7 @@ if [ -n "${ISSUE:-}" ] && [ "${DRY_RUN:-0}" != 1 ]; then
     echo
     echo "${TABLE}"
     echo
-    echo "Checked on $(date -u '+%Y-%m-%d %H:%M') UTC. A comment is posted when it changes, every 30 minutes at most."
+    echo "Checked on $(date -u '+%Y-%m-%d %H:%M') UTC. A short comment is posted when the PHP version of images changes, every 30 minutes at most."
     echo "<!-- php-watch:state ${NEW_STATE} -->"
     echo "<!-- php-watch:end -->"
   } > "${TMP}/section"
