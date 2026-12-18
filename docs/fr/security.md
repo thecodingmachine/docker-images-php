@@ -77,6 +77,11 @@ Les images v4 ne reçoivent aucun correctif de sécurité : migrez vers la v5, v
 
 ## Alertes passées {#past-advisories}
 
+- 2026-12-17 : [15 vulnérabilités](https://www.php.net/archive/2026.php#2026-12-17-1), dont 5 critiques
+  (CVE-2026-128988, CVE-2026-150630, CVE-2026-150691, CVE-2026-151070, CVE-2026-151113), corrigées dans PHP 8.2.37,
+  8.3.38, 8.4.29, 8.5.14 et 8.6.1. PHP 7.4, 8.0 et 8.1 ont reçu le backport de sury des correctifs de 8.2.37
+  (`1:7.4.33-43`, `1:8.0.30-37`, `8.1.34-20`). Toutes les images v5 ont été corrigées sur amd64 et arm64 le
+  2026-12-17. Voir l'[issue #452](https://github.com/thecodingmachine/docker-images-php/issues/452).
 - 2026-11-19 : [17 vulnérabilités](https://www.php.net/archive/2026.php#2026-11-19-4), dont 7 critiques
   (CVE-2026-115560, CVE-2026-126714, CVE-2026-129481, CVE-2026-129496, CVE-2026-129289, CVE-2026-129474,
   CVE-2026-129182), corrigées dans PHP 8.2.36, 8.3.37, 8.4.28 et 8.5.13. PHP 7.4, 8.0 et 8.1 ont reçu le backport de
